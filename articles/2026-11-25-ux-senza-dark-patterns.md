@@ -1,5 +1,20 @@
-# Lorem Ipsum
+# UX senza dark patterns
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+Un’interfaccia non dovrebbe ingannare l’utente per ottenere un clic.
 
-## EOF
+I dark patterns sono scelte di design che rendono difficile annullare un abbonamento,
+nascondono opzioni importanti, sfruttano l’urgenza o spingono verso decisioni
+non consapevoli. Una buona UX fa l’opposto: rende chiare le conseguenze delle azioni.
+
+## Principi pratici
+
+- Rendi facili sia l’iscrizione sia la disiscrizione.
+- Non nascondere i costi o le condizioni importanti.
+- Evita popup e banner che ostacolano la lettura.
+- Usa etichette oneste per i pulsanti.
+- Progetta per l’accessibilità, non solo per la conversione.
+
+## Il design come scelta etica
+
+Ogni interfaccia prende posizione. Può aiutare le persone a capire, decidere
+e controllare, oppure può sfruttare la loro attenzione.
