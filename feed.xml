@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>NcodeSloop</title>
+    <link>https://zipalign.github.io/NcodeSloop/</link>
+    <description>
+      Cybersecurity, UX/UI etica, software FOSS e sovranità digitale.
+    </description>
+    <language>it-it</language>
+    <atom:link
+      href="https://zipalign.github.io/NcodeSloop/feed.xml"
+      rel="self"
+      type="application/rss+xml"
+    />
+
+    <item>
+      <title>Privacy senza big tech</title>
+      <link>
+        https://zipalign.github.io/NcodeSloop/articles/2026-11-25-privacy-senza-big-tech.html
+      </link>
+      <guid>
+        https://zipalign.github.io/NcodeSloop/articles/2026-11-25-privacy-senza-big-tech.html
+      </guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0100</pubDate>
+      <description>
+        Come ridurre la dipendenza dai servizi proprietari scegliendo alternative
+        libere, locali e rispettose della privacy.
+      </description>
+      <category>FOSS</category>
+      <category>Privacy</category>
+    </item>
+
+    <item>
+      <title>UX senza dark patterns</title>
+      <link>
+        https://zipalign.github.io/NcodeSloop/articles/2026-11-25-ux-senza-dark-patterns.html
+      </link>
+      <guid>
+        https://zipalign.github.io/NcodeSloop/articles/2026-11-25-ux-senza-dark-patterns.html
+      </guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0100</pubDate>
+      <description>
+        Progettare interfacce che aiutano le persone a decidere, invece di manipolarle.
+      </description>
+      <category>UX/UI</category>
+      <category>Etica</category>
+    </item>
+
+    <item>
+      <title>FOSS per riprendere il controllo</title>
+      <link>
+        https://zipalign.github.io/NcodeSloop/articles/2026-11-25-foss-per-controllo.html
+      </link>
+      <guid>
+        https://zipalign.github.io/NcodeSloop/articles/2026-11-25-foss-per-controllo.html
+      </guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0100</pubDate>
+      <description>
+        Perché il software libero è una scelta tecnica, pratica e politica.
+      </description>
+      <category>FOSS</category>
+      <category>Sovranità</category>
+    </item>
+  </channel>
+</rss>
