@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} — NcodeSloop{% else %}NcodeSloop{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <link rel="icon" href="{{ '/NcodeSloop/favicon.ico' | relative_url }}" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/NcodeSloop/assets/style.css' | relative_url }}">
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="language-switch">
+      <div class="language-switch-inner" role="group" aria-label="Selezione lingua">
+        <button type="button" class="lang-button" data-lang="it">IT</button>
+        <button type="button" class="lang-button" data-lang="en">EN</button>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <h1 class="site-title">
+        <a class="site-title-link" href="{{ '/NcodeSloop/' | relative_url }}">
+          NcodeSloop<span class="cursor" aria-hidden="true">_</span>
+        </a>
+      </h1>
+
+      <nav class="main-nav" aria-label="Navigazione principale">
+        <a href="{{ '/NcodeSloop/articles.html' | relative_url }}" data-nav-lang="it">Articoli</a>
+        <a href="{{ '/NcodeSloop/articles.html' | relative_url }}" data-nav-lang="en">Articles</a>
+
+        <a href="{{ '/NcodeSloop/topics.html' | relative_url }}" data-nav-lang="it">Argomenti</a>
+        <a href="{{ '/NcodeSloop/topics.html' | relative_url }}" data-nav-lang="en">Topics</a>
+
+        <a href="{{ '/NcodeSloop/about.html' | relative_url }}" data-nav-lang="it">Chi sono</a>
+        <a href="{{ '/NcodeSloop/about.html' | relative_url }}" data-nav-lang="en">About</a>
+
+        <a href="{{ '/NcodeSloop/feed.xml' | relative_url }}">RSS</a>
+      </nav>
+    </header>
+
+    <main>
+      {{ content }}
+    </main>
+
+    <footer class="site-footer">
+      <p>// NcodeSloop — scritto con software libero.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    const languageButtons = document.querySelectorAll('.lang-button');
+    const storageKey = 'ncodesloop-language';
+
+    function setLanguage(language, savePreference = true) {
+      if (language !== 'it' && language !== 'en') {
+        language = 'it';
+      }
+
+      document.documentElement.lang = language;
+
+      document.querySelectorAll('[data-nav-lang]').forEach(link => {
+        link.classList.toggle('hidden', link.dataset.navLang !== language);
+      });
+
+      document.querySelectorAll('[data-lang-text]').forEach(element => {
+        element.classList.toggle('hidden', element.dataset.langText !== language);
+      });
+
+      document.querySelectorAll('[data-post-lang]').forEach(article => {
+        article.classList.toggle('hidden', article.dataset.postLang !== language);
+      });
+
+      languageButtons.forEach(button => {
+        const isActive = button.dataset.lang === language;
+        button.classList.toggle('active', isActive);
+        button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+
+      if (savePreference) {
+        try {
+          localStorage.setItem(storageKey, language);
+        } catch (error) {}
+      }
+    }
+
+    languageButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        setLanguage(button.dataset.lang);
+      });
+    });
+
+    let savedLanguage = 'it';
+
+    try {
+      savedLanguage = localStorage.getItem(storageKey) || 'it';
+    } catch (error) {
+      savedLanguage = 'it';
+    }
+
+    setLanguage(savedLanguage, false);
+  </script>
+</body>
+</html>
