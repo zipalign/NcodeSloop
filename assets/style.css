@@ -645,3 +645,33 @@ html[data-theme="light"] .theme-icon-moon {
     border-bottom-color: var(--text);
   }
 }
+.article-page-title {
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  line-height: 1.15;
+}
+
+.article-content {
+  margin-top: 2rem;
+  max-width: 42rem;
+}
+
+.article-content p {
+  margin: 0 0 1.25rem;
+  color: var(--text-soft);
+}
+
+.article-content h2,
+.article-content h3 {
+  margin: 2rem 0 0.75rem;
+  color: var(--green);
+}
+
+.article-content a {
+  color: var(--link);
+}
+
+.article-content ul {
+  margin: 0 0 1.25rem;
+  padding-left: 1.5rem;
+  color: var(--text-soft);
+}
