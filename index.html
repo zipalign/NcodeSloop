@@ -145,8 +145,8 @@
         const viewportWidth = window.innerWidth;
         const viewportHeight = window.innerHeight;
 
-        let left = x - width / 2;
-        let top = y - height / 2;
+        let left = x;
+        let top = y;
 
         left = Math.max(margin, Math.min(left, viewportWidth - width - margin));
         top = Math.max(margin, Math.min(top, viewportHeight - height - margin));
