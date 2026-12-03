@@ -61,35 +61,56 @@
   </div>
 
   <script>
-    const buttons = document.querySelectorAll('.lang-button');
-    const italianTexts = document.querySelectorAll('[data-lang-text="it"]');
-    const englishTexts = document.querySelectorAll('[data-lang-text="en"]');
+  const buttons = document.querySelectorAll('.lang-button');
+  const italianTexts = document.querySelectorAll('[data-lang-text="it"]');
+  const englishTexts = document.querySelectorAll('[data-lang-text="en"]');
+  const storageKey = 'ncodesloop-language';
 
-    function setLanguage(language) {
-      buttons.forEach(button => {
-        const isActive = button.dataset.lang === language;
-        button.classList.toggle('active', isActive);
-        button.setAttribute('aria-pressed', isActive);
-      });
-
-      italianTexts.forEach(element => {
-        element.classList.toggle('hidden', language !== 'it');
-      });
-
-      englishTexts.forEach(element => {
-        element.classList.toggle('hidden', language !== 'en');
-      });
-
-      document.documentElement.lang = language;
+  function setLanguage(language, savePreference = true) {
+    if (language !== 'it' && language !== 'en') {
+      language = 'it';
     }
 
     buttons.forEach(button => {
-      button.addEventListener('click', () => {
-        setLanguage(button.dataset.lang);
-      });
+      const isActive = button.dataset.lang === language;
+      button.classList.toggle('active', isActive);
+      button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
 
-    setLanguage('it');
-  </script>
+    italianTexts.forEach(element => {
+      element.classList.toggle('hidden', language !== 'it');
+    });
+
+    englishTexts.forEach(element => {
+      element.classList.toggle('hidden', language !== 'en');
+    });
+
+    document.documentElement.lang = language;
+
+    if (savePreference) {
+      try {
+        localStorage.setItem(storageKey, language);
+      } catch (error) {
+        // Se lo storage non è disponibile, il sito continua a funzionare.
+      }
+    }
+  }
+
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      setLanguage(button.dataset.lang);
+    });
+  });
+
+  let savedLanguage = 'it';
+
+  try {
+    savedLanguage = localStorage.getItem(storageKey) || 'it';
+  } catch (error) {
+    savedLanguage = 'it';
+  }
+
+  setLanguage(savedLanguage, false);
+</script>
 </body>
 </html>
