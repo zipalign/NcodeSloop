@@ -96,6 +96,11 @@
             {% if post.lang == 'it' %}
             <a href="{{ post.url | relative_url }}" class="article-card">
               <span class="article-card-title">{{ post.title }}</span>
+              <span class="article-card-categories">
+                {% for category in post.categories %}
+                  <span class="article-card-category">{{ category }}</span>
+                {% endfor %}
+              </span>
               <span class="article-card-date">{{ post.date | date: '%Y-%m-%d' }}</span>
             </a>
             {% endif %}
@@ -107,6 +112,11 @@
             {% if post.lang == 'en' %}
             <a href="{{ post.url | relative_url }}" class="article-card">
               <span class="article-card-title">{{ post.title }}</span>
+              <span class="article-card-categories">
+                {% for category in post.categories %}
+                  <span class="article-card-category">{{ category }}</span>
+                {% endfor %}
+              </span>
               <span class="article-card-date">{{ post.date | date: '%Y-%m-%d' }}</span>
             </a>
             {% endif %}
