@@ -34,10 +34,10 @@
       </div>
     </div>
 
-    <header class="hero">
+ <header class="hero">
       <h1 class="site-title">
         <a class="site-title-link" href="{{ '/' | relative_url }}">
-          NcodeSloop<span class="cursor" aria-hidden="true">_</span>
+          <span id="site-title-text"></span><span class="cursor" aria-hidden="true">_</span>
         </a>
       </h1>
 
@@ -199,6 +199,26 @@
           closeBox();
         }
       });
+    })();
+  </script>
+  <script>
+    (function () {
+      const titleText = document.getElementById('site-title-text');
+      if (!titleText) return;
+
+      const text = 'NcodeSloop';
+      const speed = 90;
+      let index = 0;
+
+      function type() {
+        if (index <= text.length) {
+          titleText.textContent = text.slice(0, index);
+          index++;
+          setTimeout(type, speed);
+        }
+      }
+
+      setTimeout(type, 400);
     })();
   </script>
 </body>
