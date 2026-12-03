@@ -517,16 +517,17 @@ body.no-scroll {
   top: 1rem;
   right: 1rem;
   z-index: 1100;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   display: flex;
   align-items: center;
   justify-content: center;
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text);
-  font-size: 1.1rem;
   cursor: pointer;
+  border-radius: 30%;
+  corner-shape: squircle;
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
@@ -540,16 +541,34 @@ body.no-scroll {
   outline-offset: 2px;
 }
 
+.theme-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-icon svg {
+  display: block;
+}
+
 .theme-icon-sun {
   display: none;
 }
 
+html[data-theme="dark"] .theme-icon-sun {
+  display: flex;
+}
+
+html[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+
 html[data-theme="light"] .theme-icon-sun {
-  display: inline;
+  display: none;
 }
 
 html[data-theme="light"] .theme-icon-moon {
-  display: none;
+  display: flex;
 }
 
 /* --------------------------------------------
