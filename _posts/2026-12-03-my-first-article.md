@@ -1,11 +1,13 @@
 ---
+layout: post
+title: "My first article"
+date: 2026-12-03 12:00:00 +0100
 lang: en
-title: "The title of my article"
 description: "Brief description of the article, visible in search engines and shared links."
-date: 2026-12-03 10:00:00 +0100
+article: true
 categories:
-  - Cybersecurity
-  - FOSS
+  - category1
+  - category2
 ---
 
 Write the introduction of the article here.
