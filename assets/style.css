@@ -494,4 +494,29 @@ body.no-scroll {
     filter: none;
     transform: none;
   }
+  
+}
+.site-title {
+  display: inline-block;
+  min-width: 10ch;
+}
+
+.cursor {
+  color: var(--green);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
 }
