@@ -199,6 +199,10 @@
           y = rect.top + rect.height / 2;
         }
 
+        const theme = document.documentElement.dataset.theme || 'dark';
+        const imageSrc = theme === 'light' ? '{{ "/assets/gafam_light.png" | relative_url }}' : '{{ "/assets/gafam.png" | relative_url }}';
+        image.src = imageSrc;
+
         function show() {
           placeImage(x, y);
           requestAnimationFrame(() => {
