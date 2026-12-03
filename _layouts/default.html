@@ -122,22 +122,62 @@
     setLanguage(savedLanguage, false);
   </script>
 
-  <script>
+<script>
     (function () {
       const links = document.querySelectorAll('.gafam-link');
       const box = document.getElementById('gafam-lightbox');
       if (!box || links.length === 0) return;
 
       const closeButton = box.querySelector('.lightbox-close');
+      const image = box.querySelector('.lightbox-image');
+      const margin = 16;
       let lastFocused = null;
+
+      function placeImage(x, y) {
+        const width = image.offsetWidth;
+        const height = image.offsetHeight;
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+
+        let left = x - width / 2;
+        let top = y - height / 2;
+
+        left = Math.max(margin, Math.min(left, viewportWidth - width - margin));
+        top = Math.max(margin, Math.min(top, viewportHeight - height - margin));
+
+        image.style.left = left + 'px';
+        image.style.top = top + 'px';
+        image.style.transformOrigin = (x - left) + 'px ' + (y - top) + 'px';
+      }
 
       function openBox(event) {
         event.preventDefault();
         lastFocused = document.activeElement;
-        box.classList.add('open');
-        box.setAttribute('aria-hidden', 'false');
-        document.body.classList.add('no-scroll');
-        setTimeout(() => closeButton.focus(), 50);
+
+        let x = event.clientX;
+        let y = event.clientY;
+
+        if (x === 0 && y === 0) {
+          const rect = event.currentTarget.getBoundingClientRect();
+          x = rect.left + rect.width / 2;
+          y = rect.top + rect.height / 2;
+        }
+
+        function show() {
+          placeImage(x, y);
+          requestAnimationFrame(() => {
+            box.classList.add('open');
+            box.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('no-scroll');
+            setTimeout(() => closeButton.focus(), 50);
+          });
+        }
+
+        if (image.complete && image.naturalWidth > 0) {
+          show();
+        } else {
+          image.addEventListener('load', show, { once: true });
+        }
       }
 
       function closeBox() {
