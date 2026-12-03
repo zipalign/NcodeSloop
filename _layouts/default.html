@@ -22,26 +22,35 @@
       </div>
     </div>
 
-    <header class="site-header">
+    <header class="hero">
       <h1 class="site-title">
         <a class="site-title-link" href="{{ '/' | relative_url }}">
           NcodeSloop<span class="cursor" aria-hidden="true">_</span>
         </a>
       </h1>
 
-      <nav class="main-nav" aria-label="Navigazione principale">
-        <a href="{{ '/articles.html' | relative_url }}" data-nav-lang="it">Articoli</a>
-        <a href="{{ '/articles.html' | relative_url }}" data-nav-lang="en">Articles</a>
+      <p class="site-description" data-lang-text="it">
+        Cybersecurity, UX/UI e software libero. Strumenti aperti, interfacce
+        rispettose, controllo nelle mani dell’utente.
+      </p>
 
-        <a href="{{ '/topics.html' | relative_url }}" data-nav-lang="it">Argomenti</a>
-        <a href="{{ '/topics.html' | relative_url }}" data-nav-lang="en">Topics</a>
-
-        <a href="{{ '/about.html' | relative_url }}" data-nav-lang="it">Chi sono</a>
-        <a href="{{ '/about.html' | relative_url }}" data-nav-lang="en">About</a>
-
-        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-      </nav>
+      <p class="site-description hidden" data-lang-text="en">
+        Cybersecurity, UX/UI and free software. Open tools, respectful
+        interfaces, control in the hands of the user.
+      </p>
     </header>
+
+    <nav class="main-nav" aria-label="Navigazione principale">
+      <a href="{{ '/articles.html' | relative_url }}" data-lang-text="it">Articoli</a>
+      <a href="{{ '/topics.html' | relative_url }}" data-lang-text="it">Argomenti</a>
+      <a href="{{ '/about.html' | relative_url }}" data-lang-text="it">Chi sono</a>
+      <a href="{{ '/feed.xml' | relative_url }}" data-lang-text="it">RSS</a>
+
+      <a href="{{ '/articles.html' | relative_url }}" data-lang-text="en" class="hidden">Articles</a>
+      <a href="{{ '/topics.html' | relative_url }}" data-lang-text="en" class="hidden">Topics</a>
+      <a href="{{ '/about.html' | relative_url }}" data-lang-text="en" class="hidden">About</a>
+      <a href="{{ '/feed.xml' | relative_url }}" data-lang-text="en" class="hidden">RSS</a>
+    </nav>
 
     <main>
       {{ content }}
