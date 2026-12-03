@@ -3,106 +3,93 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NcodeSloop — Cybersecurity, UX/UI e software libero</title>
-  <meta name="description" content="Articoli su cybersicurezza, UX/UI etica, software FOSS e sovranità digitale.">
+  <title>NcodeSloop</title>
+  <meta name="description" content="Cybersecurity, UX/UI e software libero. Strumenti aperti, interfacce rispettose, controllo nelle mani dell’utente.">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
-  <link rel="alternate" type="application/rss+xml" title="NcodeSloop RSS" href="feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 
 <body>
-  <header class="site-header">
-    <p class="site-label">
-  // ncodesloop
-<img
-  src="https://img.shields.io/badge/NCODE-sloop-7ef0b0"
-  alt="NCODE sloop"
-  style="vertical-align: middle; margin-left: 10px;"
->
+  <div class="page">
 
-<a href="https://www.gnu.org/philosophy/free-sw.html" target="_blank" rel="noopener">
-  <img
-    src="https://img.shields.io/badge/FOSS-libre-7ef0b0"
-    alt="FOSS libre"
-    style="vertical-align: middle; margin-left: 6px;"
-  >
-</a>
-</p>
+    <div class="language-switch" role="group" aria-label="Selezione lingua">
+      <button type="button" class="lang-button active" data-lang="it" aria-pressed="true">IT</button>
+      <button type="button" class="lang-button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
 
-    <h1>NcodeSloop</h1>
+    <header class="hero">
+      <h1 class="site-title">
+        NcodeSloop<span class="cursor" aria-hidden="true">_</span>
+      </h1>
 
-    <p class="site-intro">
-      Cybersecurity, UX/UI e software libero.<br>
-      Strumenti aperti, interfacce rispettose, controllo nelle mani dell’utente.
-    </p>
+      <p class="site-description" data-lang-text="it">
+        Cybersecurity, UX/UI e software libero. Strumenti aperti, interfacce
+        rispettose, controllo nelle mani dell’utente.
+      </p>
 
-<nav class="site-nav">
-  <a href="#articoli">Articoli</a>
-  <a href="topics.html">Argomenti</a>
-  <a href="about.html">Chi sono</a>
-  <a href="feed.xml" title="Feed RSS">RSS</a>
-</nav>
+      <p class="site-description hidden" data-lang-text="en">
+        Cybersecurity, UX/UI and free software. Open tools, respectful
+        interfaces, control in the hands of the user.
+      </p>
+    </header>
+
+    <nav class="main-nav" aria-label="Navigazione principale">
+      <a href="#articoli" data-lang-text="it">Articoli</a>
+      <a href="#topics" data-lang-text="it">Argomenti</a>
+      <a href="#about" data-lang-text="it">Chi sono</a>
+      <a href="#rss" data-lang-text="it">RSS</a>
+
+      <a href="#articles" data-lang-text="en" class="hidden">Articles</a>
+      <a href="#topics" data-lang-text="en" class="hidden">Topics</a>
+      <a href="#about" data-lang-text="en" class="hidden">About</a>
+      <a href="#rss" data-lang-text="en" class="hidden">RSS</a>
     </nav>
-  </header>
 
-  <main>
-    <section id="articoli">
-      <h2>// Articoli</h2>
-
-      <article class="post">
-        <p class="post-meta">2026-11-25 · FOSS · Privacy</p>
-        <h3><a href="articles/2026-11-25-privacy-senza-big-tech.html">Privacy senza big tech</a></h3>
-        <p>
-          Come ridurre la dipendenza dai servizi proprietari scegliendo alternative libere,
-          locali e rispettose della privacy.
-        </p>
-      </article>
-
-      <article class="post">
-        <p class="post-meta">2026-11-25 · UX/UI · Etica</p>
-        <h3><a href="articles/2026-11-25-ux-senza-dark-patterns.html">UX senza dark patterns</a></h3>
-        <p>
-          Progettare interfacce che aiutano le persone a decidere, invece di manipolarle.
-        </p>
-      </article>
-
-      <article class="post">
-        <p class="post-meta">2026-11-25 · FOSS · Sovranità</p>
-        <h3><a href="articles/2026-11-25-foss-per-controllo.html">FOSS per riprendere il controllo</a></h3>
-        <p>
-          Perché il software libero è una scelta politica, tecnica e pratica.
-        </p>
-      </article>
-    </section>
-
-    <section id="cybersecurity">
-      <h2>// Cybersecurity</h2>
-      <p>
-        Analisi di minacce, difese pratiche, privacy e sicurezza quotidiana:
-        password manager, MFA, backup, rete domestica e strumenti open source.
+    <main>
+      <p class="coming-soon" data-lang-text="it">
+        Le sezioni sono in preparazione.
       </p>
-    </section>
 
-    <section id="ux-ui">
-      <h2>// UX/UI</h2>
-      <p>
-        Interfacce chiare, accessibili e oneste. Design che rispetta l’attenzione,
-        la privacy e la libertà di scelta dell’utente.
+      <p class="coming-soon hidden" data-lang-text="en">
+        Sections are under construction.
       </p>
-    </section>
+    </main>
 
-    <section id="foss">
-      <h2>// FOSS</h2>
-      <p>
-        Software libero, piattaforme federate, self-hosting e alternative alle big tech.
-        Il software libero garantisce la libertà di usare, studiare, modificare e
-        ridistribuire il codice. [225]
-      </p>
-    </section>
-  </main>
+  </div>
 
-  <footer class="site-footer">
-    <p>// NcodeSloop — scritto con software libero.</p>
-  </footer>
+  <script>
+    const buttons = document.querySelectorAll('.lang-button');
+    const italianTexts = document.querySelectorAll('[data-lang-text="it"]');
+    const englishTexts = document.querySelectorAll('[data-lang-text="en"]');
+
+    function setLanguage(language) {
+      buttons.forEach(button => {
+        const isActive = button.dataset.lang === language;
+        button.classList.toggle('active', isActive);
+        button.setAttribute('aria-pressed', isActive);
+      });
+
+      italianTexts.forEach(element => {
+        element.classList.toggle('hidden', language !== 'it');
+      });
+
+      englishTexts.forEach(element => {
+        element.classList.toggle('hidden', language !== 'en');
+      });
+
+      document.documentElement.lang = language;
+    }
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        setLanguage(button.dataset.lang);
+      });
+    });
+
+    setLanguage('it');
+  </script>
 </body>
 </html>
