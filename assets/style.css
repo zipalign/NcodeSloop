@@ -35,10 +35,14 @@ body {
 }
 
 .language-switch {
-  display: inline-flex;
+  display: flex;
   justify-content: flex-end;
-  gap: 0;
   margin-bottom: 4rem;
+}
+
+.language-switch-inner {
+  display: inline-flex;
+  gap: 0;
   border: 1px solid var(--border);
   background: rgba(8, 16, 8, 0.75);
 }
