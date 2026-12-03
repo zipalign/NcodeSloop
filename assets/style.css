@@ -154,6 +154,57 @@ body::before {
   text-shadow:
     0 0 6px rgba(51, 255, 102, 0.28),
     0 0 22px rgba(51, 255, 102, 0.10);
+  animation: title-glitch 7s infinite;
+}
+
+@keyframes title-glitch {
+  0%,
+  96% {
+    transform: translateX(0);
+    text-shadow:
+      0 0 6px rgba(51, 255, 102, 0.28),
+      0 0 22px rgba(51, 255, 102, 0.10);
+  }
+
+  96.4% {
+    transform: translateX(-2px);
+    text-shadow:
+      -2px 0 rgba(255, 70, 70, 0.55),
+      2px 0 rgba(70, 160, 255, 0.55),
+      0 0 10px rgba(51, 255, 102, 0.55);
+  }
+
+  96.8% {
+    transform: translateX(2px);
+    text-shadow:
+      2px 0 rgba(255, 70, 70, 0.55),
+      -2px 0 rgba(70, 160, 255, 0.55),
+      0 0 10px rgba(51, 255, 102, 0.55);
+  }
+
+  97.2% {
+    transform: translateX(-1px);
+    text-shadow:
+      -1px 0 rgba(255, 70, 70, 0.45),
+      1px 0 rgba(70, 160, 255, 0.45),
+      0 0 8px rgba(51, 255, 102, 0.45);
+  }
+
+  97.6% {
+    transform: translateX(1px);
+    text-shadow:
+      1px 0 rgba(255, 70, 70, 0.35),
+      -1px 0 rgba(70, 160, 255, 0.35),
+      0 0 8px rgba(51, 255, 102, 0.40);
+  }
+
+  98%,
+  100% {
+    transform: translateX(0);
+    text-shadow:
+      0 0 6px rgba(51, 255, 102, 0.28),
+      0 0 22px rgba(51, 255, 102, 0.10);
+  }
 }
 
 .cursor {
@@ -238,6 +289,11 @@ body::before {
   .cursor {
     animation: none;
     opacity: 1;
+  }
+
+  .site-title {
+    animation: none;
+    transform: none;
   }
 
   .lang-button,
