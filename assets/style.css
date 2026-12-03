@@ -520,3 +520,68 @@ body.no-scroll {
     animation: none;
   }
 }
+
+:root {
+  --bg-light: #f4f5f2;
+  --surface-light: #ffffff;
+  --border-light: #d8dcd4;
+  --text-light: #1a1f1a;
+  --muted-light: #5a615a;
+  --green-light: #1a7f37;
+  --green-soft-light: #0f5c28;
+}
+
+html[data-theme="light"] {
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --border: var(--border-light);
+  --text: var(--text-light);
+  --muted: var(--muted-light);
+  --green: var(--green-light);
+  --green-soft: var(--green-soft-light);
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1100;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.theme-icon-sun {
+  display: none;
+}
+
+html[data-theme="light"] .theme-icon-sun {
+  display: inline;
+}
+
+html[data-theme="light"] .theme-icon-moon {
+  display: none;
+}
