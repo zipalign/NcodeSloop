@@ -585,3 +585,109 @@ html[data-theme="light"] .theme-icon-sun {
 html[data-theme="light"] .theme-icon-moon {
   display: none;
 }
+html[data-theme="light"] body {
+  background-color: #f4f5f2;
+  background-image:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(26, 127, 55, 0.08) 0%,
+      rgba(244, 245, 242, 0) 65%
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.04) 0,
+      rgba(0, 0, 0, 0.04) 1px,
+      rgba(0, 0, 0, 0) 1px,
+      rgba(0, 0, 0, 0) 3px
+    );
+  background-blend-mode: normal, normal;
+  color: #1a1f1a;
+}
+
+html[data-theme="light"] body::before {
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(0, 0, 0, 0) 45%,
+      rgba(0, 0, 0, 0.08) 100%
+    );
+}
+
+html[data-theme="light"] a,
+html[data-theme="light"] .main-nav a {
+  color: #1a7f37;
+}
+
+html[data-theme="light"] a:hover,
+html[data-theme="light"] a:focus-visible,
+html[data-theme="light"] .main-nav a:hover,
+html[data-theme="light"] .main-nav a:focus-visible {
+  color: #0f5c28;
+  text-shadow: none;
+}
+
+html[data-theme="light"] .site-title-link {
+  color: #1a7f37;
+  text-shadow: none;
+}
+
+html[data-theme="light"] .site-title-link:hover,
+html[data-theme="light"] .site-title-link:focus-visible {
+  color: #0f5c28;
+  text-shadow: none;
+}
+
+html[data-theme="light"] .site-description,
+html[data-theme="light"] .site-points {
+  color: #2a332a;
+}
+
+html[data-theme="light"] .site-points li::before {
+  color: #1a7f37;
+}
+
+html[data-theme="light"] .lang-button {
+  color: #5a615a;
+  border-color: #d8dcd4;
+}
+
+html[data-theme="light"] .lang-button:hover,
+html[data-theme="light"] .lang-button:focus-visible {
+  color: #1a7f37;
+  border-color: #1a7f37;
+}
+
+html[data-theme="light"] .lang-button.active {
+  background: #1a7f37;
+  border-color: #1a7f37;
+  color: #ffffff;
+}
+
+html[data-theme="light"] .language-switch-inner {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+html[data-theme="light"] .lightbox {
+  background: rgba(244, 245, 242, 0.88);
+}
+
+html[data-theme="light"] .lightbox-image {
+  border-color: #d8dcd4;
+  box-shadow: 0 0 30px rgba(26, 127, 55, 0.15);
+}
+
+html[data-theme="light"] .lightbox-close {
+  border-color: #d8dcd4;
+  color: #1a7f37;
+}
+
+html[data-theme="light"] .theme-toggle {
+  background: #ffffff;
+  border-color: #d8dcd4;
+  color: #1a1f1a;
+}
+
+html[data-theme="light"] .theme-toggle:hover {
+  border-color: #1a7f37;
+  color: #1a7f37;
+}
