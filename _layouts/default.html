@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
 
-<body>
+<body data-is-article="{% if page.article %}true{% else %}false{% endif %}">
 <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambia tema / Toggle theme" aria-pressed="false">
     <span class="theme-icon theme-icon-sun" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -146,7 +146,19 @@
 
     languageButtons.forEach(button => {
       button.addEventListener('click', () => {
-        setLanguage(button.dataset.lang);
+        const targetLang = button.dataset.lang;
+        const currentLang = document.documentElement.lang || 'it';
+
+        if (document.body.dataset.isArticle === 'true' && targetLang !== currentLang) {
+          const translations = {{ site.posts | where: 'ref', page.ref | jsonify }};
+          const target = translations.find(p => p.lang === targetLang);
+          if (target) {
+            window.location.href = target.url;
+            return;
+          }
+        }
+
+        setLanguage(targetLang);
       });
     });
 
