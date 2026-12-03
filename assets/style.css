@@ -356,3 +356,7 @@ body::before {
     border-bottom-color: #ffffff;
   }
 }
+
+main {
+  margin-top: 4rem;
+}
