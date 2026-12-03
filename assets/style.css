@@ -193,10 +193,6 @@ a:focus-visible {
   transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 
-.lang-button:last-child {
-  border-right: 0;
-}
-
 .lang-button:hover,
 .lang-button:focus-visible {
   color: var(--green);
