@@ -301,6 +301,32 @@ body::before {
   display: none !important;
 }
 
+.site-points {
+  width: fit-content;
+  max-width: 42rem;
+  margin: 1.75rem auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  font-size: clamp(0.9rem, 2.4vw, 1.05rem);
+  font-weight: 400;
+  color: #cfe9d6;
+  letter-spacing: 0.01em;
+}
+
+.site-points li {
+  position: relative;
+  padding-left: 1.4em;
+  margin-bottom: 0.4rem;
+}
+
+.site-points li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--green);
+}
+
 @media (max-width: 560px) {
   .page {
     padding-top: 1.25rem;
