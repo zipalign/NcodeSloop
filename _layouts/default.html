@@ -3,6 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <title>{% if page.title %}{{ page.title }} — ./NcodeSloop{% else %}./NcodeSloop{% endif %}</title>
   <meta name="description" content="{{ page.description | default: site.description }}">
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" type="image/x-icon">
@@ -13,6 +23,10 @@
 </head>
 
 <body>
+  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambia tema / Toggle theme" aria-pressed="false">
+    <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+    <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+  </button>
   <div class="page">
 
     <div class="topbar">
@@ -219,6 +233,28 @@
       }
 
       setTimeout(type, 400);
+    })();
+  </script>
+   <script>
+    (function () {
+      const toggle = document.getElementById('theme-toggle');
+      if (!toggle) return;
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        toggle.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+      }
+
+      toggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = current === 'light' ? 'dark' : 'light';
+        applyTheme(next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
     })();
   </script>
 </body>
