@@ -207,3 +207,24 @@ body {
     transition: none;
   }
 }
+
+@media (prefers-contrast: more) {
+  .site-title {
+    text-shadow: none;
+  }
+
+  .site-description {
+    color: #ffffff;
+  }
+
+  .main-nav a {
+    color: #ffffff;
+    border-bottom-color: #ffffff;
+  }
+
+  .main-nav a:hover,
+  .main-nav a:focus-visible {
+    color: #ffffff;
+    border-bottom-color: #ffffff;
+  }
+}
