@@ -50,11 +50,9 @@
 
     <div class="topbar">
       <nav class="main-nav" aria-label="Navigazione principale">
-        <a href="{{ '/articles.html' | relative_url }}" data-lang-text="it">Articoli</a>
         <a href="{{ '/about.html' | relative_url }}" data-lang-text="it">Chi sono</a>
         <a href="{{ '/feed.xml' | relative_url }}" data-lang-text="it">RSS</a>
 
-        <a href="{{ '/articles.html' | relative_url }}" data-lang-text="en" class="hidden">Articles</a>
         <a href="{{ '/about.html' | relative_url }}" data-lang-text="en" class="hidden">About</a>
         <a href="{{ '/feed.xml' | relative_url }}" data-lang-text="en" class="hidden">RSS</a>
       </nav>
@@ -89,13 +87,32 @@
     </header>
 
     <main>
-      <p class="coming-soon" data-lang-text="it">
-        Le sezioni sono in preparazione.
-      </p>
+      <section class="articles-section">
+        <h2 class="section-title" data-lang-text="it">//Articoli</h2>
+        <h2 class="section-title hidden" data-lang-text="en">//Articles</h2>
 
-      <p class="coming-soon hidden" data-lang-text="en">
-        Sections are under construction.
-      </p>
+        <div class="article-grid" data-lang-text="it">
+          {% for post in site.posts %}
+            {% if post.lang == 'it' %}
+            <a href="{{ post.url | relative_url }}" class="article-card">
+              <span class="article-card-title">{{ post.title }}</span>
+              <span class="article-card-date">{{ post.date | date: '%Y-%m-%d' }}</span>
+            </a>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <div class="article-grid hidden" data-lang-text="en">
+          {% for post in site.posts %}
+            {% if post.lang == 'en' %}
+            <a href="{{ post.url | relative_url }}" class="article-card">
+              <span class="article-card-title">{{ post.title }}</span>
+              <span class="article-card-date">{{ post.date | date: '%Y-%m-%d' }}</span>
+            </a>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </section>
     </main>
 
   </div>
