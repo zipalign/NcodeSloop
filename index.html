@@ -18,12 +18,24 @@
 <body>
   <div class="page">
 
-    <div class="language-switch">
-  <div class="language-switch-inner" role="group" aria-label="Selezione lingua">
-    <button type="button" class="lang-button active" data-lang="it" aria-pressed="true">IT</button>
-    <button type="button" class="lang-button" data-lang="en" aria-pressed="false">EN</button>
-  </div>
-</div>
+    <div class="topbar">
+      <nav class="main-nav" aria-label="Navigazione principale">
+        <a href="{{ '/articles.html' | relative_url }}" data-lang-text="it">Articoli</a>
+        <a href="{{ '/about.html' | relative_url }}" data-lang-text="it">Chi sono</a>
+        <a href="{{ '/feed.xml' | relative_url }}" data-lang-text="it">RSS</a>
+
+        <a href="{{ '/articles.html' | relative_url }}" data-lang-text="en" class="hidden">Articles</a>
+        <a href="{{ '/about.html' | relative_url }}" data-lang-text="en" class="hidden">About</a>
+        <a href="{{ '/feed.xml' | relative_url }}" data-lang-text="en" class="hidden">RSS</a>
+      </nav>
+
+      <div class="language-switch">
+        <div class="language-switch-inner" role="group" aria-label="Selezione lingua">
+          <button type="button" class="lang-button" data-lang="it">IT</button>
+          <button type="button" class="lang-button" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
 
     <header class="hero">
       <h1 class="site-title">
@@ -44,16 +56,6 @@
         <li>Put control back in the hands of the user</li>
       </ul>
     </header>
-
-    <nav class="main-nav" aria-label="Navigazione principale">
-      <a href="{{ '/articles.html' | relative_url }}" data-lang-text="it">Articoli</a>
-      <a href="{{ '/about.html' | relative_url }}" data-lang-text="it">Chi sono</a>
-      <a href="{{ '/feed.xml' | relative_url }}" data-lang-text="it">RSS</a>
-
-      <a href="{{ '/articles.html' | relative_url }}" data-lang-text="en" class="hidden">Articles</a>
-      <a href="{{ '/about.html' | relative_url }}" data-lang-text="en" class="hidden">About</a>
-      <a href="{{ '/feed.xml' | relative_url }}" data-lang-text="en" class="hidden">RSS</a>
-    </nav>
 
     <main>
       <p class="coming-soon" data-lang-text="it">
