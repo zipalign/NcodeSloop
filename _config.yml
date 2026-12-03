@@ -1,0 +1,17 @@
+title: NcodeSloop
+description: >-
+  Cybersecurity, UX/UI e software libero. Strumenti aperti, interfacce
+  rispettose, controllo nelle mani dell’utente.
+
+url: "https://zipalign.github.io"
+baseurl: "/NcodeSloop"
+
+markdown: kramdown
+permalink: /articles/:year/:month/:day/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: post
