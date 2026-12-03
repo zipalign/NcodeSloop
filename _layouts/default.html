@@ -86,7 +86,7 @@
       {% if page.article %}
       <section class="articles-section">
         <h2 class="section-title article-page-title">
-          <span id="article-title-text"></span><span class="cursor" aria-hidden="true">_</span>
+          {{ page.title }}
         </h2>
         <div class="article-content">
           {{ content }}
@@ -278,26 +278,6 @@
       function type() {
         if (index <= text.length) {
           titleText.textContent = text.slice(0, index);
-          index++;
-          setTimeout(type, speed);
-        }
-      }
-
-      setTimeout(type, 400);
-    })();
-  </script>
-  <script>
-    (function () {
-      const articleTitle = document.getElementById('article-title-text');
-      if (!articleTitle) return;
-
-      const text = '{{ page.title | default: "" }}';
-      const speed = 150;
-      let index = 0;
-
-      function type() {
-        if (index <= text.length) {
-          articleTitle.textContent = text.slice(0, index);
           index++;
           setTimeout(type, speed);
         }
