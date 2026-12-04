@@ -72,7 +72,7 @@ JOIN jid j
 ON c.jid_row_id = j._id
 WHERE j.raw_string LIKE '%@g.us'
 ORDER BY c._id ASC;
-" > gruppi_whatsapp.csv
+" > whatsapp_groups.csv
 ```
 
 you will get a CSV file with all the groups present in the WhatsApp database, to use as a matrix for exporting chats and related attachments.
