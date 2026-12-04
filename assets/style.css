@@ -688,3 +688,10 @@ html[data-theme="light"] .theme-icon-moon {
   font-size: 0.75rem;
   letter-spacing: 0.05em;
 }
+.whoami-text p {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-color);
+  margin-bottom: 1rem;
+}

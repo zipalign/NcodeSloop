@@ -1,92 +1,300 @@
+---
+---
+
 <!doctype html>
 <html lang="it">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chi sono — NcodeSloop</title>
-  <meta name="description" content="NcodeSloop: cybersicurezza, UX/UI etica, software FOSS e sovranità digitale.">
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <title>./whoami? — ./NcodeSloop</title>
+  <meta name="description" content="Chi sono, cosa faccio e perché esiste ./NcodeSloop.">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 
 <body>
-  <header class="site-header">
-    <p class="site-label"><a href="index.html">// ncodesloop</a></p>
-    <h1>Chi sono</h1>
-    <p class="site-intro">
-      Scrivo di cybersicurezza, UX/UI etica, software libero e sovranità digitale.
-    </p>
-<nav class="site-nav">
-  <a href="index.html">Home</a>
-  <a href="topics.html">Argomenti</a>
-  <a href="feed.xml" title="Feed RSS">RSS</a>
-</nav>
-  </header>
+<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambia tema / Toggle theme" aria-pressed="false">
+    <span class="theme-icon theme-icon-sun" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2"></path>
+        <path d="M12 20v2"></path>
+        <path d="M4.93 4.93l1.41 1.41"></path>
+        <path d="M17.66 17.66l1.41 1.41"></path>
+        <path d="M2 12h2"></path>
+        <path d="M20 12h2"></path>
+        <path d="M6.34 17.66l-1.41 1.41"></path>
+        <path d="M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+    </span>
+    <span class="theme-icon theme-icon-moon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </span>
+  </button>
+  <div class="page">
 
-  <main>
-    <section>
-      <h2>// Perché NcodeSloop</h2>
+    <div class="topbar">
+      <nav class="main-nav" aria-label="Navigazione principale">
+        <a href="{{ '/index.html' | relative_url }}" data-lang-text="it">home</a>
+        <a href="{{ '/feed.xml' | relative_url }}" data-lang-text="it">RSS</a>
 
-      <p>
-        <strong>NcodeSloop</strong> nasce come spazio per esplorare la tecnologia
-        senza accettare passivamente i modelli chiusi delle grandi piattaforme.
-      </p>
+        <a href="{{ '/index.html' | relative_url }}" data-lang-text="en" class="hidden">home</a>
+        <a href="{{ '/feed.xml' | relative_url }}" data-lang-text="en" class="hidden">RSS</a>
+      </nav>
 
-      <p>
-        Qui trovi analisi pratiche sulla sicurezza digitale, riflessioni su interfacce
-        che rispettano le persone e guide per scegliere strumenti liberi, locali e
-        controllabili.
-      </p>
-    </section>
+      <div class="language-switch">
+        <div class="language-switch-inner" role="group" aria-label="Selezione lingua">
+          <button type="button" class="lang-button" data-lang="it">IT</button>
+          <button type="button" class="lang-button" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
 
-    <section>
-      <h2>// Di cosa scrivo</h2>
+<header class="hero">
+      <h1 class="site-title">
+  <a class="site-title-link" href="index.html">
+    <span id="site-title-text"></span><span class="cursor" aria-hidden="true">_</span>
+  </a>
+</h1>
 
-      <ul>
-        <li><strong>Cybersecurity:</strong> password, MFA, backup, privacy, rete domestica e minacce quotidiane.</li>
-        <li><strong>UX/UI:</strong> accessibilità, chiarezza, interfacce oneste e design senza manipolazione.</li>
-        <li><strong>FOSS:</strong> software libero, self-hosting, piattaforme federate e alternative alle big tech.</li>
-        <li><strong>Sovranità digitale:</strong> controllo dei dati, interoperabilità e autonomia tecnologica.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>// FOSS</h2>
-
-      <p>
-        Il software libero garantisce quattro libertà fondamentali:
-      </p>
-
-      <ul>
-        <li>Usare il programma per qualsiasi scopo.</li>
-        <li>Studiare come funziona e modificarlo.</li>
-        <li>Ridistribuirne copie.</li>
-        <li>Distribuire versioni modificate.</li>
+      <ul class="site-points" data-lang-text="it">
+        <li>Mitigare la raccolta di dati da parte dei <a href="{{ '/assets/gafam.png' | relative_url }}" class="gafam-link">GAFAM</a></li>
+        <li>Trovare alternative valide ai software mainstream</li>
+        <li>Privacy, controllo e cifratura</li>
       </ul>
 
-      <p>
-        Queste libertà rendono possibile controllare gli strumenti digitali invece di
-        esserne dipendenti. [277]
-      </p>
-    </section>
+      <ul class="site-points hidden" data-lang-text="en">
+        <li>Mitigate data collection by <a href="{{ '/assets/gafam.png' | relative_url }}" class="gafam-link">GAFAM</a></li>
+        <li>Find viable alternatives to mainstream software</li>
+        <li>Privacy, control and encryption</li>
+      </ul>
+      
+    </header>
 
-    <section>
-      <h2>// Contatti</h2>
+    <main>
+      <section class="whoami-section">
+        <h2 class="section-title" data-lang-text="it">./whoami?</h2>
+        <h2 class="section-title hidden" data-lang-text="en">./whoami?</h2>
 
-      <p>
-        Puoi trovare il codice e i contenuti di questo sito sul repository GitHub:
-      </p>
+        <div class="whoami-text" data-lang-text="it">
+          <p>Who I am?</p>
+          <p>In the back of my awareness I find words<br>
+          I will call myself...<br>
+          GOD<br>
+          And I will spend the rest of forever<br>
+          Trying to figure out who I am</p>
+        </div>
 
-      <p>
-        <a href="https://github.com/zipalign/NcodeSloop">github.com/zipalign/NcodeSloop</a>
-      </p>
-    </section>
+        <div class="whoami-text hidden" data-lang-text="en">
+          <p>Who I am?</p>
+          <p>In the back of my awareness I find words<br>
+          I will call myself...<br>
+          GOD<br>
+          And I will spend the rest of forever<br>
+          Trying to figure out who I am</p>
+        </div>
+      </section>
+    </main>
 
-    <p><a href="index.html">← Torna alla home</a></p>
-  </main>
+  </div>
 
-  <footer class="site-footer">
-    <p>// NcodeSloop — scritto con software libero.</p>
-  </footer>
+  <div class="lightbox" id="gafam-lightbox" role="dialog" aria-modal="true" aria-label="GAFAM" aria-hidden="true">
+    <button type="button" class="lightbox-close" aria-label="Chiudi / Close">×</button>
+    <img src="{{ '/assets/gafam.png' | relative_url }}" alt="GAFAM" class="lightbox-image">
+  </div>
+
+  <script>
+  const buttons = document.querySelectorAll('.lang-button');
+  const italianTexts = document.querySelectorAll('[data-lang-text="it"]');
+  const englishTexts = document.querySelectorAll('[data-lang-text="en"]');
+  const storageKey = 'ncodesloop-language';
+
+  function setLanguage(language, savePreference = true) {
+    if (language !== 'it' && language !== 'en') {
+      language = 'it';
+    }
+
+    buttons.forEach(button => {
+      const isActive = button.dataset.lang === language;
+      button.classList.toggle('active', isActive);
+      button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+
+    italianTexts.forEach(element => {
+      element.classList.toggle('hidden', language !== 'it');
+    });
+
+    englishTexts.forEach(element => {
+      element.classList.toggle('hidden', language !== 'en');
+    });
+
+    document.documentElement.lang = language;
+
+    if (savePreference) {
+      try {
+        localStorage.setItem(storageKey, language);
+      } catch (error) {
+        // Se lo storage non è disponibile, il sito continua a funzionare.
+      }
+    }
+  }
+
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      setLanguage(button.dataset.lang);
+    });
+  });
+
+  let savedLanguage = 'it';
+
+  try {
+    savedLanguage = localStorage.getItem(storageKey) || 'it';
+  } catch (error) {
+    savedLanguage = 'it';
+  }
+
+  setLanguage(savedLanguage, false);
+</script>
+
+  <script>
+    (function () {
+      const links = document.querySelectorAll('.gafam-link');
+      const box = document.getElementById('gafam-lightbox');
+      if (!box || links.length === 0) return;
+
+      const closeButton = box.querySelector('.lightbox-close');
+      const image = box.querySelector('.lightbox-image');
+      const margin = 16;
+      let lastFocused = null;
+
+      function placeImage(x, y) {
+        const width = image.offsetWidth;
+        const height = image.offsetHeight;
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+
+        let left = x;
+        let top = y;
+
+        left = Math.max(margin, Math.min(left, viewportWidth - width - margin));
+        top = Math.max(margin, Math.min(top, viewportHeight - height - margin));
+
+        image.style.left = left + 'px';
+        image.style.top = top + 'px';
+        image.style.transformOrigin = (x - left) + 'px ' + (y - top) + 'px';
+      }
+
+      function openBox(event) {
+        event.preventDefault();
+        lastFocused = document.activeElement;
+
+        let x = event.clientX;
+        let y = event.clientY;
+
+        if (x === 0 && y === 0) {
+          const rect = event.currentTarget.getBoundingClientRect();
+          x = rect.left + rect.width / 2;
+          y = rect.top + rect.height / 2;
+        }
+
+        const theme = document.documentElement.dataset.theme || 'dark';
+        const imageSrc = theme === 'light' ? '{{ "/assets/gafam_light.png" | relative_url }}' : '{{ "/assets/gafam.png" | relative_url }}';
+        image.src = imageSrc;
+
+        function show() {
+          placeImage(x, y);
+          requestAnimationFrame(() => {
+            box.classList.add('open');
+            box.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('no-scroll');
+            setTimeout(() => closeButton.focus(), 50);
+          });
+        }
+
+        if (image.complete && image.naturalWidth > 0) {
+          show();
+        } else {
+          image.addEventListener('load', show, { once: true });
+        }
+      }
+
+      function closeBox() {
+        box.classList.remove('open');
+        box.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('no-scroll');
+        if (lastFocused) lastFocused.focus();
+      }
+
+      links.forEach(link => link.addEventListener('click', openBox));
+      closeButton.addEventListener('click', closeBox);
+
+      box.addEventListener('click', event => {
+        if (event.target === box) closeBox();
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && box.classList.contains('open')) {
+          closeBox();
+        }
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      const titleText = document.getElementById('site-title-text');
+      if (!titleText) return;
+
+      const text = './NcodeSloop';
+      const speed = 150;
+      let index = 0;
+
+      function type() {
+        if (index <= text.length) {
+          titleText.textContent = text.slice(0, index);
+          index++;
+          setTimeout(type, speed);
+        }
+      }
+
+      setTimeout(type, 400);
+    })();
+  </script>
+   <script>
+    (function () {
+      const toggle = document.getElementById('theme-toggle');
+      if (!toggle) return;
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        toggle.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+      }
+
+      toggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = current === 'light' ? 'dark' : 'light';
+        applyTheme(next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+    })();
+  </script>
 </body>
 </html>
