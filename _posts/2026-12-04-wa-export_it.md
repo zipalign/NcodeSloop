@@ -19,29 +19,29 @@ Il requisito fondamentale per poter proseguire è avere ottenuto i permessi di r
 
 Bisogna quindi tirare fuori dal telefono questi 2 file:
 
-- `msgstore.db`
-- `wa.db`
+- <span class="inline-path">msgstore.db</span>
+- <span class="inline-path">wa.db</span>
 
-Entrambi archiviati sotto `/data/data/com.whatsapp/databases` [directory navigabile solo coi permessi di root].
+Entrambi archiviati sotto <span class="inline-path">/data/data/com.whatsapp/databases</span> [directory navigabile solo coi permessi di root].
 
 Una volta estratti i file dal loro percorso di salvataggio, vanno copiati su una directory del PC.
 
 Uso ancora una macchina con Windows 10, sto ovviamente valutando il passaggio a una distro GNU/Linux per riottenere quelle vibes a me tanto care nel lontano 2008, ma è ancora un progetto work in progress.
 
-I due file di cui sopra vanno messi nella root di una directory creata ad hoc [meglio se a un percorso breve, tipo `X:\WA-Export`].
+I due file di cui sopra vanno messi nella root di una directory creata ad hoc [meglio se a un percorso breve, tipo <span class="inline-path">X:\WA-Export</span>].
 
-Sempre all'interno di quella directory poi, va copiata la directory `/Media` presente al percorso `Android/media/com.whatsapp/WhatsApp`. Questa directory è navigabile sul telefono anche senza permessi di root, ma dal momento che sia per dimensione che per numero di file e sottodirectory allocate è una cartella piuttosto ostica da copiare fuori dal telefono con un banale cavo USB tramite protocollo MTP, io ho trovato un metodo alternativo.
+Sempre all'interno di quella directory poi, va copiata la directory <span class="inline-path">/Media</span> presente al percorso <span class="inline-path">Android/media/com.whatsapp/WhatsApp</span>. Questa directory è navigabile sul telefono anche senza permessi di root, ma dal momento che sia per dimensione che per numero di file e sottodirectory allocate è una cartella piuttosto ostica da copiare fuori dal telefono con un banale cavo USB tramite protocollo MTP, io ho trovato un metodo alternativo.
 
 Usando [Autosync di ttxapps](https://play.google.com/store/apps/details?id=com.ttxapps.autosync){:target="_blank"}, ho configurato una directory sul mio account pCloud per sincronizzarsi automaticamente con quel percorso. In questo modo i file e la struttura originale di archiviazione vengono mantenuti intatti e in più ho una copia di backup su cloud.
 
-Dal momento che quella stessa directory su pCloud la posso sincronizzare anche sul PC, è molto più rapido e comodo avere già una copia pronta sul computer da poter copincollare nella directory di esportazione, tipo `X:\WA-Export`.
+Dal momento che quella stessa directory su pCloud la posso sincronizzare anche sul PC, è molto più rapido e comodo avere già una copia pronta sul computer da poter copincollare nella directory di esportazione, tipo <span class="inline-path">X:\WA-Export</span>.
 
-Ricapitolando quindi, avrò una directory chiamata `WA-Export` con al suo interno la directory `\Media` di WhatsApp, esportata dal telefono, e i due file `.db` esportati dalla directory accessibile solo coi permessi di root.
+Ricapitolando quindi, avrò una directory chiamata <span class="inline-path">WA-Export</span> con al suo interno la directory <span class="inline-path">\Media</span> di WhatsApp, esportata dal telefono, e i due file <span class="inline-path">.db</span> esportati dalla directory accessibile solo coi permessi di root.
 
 Ora dovrò copiare al suo interno altri 2 file:
 
 - [Questo script in Python]({{ '/assets/files/WA-export/wa_single_chat_exporter.py' | relative_url }}){:target="_blank"} [bisogna ovviamente avere [Python](https://www.python.org/downloads/){:target="_blank"} installato sulla propria macchina e aggiungerlo al [PATH]({{ '/assets/files/WA-export/PATH-python.png' | relative_url }}){:target="_blank"} nelle variabili d'ambiente]
-- Il [file `.json`]({{ '/assets/files/WA-export/legacy_emoji_map.json' | relative_url }}){:target="_blank"} con la mappa delle emoji
+- Il [file <span class="inline-path">.json</span>]({{ '/assets/files/WA-export/legacy_emoji_map.json' | relative_url }}){:target="_blank"} con la mappa delle emoji
 
 Ora c'è tutto per iniziare l'esportazione.
 
@@ -53,11 +53,11 @@ py wa_single_chat_exporter.py --db msgstore.db --wa-db wa.db --media-root Media 
 
 Va sostituito ovviamente il numero di telefono del contatto [senza prefisso internazionale] e si può personalizzare il nome del contatto che apparirà nella directory creata ad hoc.
 
-Ho aggiunto allo script il suffisso `--page-size 200` al fine di non appesantire la pagina HTML creata, utile soprattutto per conversazioni ricche di contenuti.
+Ho aggiunto allo script il suffisso <span class="inline-path">--page-size 200</span> al fine di non appesantire la pagina HTML creata, utile soprattutto per conversazioni ricche di contenuti.
 
-Per quanto riguarda invece i gruppi, il procedimento è piuttosto simile, ma bisogna ottenere la lista dei relativi `chat_id`, `chat_jid` e `group_name`.
+Per quanto riguarda invece i gruppi, il procedimento è piuttosto simile, ma bisogna ottenere la lista dei relativi <span class="inline-path">chat_id</span>, <span class="inline-path">chat_jid</span> e <span class="inline-path">group_name</span>.
 
-Per farlo, sempre tramite cmd o PowerShell, bisogna prima scaricare [SQLite](https://sqlite.org/download.html){:target="_blank"} [per me il file `.zip` di `sqlite-tools-win-x64`] e posizionare i file contenuti nello `.zip` sotto `C:` nella directory `\sqlite`.
+Per farlo, sempre tramite cmd o PowerShell, bisogna prima scaricare [SQLite](https://sqlite.org/download.html){:target="_blank"} [per me il file <span class="inline-path">.zip</span> di <span class="inline-path">sqlite-tools-win-x64</span>] e posizionare i file contenuti nello <span class="inline-path">.zip</span> sotto <span class="inline-path">C:</span> nella directory <span class="inline-path">\sqlite</span>.
 
 Fatto ciò, si deve aggiungere anche quella cartella al PATH delle [variabili d'ambiente]({{ '/assets/files/WA-export/PATH-sqlite.png' | relative_url }}){:target="_blank"} del sistema, e poi dare da cmd o PowerShell il comando:
 
@@ -83,7 +83,7 @@ Per farlo, si usa sempre Python con questo comando:
 py wa_single_chat_exporter.py --db msgstore.db --media-root Media --jid 333333333333-1234567890@g.us --output-dir output\gruppo-1234567890 --title "Nome Gruppo"
 ```
 
-Va ovviamente sostituito il JID con quello ricavato all'interno del file `.csv` ottenuto con SQLite, e si può personalizzare il nome della directory di output sostituendo `Nome Gruppo`.
+Va ovviamente sostituito il JID con quello ricavato all'interno del file <span class="inline-path">.csv</span> ottenuto con SQLite, e si può personalizzare il nome della directory di output sostituendo <span class="inline-path">Nome Gruppo</span>.
 
 In questo modo avremo offline, in formato HTML navigabile e con lo stile di una chat a bolle, comprensiva di allegati audio, video e immagini, ogni conversazione importante che era archiviata sull'app di WhatsApp.
 
