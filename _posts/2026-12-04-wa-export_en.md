@@ -22,7 +22,7 @@ you therefore need to extract these 2 files from the phone:
 - `msgstore.db`
 - `wa.db`
 
-both archived under `/data/data/com.whatsapp/databases` [directory navigable only with root permissions].
+both archived under <span class="inline-path">/data/data/com.whatsapp/databases</span> [directory navigable only with root permissions].
 
 once the files have been extracted from their save path, they need to be copied to a directory on the pc.
 
