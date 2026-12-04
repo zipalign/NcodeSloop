@@ -62,7 +62,7 @@
       </div>
     </div>
 
- <header class="hero">
+    <header class="hero">
       <h1 class="site-title">
         <a class="site-title-link" href="{{ '/' | relative_url }}">
           <span id="site-title-text"></span><span class="cursor" aria-hidden="true">_</span>
@@ -81,7 +81,7 @@
         <li>Privacy, control and encryption</li>
       </ul>
     </header>
-    
+
     <main>
       {% if page.article %}
       <section class="articles-section">
@@ -111,12 +111,12 @@
     </footer>
 
   </div>
-  
-<div class="lightbox" id="gafam-lightbox" role="dialog" aria-modal="true" aria-label="GAFAM" aria-hidden="true">
+
+  <div class="lightbox" id="gafam-lightbox" role="dialog" aria-modal="true" aria-label="GAFAM" aria-hidden="true">
     <button type="button" class="lightbox-close" aria-label="Chiudi / Close">×</button>
     <img src="{{ '/assets/gafam.png' | relative_url }}" alt="GAFAM" class="lightbox-image">
   </div>
-  
+
   <script>
     const languageButtons = document.querySelectorAll('.lang-button');
     const storageKey = 'ncodesloop-language';
@@ -213,7 +213,7 @@
     }
   </script>
 
-<script>
+  <script>
     (function () {
       const links = document.querySelectorAll('.gafam-link');
       const box = document.getElementById('gafam-lightbox');
@@ -296,6 +296,7 @@
       });
     })();
   </script>
+
   <script>
     (function () {
       const titleText = document.getElementById('site-title-text');
@@ -315,3 +316,29 @@
 
       setTimeout(type, 400);
     })();
+  </script>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('theme-toggle');
+      if (!toggle) return;
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        toggle.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+      }
+
+      toggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = current === 'light' ? 'dark' : 'light';
+        applyTheme(next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+    })();
+  </script>
+</body>
+</html>
