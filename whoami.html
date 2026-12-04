@@ -51,11 +51,9 @@ permalink: /whoami.html
 
     <div class="topbar">
       <nav class="main-nav" aria-label="Navigazione principale">
-        <a href="{{ '/index.html' | relative_url }}" data-lang-text="it">home</a>
-        <a href="{{ '/feed.xml' | relative_url }}" data-lang-text="it">RSS</a>
+        <a href="{{ '/index.html' | relative_url }}" data-lang-text="it">cd ~</a>
 
-        <a href="{{ '/index.html' | relative_url }}" data-lang-text="en" class="hidden">home</a>
-        <a href="{{ '/feed.xml' | relative_url }}" data-lang-text="en" class="hidden">RSS</a>
+        <a href="{{ '/index.html' | relative_url }}" data-lang-text="en" class="hidden">cd ~</a>
       </nav>
 
       <div class="language-switch">
@@ -115,6 +113,10 @@ permalink: /whoami.html
         </div>
       </section>
     </main>
+
+    <footer class="site-footer">
+      <p>./NcodeSloop &copy; {{ site.time | date: '%Y' }}</p>
+    </footer>
 
   </div>
 
