@@ -706,3 +706,28 @@ html[data-theme="light"] .theme-icon-moon {
   max-width: 100%;
   height: auto;
 }
+pre {
+  background-color: #000000;
+  color: #e6e6e6;
+  border: 1px solid #333333;
+  border-radius: 8px;
+  padding: 16px;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+pre code {
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+  border: 0;
+}
+
+code {
+  background-color: #1a1a1a;
+  color: #e6e6e6;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 0.9em;
+}
