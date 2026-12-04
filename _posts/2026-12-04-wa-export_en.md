@@ -57,7 +57,7 @@ I added the <span class="inline-path">--page-size 200</span> suffix to the scrip
 
 as for groups, the procedure is quite similar, but you need to obtain the list of the relevant <span class="inline-path">chat_id</span>, <span class="inline-path">chat_jid</span> and <span class="inline-path">group_name</span>.
 
-to do this, again via cmd or PowerShell, you first need to download [SQLite](https://sqlite.org/download.html){:target="_blank"} [for me the `.zip` file of `sqlite-tools-win-x64`] and place the files contained in the <span class="inline-path">.zip</span> under <span class="inline-path">C:</span> in the <span class="inline-path">\sqlite</span> directory.
+to do this, again via cmd or PowerShell, you first need to download [SQLite](https://sqlite.org/download.html){:target="_blank"} [for me the <span class="inline-path">.zip</span> file of <span class="inline-path">sqlite-tools-win-x64</span>] and place the files contained in the <span class="inline-path">.zip</span> under <span class="inline-path">C:</span> in the <span class="inline-path">\sqlite</span> directory.
 
 once done, you also need to add that folder to the PATH of the [environment variables]({{ '/assets/files/WA-export/PATH-sqlite.png' | relative_url }}){:target="_blank"} of the system, and then run from cmd or PowerShell the command:
 
