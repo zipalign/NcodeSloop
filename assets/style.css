@@ -511,7 +511,7 @@ body.no-scroll {
 .theme-toggle {
   position: fixed;
   top: 1rem;
-  right: 1rem;
+  left: 1rem;
   z-index: 1100;
   width: 2.75rem;
   height: 2.75rem;
@@ -799,5 +799,10 @@ html[data-theme="light"] .inline-path {
   .article-grid {
     grid-template-columns: 1fr;
     row-gap: 2.5rem;
+  }
+}
+@media (max-width: 700px) {
+  .page {
+    padding-top: 4rem;
   }
 }
