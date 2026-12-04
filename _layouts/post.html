@@ -6,7 +6,6 @@ layout: default
   <header class="post-header">
     <p class="post-meta">
       {{ page.date | date: "%Y-%m-%d" }} ·
-        {{ category }}{% unless forloop.last %} · {% endunless %}
       {% endfor %}
     </p>
 
