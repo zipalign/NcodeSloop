@@ -755,3 +755,49 @@ code {
 html[data-theme="light"] .inline-path {
   color: #000000;
 }
+/* --------------------------------------------
+   Article grid (homepage)
+   -------------------------------------------- */
+
+.article-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2rem;
+  row-gap: 3rem;
+  margin-top: 2rem;
+}
+
+.article-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.article-card-title {
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.article-card-date {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.article-card:hover .article-card-title,
+.article-card:focus-visible .article-card-title {
+  color: var(--link-hover);
+  text-shadow:
+    0 0 6px var(--glow-strong),
+    0 0 18px var(--glow-faint);
+}
+
+@media (max-width: 700px) {
+  .article-grid {
+    grid-template-columns: 1fr;
+    row-gap: 2.5rem;
+  }
+}
