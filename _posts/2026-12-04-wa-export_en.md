@@ -30,7 +30,7 @@ I still use a Windows 10 machine, I am obviously considering switching to a GNU/
 
 the two files above need to be placed in the root of a directory created for this purpose [preferably at a short path, like <span class="inline-path">X:\WA-Export</span>].
 
-also inside that directory, you need to copy the <span class="inline-path">/Media</span> directory present at the path <span class="inline-path">Android/media/com.whatsapp/WhatsApp</span>. this directory is navigable on the phone even without root permissions, but since both in terms of size and number of files and subdirectories allocated it is a rather cumbersome folder to copy out of the phone with a simple USB cable, I found an alternative method.
+also inside that directory, you need to copy the <span class="inline-path">/Media</span> directory present at the path <span class="inline-path">Android/media/com.whatsapp/WhatsApp</span>. this directory is navigable on the phone even without root permissions, but since both in terms of size and number of files and subdirectories allocated it is a rather cumbersome folder to copy out of the phone with a simple USB cable via MTP protocol, I found an alternative method.
 
 using [Autosync by ttxapps](https://play.google.com/store/apps/details?id=com.ttxapps.autosync){:target="_blank"}, I configured a directory on my pCloud account to automatically sync with that path. in this way the files and the original storage structure are kept intact and I also have a backup copy on the cloud.
 
