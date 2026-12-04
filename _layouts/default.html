@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
 
-<body data-is-article="{% if page.article %}true{% else %}false{% endif %}" data-page-lang="{{ page.lang | default: 'it' }}">
+<body data-is-article="{% if page.article %}true{% else %}false{% endif %}" data-page-lang="{{ page.lang | default: 'en' }}">
 <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambia tema / Toggle theme" aria-pressed="false">
     <span class="theme-icon theme-icon-sun" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -111,8 +111,9 @@
   <script>
     const languageButtons = document.querySelectorAll('.lang-button');
     const storageKey = 'ncodesloop-language';
+    const defaultLanguage = 'en';
     const isArticle = document.body.dataset.isArticle === 'true';
-    const pageLang = document.body.dataset.pageLang || 'it';
+    const pageLang = document.body.dataset.pageLang || defaultLanguage;
 
     {% if page.article and page.ref %}
     const translations = [
@@ -131,7 +132,7 @@
 
     function setLanguage(language, savePreference = true) {
       if (language !== 'it' && language !== 'en') {
-        language = 'it';
+        language = defaultLanguage;
       }
 
       document.documentElement.lang = language;
@@ -167,10 +168,12 @@
 
         if (isArticle && targetLang !== pageLang) {
           const target = translations.find(item => item.lang === targetLang);
+
           if (target) {
             try {
               localStorage.setItem(storageKey, targetLang);
             } catch (error) {}
+
             window.location.href = target.url;
             return;
           }
@@ -180,7 +183,25 @@
       });
     });
 
-    setLanguage(pageLang, false);
+    let savedLanguage = defaultLanguage;
+
+    try {
+      savedLanguage = localStorage.getItem(storageKey) || defaultLanguage;
+    } catch (error) {
+      savedLanguage = defaultLanguage;
+    }
+
+    if (isArticle) {
+      const preferredTranslation = translations.find(item => item.lang === savedLanguage);
+
+      if (savedLanguage !== pageLang && preferredTranslation) {
+        window.location.href = preferredTranslation.url;
+      } else {
+        setLanguage(pageLang, false);
+      }
+    } else {
+      setLanguage(savedLanguage, false);
+    }
   </script>
 
 <script>
