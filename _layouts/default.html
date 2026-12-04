@@ -88,6 +88,15 @@
         <h2 class="section-title article-page-title">
           {{ page.title }}
         </h2>
+
+        {% if page.categories and page.categories.size > 0 %}
+        <div class="article-card-categories">
+          {% for category in page.categories %}
+            <span class="article-card-category">{{ category }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+
         <div class="article-content">
           {{ content }}
         </div>
@@ -306,28 +315,3 @@
 
       setTimeout(type, 400);
     })();
-  </script>
-   <script>
-    (function () {
-      const toggle = document.getElementById('theme-toggle');
-      if (!toggle) return;
-
-      function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        toggle.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
-      }
-
-      toggle.addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-theme') || 'dark';
-        const next = current === 'light' ? 'dark' : 'light';
-        applyTheme(next);
-        try {
-          localStorage.setItem('theme', next);
-        } catch (e) {}
-      });
-
-      applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
-    })();
-  </script>
-</body>
-</html>
