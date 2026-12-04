@@ -695,3 +695,14 @@ html[data-theme="light"] .theme-icon-moon {
   color: var(--text-color);
   margin-bottom: 1rem;
 }
+.welcome-image {
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.welcome-image img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
