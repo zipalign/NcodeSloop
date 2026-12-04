@@ -87,7 +87,7 @@
     </header>
 
     <div class="welcome-image">
-      <img src="{{ '/assets/welcome.png' | relative_url }}" alt="Welcome" width="1200" height="736">
+      <img id="welcome-image" src="{{ '/assets/welcome.png' | relative_url }}" alt="Welcome" width="840" height="840">
     </div>
 
     <main>
@@ -297,27 +297,35 @@
     })();
   </script>
    <script>
-    (function () {
-      const toggle = document.getElementById('theme-toggle');
-      if (!toggle) return;
+  (function () {
+    const toggle = document.getElementById('theme-toggle');
+    const welcomeImage = document.getElementById('welcome-image');
+    if (!toggle) return;
 
-      function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        toggle.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+    const darkImage = '{{ "/assets/welcome.png" | relative_url }}';
+    const lightImage = '{{ "/assets/welcome_light.png" | relative_url }}';
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      toggle.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+
+      if (welcomeImage) {
+        welcomeImage.src = theme === 'light' ? lightImage : darkImage;
       }
+    }
 
-      toggle.addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-theme') || 'dark';
-        const next = current === 'light' ? 'dark' : 'light';
-        applyTheme(next);
-        try {
-          localStorage.setItem('theme', next);
-        } catch (e) {}
-      });
+    toggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch (e) {}
+    });
 
-      applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
-    })();
-  </script>
+    applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+  })();
+</script>
   <script>
     (function () {
       const batchSize = 6;
