@@ -1,11 +1,10 @@
 title: NcodeSloop
 description: >-
   Mitigare la raccolta di dati da parte dei GAFAM, trovare alternative
-  valide ai software mainstream e riportare il controllo nelle mani
-  dell’utente.
+  valide ai software mainstream, privacy, controllo e cifratura.
 
   Mitigating data collection by GAFAM, finding viable alternatives to
-  mainstream software, and putting control back in the hands of the user.
+  mainstream software, privacy, control and encryption.
 
 url: "https://zipalign.github.io"
 baseurl: "/NcodeSloop"
