@@ -1,0 +1,36 @@
+UPDATED SCRIPT: supports single chats and group chats.
+
+Single chat by number:
+py wa_single_chat_exporter.py --db msgstore.db --media-root Media --phone 3915687774 --output-dir output\chat-3915687774 --title 3915687774
+
+Group by JID:
+py wa_single_chat_exporter.py --db msgstore.db --media-root Media --jid 123456789012345@g.us --output-dir output\gruppo-123456789012345 --title "Group name"
+
+Notes:
+
+use --phone for individual chats
+
+use --jid for groups (or for any chat when you already have the raw_string)
+
+in groups, for received messages, try to also show the sender using sender_jid_row_id
+
+keep legacy_emoji_map.json in the same folder as well
+
+This version:
+
+converts some legacy WhatsApp/SoftBank emoji into modern Unicode emoji. If an unconverted symbol still appears in the future, you can add a new entry to LEGACY_EMOJI_MAP.
+
+uses an HTML font stack better suited to emoji
+
+continues to work for other numbers as well by changing --phone and --output-dir
+
+This version uses an external JSON file with a much more complete map of legacy SoftBank/PUA emoji.
+I have also forced a few specific corrections based on your feedback:
+
+ -> 😘
+
+ -> 🐱
+
+ -> 🎺
+
+If you encounter other cases, just edit legacy_emoji_map.json without touching the rest of the script.
