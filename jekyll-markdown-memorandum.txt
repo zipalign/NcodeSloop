@@ -1,0 +1,244 @@
+MEMORANDUM - FORMATTAZIONE POST JEKYLL (KRAMDOWN)
+=====================================================
+
+Questo file contiene tutte le formattazioni Markdown/HTML che puoi usare
+nei post del tuo sito Jekyll. Copia e incolla i blocchi che ti servono.
+
+-----------------------------------------------------
+1. TITOLI
+-----------------------------------------------------
+
+# Titolo principale (H1)
+## Titolo sezione (H2)
+### Sottotitolo (H3)
+#### Sottosottotitolo (H4)
+
+Nota: nei post, usa principalmente ## per le sezioni.
+
+-----------------------------------------------------
+2. GRASSETTO, CORSIVO, BARRATO, SOTTOLINEATO
+-----------------------------------------------------
+
+**testo in grassetto**
+*testo in corsivo*
+***testo in grassetto e corsivo***
+~~testo barrato~~
+<u>testo sottolineato</u>
+
+Risultato:
+- **testo in grassetto**
+- *testo in corsivo*
+- ***testo in grassetto e corsivo***
+- ~~testo barrato~~
+- <u>testo sottolineato</u>
+
+Nota: il sottolineato richiede HTML inline, Markdown puro non lo supporta.
+
+-----------------------------------------------------
+3. LINK
+-----------------------------------------------------
+
+[Testo del link](https://esempio.com)
+
+Per aprire in una nuova scheda:
+[Testo del link](https://esempio.com){:target="_blank"}
+
+Esempio:
+[Visita il sito](https://example.com)
+
+-----------------------------------------------------
+4. IMMAGINI
+-----------------------------------------------------
+
+![Testo alternativo]({{ '/assets/images/nome-immagine.png' | relative_url }})
+
+- Il testo tra parentesi quadre e' l'alt text (accessibilita' e SEO).
+- {{ '...' | relative_url }} aggiunge il prefisso /NcodeSloop, evitando 404.
+
+Per una didascalia sotto l'immagine:
+
+![Testo alternativo]({{ '/assets/images/nome-immagine.png' | relative_url }})
+
+*Figura 1: Descrizione dell'immagine.*
+
+-----------------------------------------------------
+5. ELENCHI PUNTATI
+-----------------------------------------------------
+
+- Primo elemento
+- Secondo elemento
+- Terzo elemento
+
+Risultato:
+- Primo elemento
+- Secondo elemento
+- Terzo elemento
+
+-----------------------------------------------------
+6. ELENCHI NUMERATI
+-----------------------------------------------------
+
+1. Primo elemento
+2. Secondo elemento
+3. Terzo elemento
+
+Risultato:
+1. Primo elemento
+2. Secondo elemento
+3. Terzo elemento
+
+-----------------------------------------------------
+7. ELENCHI ANNIDATI
+-----------------------------------------------------
+
+Puntati:
+- Elemento principale
+  - Sotto-elemento
+  - Altro sotto-elemento
+- Altro elemento principale
+
+Numerati:
+1. Primo punto
+   1. Sotto-punto
+   2. Altro sotto-punto
+2. Secondo punto
+
+-----------------------------------------------------
+8. CITAZIONI
+-----------------------------------------------------
+
+> Questo e' una citazione.
+> Puo' estendersi su piu' righe.
+
+Risultato:
+> Questo e' una citazione.
+> Puo' estendersi su piu' righe.
+
+-----------------------------------------------------
+9. CODICE INLINE
+-----------------------------------------------------
+
+Usa il comando `npm install` per installare le dipendenze.
+
+Risultato:
+Usa il comando `npm install` per installare le dipendenze.
+
+-----------------------------------------------------
+10. BLOCCO DI CODICE
+-----------------------------------------------------
+
+```bash
+npm install
+npm run build
+```
+
+Con evidenziazione sintattica:
+
+```python
+print("Hello, world!")
+```
+
+Altri linguaggi comuni: bash, python, javascript, html, css, yaml, json.
+
+-----------------------------------------------------
+11. TABELLE
+-----------------------------------------------------
+
+| Colonna 1 | Colonna 2 |
+|-----------|-----------|
+| Riga 1    | Dato 1    |
+| Riga 2    | Dato 2    |
+
+Risultato:
+| Colonna 1 | Colonna 2 |
+|-----------|-----------|
+| Riga 1    | Dato 1    |
+| Riga 2    | Dato 2    |
+
+-----------------------------------------------------
+12. LINEA ORIZZONTALE
+-----------------------------------------------------
+
+---
+
+Risultato:
+---
+
+-----------------------------------------------------
+13. HTML INLINE
+-----------------------------------------------------
+
+Kramdown supporta HTML inline per cose che Markdown non copre:
+
+<u>sottolineato</u>
+<span style="color: red;">testo rosso</span>
+<br>
+
+Nota: usa HTML inline con parsimonia, preferisci Markdown quando possibile.
+
+-----------------------------------------------------
+14. RIEPILOGO RAPIDO
+-----------------------------------------------------
+
+| Elemento         | Sintassi                          | Risultato        |
+|------------------|-----------------------------------|------------------|
+| Grassetto        | **testo**                         | **testo**        |
+| Corsivo          | *testo*                           | *testo*          |
+| Barrato          | ~~testo~~                         | ~~testo~~        |
+| Sottolineato     | <u>testo</u>                      | <u>testo</u>     |
+| Link             | [testo](url)                      | [testo](url)     |
+| Immagine         | ![alt](url)                       | immagine         |
+| Lista puntata    | - elemento                        | - elemento       |
+| Lista numerata   | 1. elemento                       | 1. elemento      |
+| Citazione        | > testo                           | > testo          |
+| Codice inline    | `codice`                          | `codice`         |
+| Blocco codice    | ```linguaggio```                  | blocco           |
+| Tabella          | | col | col |                     | tabella          |
+| Linea            | ---                               | ---              |
+
+-----------------------------------------------------
+15. ESEMPIO COMPLETO DI POST
+-----------------------------------------------------
+
+---
+layout: post
+title: "Titolo dell'articolo"
+date: 2026-12-05 10:00:00 +0100
+lang: it
+ref: slug-unico-dell-articolo
+description: "Breve descrizione dell'articolo"
+article: true
+categories:
+  - categoria1
+---
+
+## Introduzione
+
+Questo e' un **paragrafo** con *corsivo* e [un link](https://esempio.com).
+
+## Punti chiave
+
+- Primo punto
+- Secondo punto
+- Terzo punto
+
+## Passaggi
+
+1. Primo passaggio
+2. Secondo passaggio
+
+## Immagine
+
+![Descrizione]({{ '/assets/images/esempio.png' | relative_url }})
+
+*Figura 1: Descrizione dell'immagine.*
+
+## Codice
+
+```bash
+npm install
+```
+
+## Conclusione
+
+Testo della conclusione.
