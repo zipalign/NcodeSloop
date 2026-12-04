@@ -51,10 +51,10 @@
     <div class="topbar">
       <nav class="main-nav" aria-label="Navigazione principale">
         <a href="{{ '/whoami.html' | relative_url }}" data-lang-text="it">whoami?</a>
-        <a href="{{ '/feed.xml' | relative_url }}" data-lang-text="it">RSS</a>
+        <a href="{{ '/index.html' | relative_url }}#articles" data-lang-text="it">Articoli</a>
 
         <a href="{{ '/whoami.html' | relative_url }}" data-lang-text="en" class="hidden">whoami?</a>
-        <a href="{{ '/feed.xml' | relative_url }}" data-lang-text="en" class="hidden">RSS</a>
+        <a href="{{ '/index.html' | relative_url }}#articles" data-lang-text="en" class="hidden">Articles</a>
       </nav>
 
       <div class="language-switch">
@@ -86,15 +86,19 @@
       
     </header>
 
+    <div class="welcome-image">
+      <img src="{{ '/assets/welcome.png' | relative_url }}" alt="Welcome" width="652" height="400">
+    </div>
+
     <main>
-      <section class="articles-section">
+      <section class="articles-section" id="articles">
         <h2 class="section-title" data-lang-text="it">./Articoli</h2>
         <h2 class="section-title hidden" data-lang-text="en">./Articles</h2>
 
-        <div class="article-grid" data-lang-text="it">
+        <div class="article-grid" id="article-grid-it" data-lang-text="it">
           {% for post in site.posts %}
             {% if post.lang == 'it' %}
-            <a href="{{ post.url | relative_url }}" class="article-card">
+            <a href="{{ post.url | relative_url }}" class="article-card article-card-hidden">
               <span class="article-card-title">{{ post.title }}</span>
               <span class="article-card-categories">
                 {% for category in post.categories %}
@@ -107,10 +111,10 @@
           {% endfor %}
         </div>
 
-        <div class="article-grid hidden" data-lang-text="en">
+        <div class="article-grid hidden" id="article-grid-en" data-lang-text="en">
           {% for post in site.posts %}
             {% if post.lang == 'en' %}
-            <a href="{{ post.url | relative_url }}" class="article-card">
+            <a href="{{ post.url | relative_url }}" class="article-card article-card-hidden">
               <span class="article-card-title">{{ post.title }}</span>
               <span class="article-card-categories">
                 {% for category in post.categories %}
@@ -124,6 +128,10 @@
         </div>
       </section>
     </main>
+
+    <footer class="site-footer">
+      <p>./NcodeSloop &copy; {{ site.time | date: '%Y' }}</p>
+    </footer>
 
   </div>
 
@@ -308,6 +316,35 @@
       });
 
       applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+    })();
+  </script>
+  <script>
+    (function () {
+      const batchSize = 6;
+      const grids = document.querySelectorAll('.article-grid');
+
+      grids.forEach(grid => {
+        const cards = Array.from(grid.querySelectorAll('.article-card'));
+        let shown = 0;
+
+        function showNext() {
+          const next = cards.slice(shown, shown + batchSize);
+          next.forEach(card => card.classList.remove('article-card-hidden'));
+          shown += next.length;
+        }
+
+        showNext();
+
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && shown < cards.length) {
+              showNext();
+            }
+          });
+        }, { rootMargin: '200px' });
+
+        observer.observe(grid);
+      });
     })();
   </script>
 </body>
