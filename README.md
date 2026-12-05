@@ -51,48 +51,6 @@ NcodeSloop/
 └── whoami.html           # ./whoami? page
 ```
 
-## ./writing an article
-
-create a file in `_posts/` named `YYYY-MM-DD-title_it.md` and its translation `YYYY-MM-DD-title_en.md`.
-the two versions must have the **same `ref`**, so switching language takes you to the translation.
-
-```yaml
-***
-layout: post
-title: "article title"
-date: 2026-12-04 12:00:00 +0100
-lang: it
-ref: article-name
-description: "short description"
-article: true
-categories:
-  - howto
-  - whatsapp
-***
-```
-
-downloadable files go in `assets/files/` and are linked like this:
-
-```markdown
-[download the script]({{ '/assets/files/file-name.py' | relative_url }}){:target="_blank"}
-```
-
-for paths and file names in the text, use the dedicated class:
-
-```html
-/path/to/file
-```
-
-## ./local development
-
-```bash
-bundle install
-bundle exec jekyll serve
-```
-
-then open `http://localhost:4000/NcodeSloop/`.
-deployment is automatic: on every push to `main`, github pages rebuilds the site.
-
 ## ./stack
 
 | component | choice |
