@@ -1,15 +1,9 @@
 <p align="center">
-  <a href="https://zipalign.github.io/NcodeSloop/">
-    <img src="assets/readme-banner.svg" alt="./NcodeSloop_" width="100%">
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://zipalign.github.io/NcodeSloop/"><img alt="sito online" src="https://img.shields.io/badge/sito-online-33ff66?style=flat-square&labelColor=050805"></a>
-  <img alt="jekyll" src="https://img.shields.io/badge/jekyll-github_pages-33ff66?style=flat-square&labelColor=050805">
-  <img alt="lingue" src="https://img.shields.io/badge/lingue-it_%7C_en-33ff66?style=flat-square&labelColor=050805">
-  <img alt="tema" src="https://img.shields.io/badge/tema-dark_%7C_light-33ff66?style=flat-square&labelColor=050805">
-  <img alt="software libero" src="https://img.shields.io/badge/foss-sempre-33ff66?style=flat-square&labelColor=050805">
+  <a href="https://zipalign.github.io/NcodeSloop/"><img alt="site online" src="https://img.shields.io/badge/site-online-0f5c28?style=flat-square&labelColor=050805"></a>
+  <img alt="jekyll" src="https://img.shields.io/badge/jekyll-github_pages-0f5c28?style=flat-square&labelColor=050805">
+  <img alt="languages" src="https://img.shields.io/badge/lingue-it_%7C_en-0f5c28?style=flat-square&labelColor=050805">
+  <img alt="theme" src="https://img.shields.io/badge/tema-dark_%7C_light-0f5c28?style=flat-square&labelColor=050805">
+  <img alt="FOSS" src="https://img.shields.io/badge/always-FOSS-0f5c28?style=flat-square&labelColor=050805">
 </p>
 
 ---
