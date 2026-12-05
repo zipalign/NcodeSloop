@@ -1,63 +1,63 @@
 <p align="center">
   <a href="https://zipalign.github.io/NcodeSloop/"><img alt="site online" src="https://img.shields.io/badge/site-online-0f5c28?style=flat-square&labelColor=050805"></a>
   <img alt="jekyll" src="https://img.shields.io/badge/jekyll-github_pages-0f5c28?style=flat-square&labelColor=050805">
-  <img alt="languages" src="https://img.shields.io/badge/lingue-it_%7C_en-0f5c28?style=flat-square&labelColor=050805">
-  <img alt="theme" src="https://img.shields.io/badge/tema-dark_%7C_light-0f5c28?style=flat-square&labelColor=050805">
-  <img alt="FOSS" src="https://img.shields.io/badge/always-FOSS-0f5c28?style=flat-square&labelColor=050805">
+  <img alt="languages" src="https://img.shields.io/badge/languages-it_%7C_en-0f5c28?style=flat-square&labelColor=050805">
+  <img alt="theme" src="https://img.shields.io/badge/theme-dark_%7C_light-0f5c28?style=flat-square&labelColor=050805">
+  <img alt="FOSS" src="https://img.shields.io/badge/prefer-FOSS-0f5c28?style=flat-square&labelColor=050805">
 </p>
 
 ---
 
-## ./cos'è
+## ./what is it
 
-**NcodeSloop** è un sito statico dedicato a cybersecurity, ux/ui etica, software libero e sovranità digitale.
-strumenti aperti, interfacce rispettose, controllo nelle mani dell'utente.
+**NcodeSloop** is a static site dedicated to cybersecurity, ethical ux/ui, free and open source software and digital sovereignty.
+open tools, respectful interfaces, control in the hands of the user.
 
 🔗 **[zipalign.github.io/NcodeSloop](https://zipalign.github.io/NcodeSloop/)**
 
-## ./obiettivi
+## ./goals
 
-- mitigare la raccolta di dati da parte dei GAFAM
-- trovare alternative valide ai software mainstream
-- privacy, controllo e cifratura
+- mitigate data collection by GAFAM
+- find viable alternatives to mainstream software
+- privacy, control and encryption
 
-## ./caratteristiche
+## ./features
 
-- **bilingue** — italiano e inglese, con inglese come lingua predefinita e scelta salvata nel browser
-- **tema chiaro/scuro** — dark di default, preferenza salvata in `localStorage`
-- **articoli tradotti** — ogni post ha una versione it ed en collegate dallo stesso `ref`
-- **estetica terminale** — font JetBrains Mono, scanline, glow verde e titolo in typewriter
-- **nessun tracker** — solo html, css e javascript vanilla, senza dipendenze lato client
+- **bilingual** — italian and english, with english as the default language and the choice saved in the browser
+- **light/dark theme** — dark by default, preference saved in `localStorage`
+- **translated articles** — every post has an it and en version linked by the same `ref`
+- **terminal aesthetic** — jetbrains mono font, scanlines, green glow and typewriter title
+- **no trackers** — only html, css and vanilla javascript, with no client-side dependencies
 
-## ./struttura
+## ./structure
 
 ```text
 NcodeSloop/
 ├── _layouts/
-│   ├── default.html      # layout base: barra, hero, footer, script
-│   └── post.html         # layout degli articoli
-├── _posts/               # articoli (un file per lingua)
+│   ├── default.html      # base layout: topbar, hero, footer, scripts
+│   └── post.html         # article layout
+├── _posts/               # articles (one file per language)
 ├── assets/
-│   ├── style.css         # stile e temi
-│   ├── files/            # script, immagini e file scaricabili dei post
-│   └── readme-banner.svg # banner di questo readme
-├── index.html            # homepage con griglia articoli
-└── whoami.html           # pagina ./whoami?
+│   ├── style.css         # styling and themes
+│   ├── files/            # scripts, images and downloadable files for posts
+│   └── readme-banner.svg # banner for this readme
+├── index.html            # homepage with article grid
+└── whoami.html           # ./whoami? page
 ```
 
-## ./scrivere un articolo
+## ./writing an article
 
-crea un file in `_posts/` chiamato `AAAA-MM-GG-titolo_it.md` e la sua traduzione `AAAA-MM-GG-titolo_en.md`.
-le due versioni devono avere lo **stesso `ref`**, così il cambio lingua porta alla traduzione.
+create a file in `_posts/` named `YYYY-MM-DD-title_it.md` and its translation `YYYY-MM-DD-title_en.md`.
+the two versions must have the **same `ref`**, so switching language takes you to the translation.
 
 ```yaml
 ***
 layout: post
-title: "titolo dell'articolo"
+title: "article title"
 date: 2026-12-04 12:00:00 +0100
 lang: it
-ref: nome-articolo
-description: "descrizione breve"
+ref: article-name
+description: "short description"
 article: true
 categories:
   - howto
@@ -65,37 +65,37 @@ categories:
 ***
 ```
 
-i file da scaricare vanno in `assets/files/` e si linkano con:
+downloadable files go in `assets/files/` and are linked like this:
 
 ```markdown
-[scarica lo script]({{ '/assets/files/nome-file.py' | relative_url }}){:target="_blank"}
+[download the script]({{ '/assets/files/file-name.py' | relative_url }}){:target="_blank"}
 ```
 
-per percorsi e nomi di file nel testo si usa la classe dedicata:
+for paths and file names in the text, use the dedicated class:
 
 ```html
-/percorso/del/file
+/path/to/file
 ```
 
-## ./sviluppo in locale
+## ./local development
 
 ```bash
 bundle install
 bundle exec jekyll serve
 ```
 
-poi apri `http://localhost:4000/NcodeSloop/`.
-il deploy è automatico: ad ogni push su `main`, github pages rigenera il sito.
+then open `http://localhost:4000/NcodeSloop/`.
+deployment is automatic: on every push to `main`, github pages rebuilds the site.
 
 ## ./stack
 
-| componente | scelta |
+| component | choice |
 | --- | --- |
-| generatore | jekyll |
+| generator | jekyll |
 | hosting | github pages |
-| front-end | html, css, javascript vanilla |
+| front-end | html, css, vanilla javascript |
 | font | jetbrains mono |
-| contenuti | markdown (kramdown) |
+| content | markdown (kramdown) |
 
 ---
 
