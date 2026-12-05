@@ -3,7 +3,7 @@ permalink: /whoami.html
 ---
 
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -98,7 +98,8 @@ permalink: /whoami.html
           GOD<br>
           And I will spend the rest of forever<br>
           Trying to figure out<br>
-  who I am</p>
+  who I am</p>  
+<p>[<a href="https://www.youtube.com/watch?v=A5e6fhPVnLs" target="_blank" rel="noopener noreferrer">animæ partus</a>]</p>
         </div>
 
         <div class="whoami-text hidden" data-lang-text="en">
@@ -110,7 +111,7 @@ permalink: /whoami.html
           And I will spend the rest of forever<br>
           Trying to figure out<br>
   who I am</p>
-<p>[<a href="https://www.youtube.com/watch?v=A5e6fhPVnLs" target="_blank" rel="noopener noreferrer">animæ partus I</a>]</p>
+<p>[<a href="https://www.youtube.com/watch?v=A5e6fhPVnLs" target="_blank" rel="noopener noreferrer">animæ partus</a>]</p>
         </div>
       </section>
     </main>
@@ -131,10 +132,11 @@ permalink: /whoami.html
   const italianTexts = document.querySelectorAll('[data-lang-text="it"]');
   const englishTexts = document.querySelectorAll('[data-lang-text="en"]');
   const storageKey = 'ncodesloop-language';
+  const defaultLanguage = 'en';
 
   function setLanguage(language, savePreference = true) {
     if (language !== 'it' && language !== 'en') {
-      language = 'it';
+      language = defaultLanguage;
     }
 
     buttons.forEach(button => {
@@ -168,12 +170,12 @@ permalink: /whoami.html
     });
   });
 
-  let savedLanguage = 'it';
+  let savedLanguage = defaultLanguage;
 
   try {
-    savedLanguage = localStorage.getItem(storageKey) || 'it';
+    savedLanguage = localStorage.getItem(storageKey) || defaultLanguage;
   } catch (error) {
-    savedLanguage = 'it';
+    savedLanguage = defaultLanguage;
   }
 
   setLanguage(savedLanguage, false);
