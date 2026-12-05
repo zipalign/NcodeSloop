@@ -89,9 +89,11 @@
       
     </header>
 
-    <div class="welcome-image">
-      <img id="welcome-image" src="{{ '/assets/welcome.png' | relative_url }}" alt="Welcome" width="840" height="840">
-    </div>
+    <button type="button" class="scroll-cue" id="scroll-cue" aria-label="Scorri verso gli articoli / Scroll to articles">
+      <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 9l6 6 6-6"></path>
+      </svg>
+    </button>
 
     <main>
       <section class="articles-section" id="articles">
@@ -301,35 +303,59 @@
     })();
   </script>
    <script>
-  (function () {
-    const toggle = document.getElementById('theme-toggle');
-    const welcomeImage = document.getElementById('welcome-image');
-    if (!toggle) return;
+    (function () {
+      const toggle = document.getElementById('theme-toggle');
+      if (!toggle) return;
 
-    const darkImage = '{{ "/assets/welcome.png" | relative_url }}';
-    const lightImage = '{{ "/assets/welcome_light.png" | relative_url }}';
-
-    function applyTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      toggle.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
-
-      if (welcomeImage) {
-        welcomeImage.src = theme === 'light' ? lightImage : darkImage;
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        toggle.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
       }
-    }
 
-    toggle.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') || 'dark';
-      const next = current === 'light' ? 'dark' : 'light';
-      applyTheme(next);
-      try {
-        localStorage.setItem('theme', next);
-      } catch (e) {}
-    });
+      toggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = current === 'light' ? 'dark' : 'light';
+        applyTheme(next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
 
-    applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
-  })();
-</script>
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+    })();
+  </script>
+  <script>
+    (function () {
+      const cue = document.getElementById('scroll-cue');
+      const articles = document.getElementById('articles');
+      if (!cue || !articles) return;
+
+      function goToArticles() {
+        const firstCard = articles.querySelector('.article-card:not(.hidden)');
+
+        if (firstCard) {
+          firstCard.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        } else {
+          articles.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      }
+
+      cue.addEventListener('click', goToArticles);
+
+      document.querySelectorAll('.main-nav a[href$="#articles"]').forEach(link => {
+        link.addEventListener('click', event => {
+          event.preventDefault();
+          goToArticles();
+        });
+      });
+    })();
+  </script>
   <script>
     (function () {
       const batchSize = 6;
