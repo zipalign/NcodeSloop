@@ -31,7 +31,7 @@ strumenti aperti, interfacce rispettose, controllo nelle mani dell'utente.
 
 - **bilingue** — italiano e inglese, con inglese come lingua predefinita e scelta salvata nel browser
 - **tema chiaro/scuro** — dark di default, preferenza salvata in `localStorage`
-- **articoli tradotti** — ogni post ha una versione it e en collegate dallo stesso `ref`
+- **articoli tradotti** — ogni post ha una versione it ed en collegate dallo stesso `ref`
 - **estetica terminale** — font JetBrains Mono, scanline, glow verde e titolo in typewriter
 - **nessun tracker** — solo html, css e javascript vanilla, senza dipendenze lato client
 
@@ -46,10 +46,6 @@ NcodeSloop/
 ├── assets/
 │   ├── style.css         # stile e temi
 │   ├── files/            # script, immagini e file scaricabili dei post
-│   ├── gafam.png         # lightbox gafam (tema scuro)
-│   ├── gafam_light.png   # lightbox gafam (tema chiaro)
-│   ├── welcome.png       # immagine home (tema scuro)
-│   ├── welcome_light.png # immagine home (tema chiaro)
 │   └── readme-banner.svg # banner di questo readme
 ├── index.html            # homepage con griglia articoli
 └── whoami.html           # pagina ./whoami?
