@@ -13,12 +13,14 @@ layout: default
     {{ content }}
   </div>
 
+  <hr class="post-divider">
+
   <p class="post-back">
     <a href="{{ '/' | relative_url }}">
       {% if page.lang == 'en' %}
-        ← Back to ./
+        ← back to ./
       {% else %}
-        ← Torna a ./
+        ← torna a ./
       {% endif %}
     </a>
   </p>
