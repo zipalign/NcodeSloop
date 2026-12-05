@@ -3,6 +3,10 @@
    dark theme default, optional light theme
    ============================================ */
 
+/* --------------------------------------------
+   1. Theme variables
+   -------------------------------------------- */
+
 :root {
   --background: #050805;
   --background-deep: #040705;
@@ -76,7 +80,7 @@ html[data-theme="light"] {
 }
 
 /* --------------------------------------------
-   Reset and base
+   2. Reset and base
    -------------------------------------------- */
 
 * {
@@ -136,15 +140,23 @@ body::before {
     );
 }
 
+body.no-scroll {
+  overflow: hidden;
+}
+
 .page {
   max-width: 880px;
   margin: 0 auto;
   padding: 2rem 1.25rem 4rem;
 }
 
-/* --------------------------------------------
-   Link
-   -------------------------------------------- */
+main {
+  margin-top: 4rem;
+}
+
+.hidden {
+  display: none !important;
+}
 
 a {
   color: var(--link);
@@ -161,36 +173,54 @@ a:focus-visible {
 }
 
 /* --------------------------------------------
-   Lang
+   3. Top controls (language + theme)
    -------------------------------------------- */
+
+.top-controls {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
 
 .language-switch {
   display: flex;
   justify-content: flex-end;
-  margin-bottom: 4rem;
+  margin: 0;
 }
 
 .language-switch-inner {
-  display: inline-flex;
-  gap: 0;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.lang-button,
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 0;
+  padding: 0;
+  background: var(--surface);
   border: 1px solid var(--border);
-  background: var(--surface-translucent);
+  border-radius: 30%;
+  corner-shape: squircle;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 
 .lang-button {
-  min-width: 3rem;
-  padding: 0.45rem 0.75rem;
-  background: transparent;
-  border: 1px solid var(--border);
-  border-right: 1px solid var(--border);
   color: var(--muted);
   font: inherit;
   font-size: 0.8rem;
   letter-spacing: 0.08em;
-  cursor: pointer;
   text-decoration: none;
   text-shadow: none;
-  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 
 .lang-button:hover,
@@ -207,8 +237,86 @@ a:focus-visible {
   font-weight: 700;
 }
 
+.theme-toggle {
+  color: var(--text);
+}
+
+.theme-toggle:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.lang-button:focus-visible,
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.theme-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-icon svg {
+  display: block;
+}
+
+.theme-icon-sun,
+html[data-theme="light"] .theme-icon-sun,
+html[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-icon-sun,
+html[data-theme="light"] .theme-icon-moon {
+  display: flex;
+}
+
 /* --------------------------------------------
-   Hero and title
+   4. Topbar and navigation
+   -------------------------------------------- */
+
+.topbar-compact {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 2.75rem;
+  margin-top: -1rem;
+  margin-bottom: 4rem;
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 3rem;
+}
+
+.topbar-compact .main-nav {
+  justify-content: flex-start;
+  margin-top: 0;
+}
+
+.main-nav a {
+  color: var(--link);
+  text-decoration: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  transition: color 0.15s ease, text-shadow 0.15s ease;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+  color: var(--link-hover);
+  text-shadow:
+    0 0 6px var(--glow-strong),
+    0 0 18px var(--glow-faint);
+}
+
+/* --------------------------------------------
+   5. Hero and title
    -------------------------------------------- */
 
 .hero {
@@ -322,49 +430,6 @@ a:focus-visible {
   letter-spacing: 0.01em;
 }
 
-/* --------------------------------------------
-   Nav
-   -------------------------------------------- */
-
-.main-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem 1.5rem;
-  margin-top: 3rem;
-}
-
-.main-nav a {
-  color: var(--link);
-  text-decoration: none;
-  font-size: 0.95rem;
-  letter-spacing: 0.05em;
-  transition: color 0.15s ease, text-shadow 0.15s ease;
-}
-
-.main-nav a:hover,
-.main-nav a:focus-visible {
-  color: var(--link-hover);
-  text-shadow:
-    0 0 6px var(--glow-strong),
-    0 0 18px var(--glow-faint);
-}
-
-.coming-soon {
-  margin-top: 5rem;
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-.hidden {
-  display: none !important;
-}
-
-/* --------------------------------------------
-   Site points
-   -------------------------------------------- */
-
 .site-points {
   width: fit-content;
   max-width: 42rem;
@@ -391,52 +456,172 @@ a:focus-visible {
   color: var(--green);
 }
 
+.welcome-image {
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.welcome-image img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.coming-soon {
+  margin-top: 5rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 /* --------------------------------------------
-   Topbar
+   6. Articles (homepage grid and article page)
    -------------------------------------------- */
 
-.topbar {
+.article-grid {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  margin-bottom: 4rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2rem;
+  row-gap: 3rem;
+  margin-top: 2rem;
 }
 
-.topbar .main-nav {
-  grid-column: 2;
-  margin-top: 0;
+.article-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  color: var(--text);
+  text-decoration: none;
 }
 
-.topbar .language-switch {
-  grid-column: 3;
-  justify-self: end;
-  margin-bottom: 0;
+.article-card-title {
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
 }
 
-@media (max-width: 700px) {
-  .topbar {
-    grid-template-columns: 1fr;
-    row-gap: 1.25rem;
-    margin-bottom: 3rem;
-  }
-
-  .topbar .language-switch {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .topbar .main-nav {
-    grid-column: 1;
-    grid-row: 2;
-  }
+.article-card-date {
+  font-size: 0.8rem;
+  color: var(--muted);
 }
 
-main {
-  margin-top: 4rem;
+.article-card:hover .article-card-title,
+.article-card:focus-visible .article-card-title {
+  color: var(--link-hover);
+  text-shadow:
+    0 0 6px var(--glow-strong),
+    0 0 18px var(--glow-faint);
+}
+
+.article-card-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.article-card-category {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.article-page-title {
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  line-height: 1.15;
+}
+
+.article-content {
+  margin-top: 2rem;
+  max-width: 42rem;
+}
+
+.article-content p {
+  margin: 0 0 1.25rem;
+  color: var(--text-soft);
+}
+
+.article-content h2,
+.article-content h3 {
+  margin: 2rem 0 0.75rem;
+  color: var(--green);
+}
+
+.article-content a {
+  color: var(--link);
+}
+
+.article-content ul {
+  margin: 0 0 1.25rem;
+  padding-left: 1.5rem;
+  color: var(--text-soft);
 }
 
 /* --------------------------------------------
-   Lightbox GAFAM
+   7. Whoami page
+   -------------------------------------------- */
+
+.whoami-text p {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+/* --------------------------------------------
+   8. Code and inline paths
+   -------------------------------------------- */
+
+pre {
+  background-color: #000000;
+  color: #e6e6e6;
+  border: 1px solid #333333;
+  border-radius: 8px;
+  padding: 16px;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+pre code {
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+  border: 0;
+}
+
+code {
+  background-color: #1a1a1a;
+  color: #e6e6e6;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 0.9em;
+}
+
+.inline-path {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  background-color: transparent;
+  border: 0;
+  padding: 0;
+  color: #ffffff;
+}
+
+html[data-theme="light"] .inline-path {
+  color: #000000;
+}
+
+/* --------------------------------------------
+   9. Lightbox GAFAM
    -------------------------------------------- */
 
 .gafam-link {
@@ -446,7 +631,7 @@ main {
 .lightbox {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: 1200;
   background: rgba(2, 6, 3, 0.88);
   opacity: 0;
   visibility: hidden;
@@ -500,84 +685,29 @@ html[data-theme="light"] .lightbox {
   outline-offset: 2px;
 }
 
-body.no-scroll {
-  overflow: hidden;
-}
-
 /* --------------------------------------------
-   Theme switch
+   10. Responsive
    -------------------------------------------- */
 
-.theme-toggle {
-  position: fixed;
-  top: 1rem;
-  left: 1rem;
-  z-index: 1100;
-  width: 2.75rem;
-  height: 2.75rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text);
-  cursor: pointer;
-  border-radius: 30%;
-  corner-shape: squircle;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
+@media (max-width: 700px) {
+  .topbar-compact {
+    margin-bottom: 3rem;
+    padding-right: 10.5rem;
+  }
 
-.theme-toggle:hover {
-  border-color: var(--green);
-  color: var(--green);
+  .article-grid {
+    grid-template-columns: 1fr;
+    row-gap: 2.5rem;
+  }
 }
-
-.theme-toggle:focus-visible {
-  outline: 2px solid var(--green);
-  outline-offset: 2px;
-}
-
-.theme-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.theme-icon svg {
-  display: block;
-}
-
-.theme-icon-sun {
-  display: none;
-}
-
-html[data-theme="dark"] .theme-icon-sun {
-  display: flex;
-}
-
-html[data-theme="dark"] .theme-icon-moon {
-  display: none;
-}
-
-html[data-theme="light"] .theme-icon-sun {
-  display: none;
-}
-
-html[data-theme="light"] .theme-icon-moon {
-  display: flex;
-}
-
-/* --------------------------------------------
-   Responsive
-   -------------------------------------------- */
 
 @media (max-width: 560px) {
   .page {
     padding-top: 1.25rem;
   }
 
-  .language-switch {
-    margin-bottom: 3rem;
+  .topbar-compact {
+    margin-top: -0.25rem;
   }
 
   .site-description {
@@ -590,7 +720,7 @@ html[data-theme="light"] .theme-icon-moon {
 }
 
 /* --------------------------------------------
-   Accessibility
+   11. Accessibility
    -------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -599,14 +729,14 @@ html[data-theme="light"] .theme-icon-moon {
     opacity: 1;
   }
 
-  .site-title {
+  .site-title-link {
     animation: none;
     transform: none;
   }
 
   .lang-button,
-  .main-nav a,
-  .theme-toggle {
+  .theme-toggle,
+  .main-nav a {
     transition: none;
   }
 
@@ -622,7 +752,8 @@ html[data-theme="light"] .theme-icon-moon {
 }
 
 @media (prefers-contrast: more) {
-  .site-title {
+  .site-title,
+  .site-title-link {
     text-shadow: none;
   }
 
@@ -630,11 +761,7 @@ html[data-theme="light"] .theme-icon-moon {
     color: var(--text);
   }
 
-  .main-nav a {
-    color: var(--text);
-    border-bottom-color: var(--text);
-  }
-
+  .main-nav a,
   .main-nav a:hover,
   .main-nav a:focus-visible {
     color: var(--text);
@@ -642,167 +769,50 @@ html[data-theme="light"] .theme-icon-moon {
   }
 }
 
-.article-page-title {
-  font-size: clamp(1.75rem, 5vw, 2.75rem);
-  line-height: 1.15;
-}
-
-.article-content {
-  margin-top: 2rem;
-  max-width: 42rem;
-}
-
-.article-content p {
-  margin: 0 0 1.25rem;
-  color: var(--text-soft);
-}
-
-.article-content h2,
-.article-content h3 {
-  margin: 2rem 0 0.75rem;
-  color: var(--green);
-}
-
-.article-content a {
-  color: var(--link);
-}
-
-.article-content ul {
-  margin: 0 0 1.25rem;
-  padding-left: 1.5rem;
-  color: var(--text-soft);
-}
-
-.article-card-categories {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.article-card-category {
-  display: inline-block;
-  padding: 0.2rem 0.6rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  color: var(--muted);
-  font-size: 0.75rem;
-  letter-spacing: 0.05em;
-}
-
-.whoami-text p {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--text-color);
-  margin-bottom: 1rem;
-}
-
-.welcome-image {
-  text-align: center;
-  margin: 2rem 0;
-}
-
-.welcome-image img {
-  display: block;
-  margin: 0 auto;
-  max-width: 100%;
-  height: auto;
-}
-
-pre {
-  background-color: #000000;
-  color: #e6e6e6;
-  border: 1px solid #333333;
-  border-radius: 8px;
-  padding: 16px;
-  overflow-x: auto;
-  font-size: 0.9rem;
-  line-height: 1.5;
-}
-
-pre code {
-  background-color: transparent;
-  color: inherit;
-  padding: 0;
-  border: 0;
-}
-
-code {
-  background-color: #1a1a1a;
-  color: #e6e6e6;
-  border-radius: 4px;
-  padding: 2px 6px;
-  font-size: 0.9em;
-}
-
 /* --------------------------------------------
-   Inline path — same font/size as normal text,
-   white in dark theme, black in light theme
+   12. Legacy layout (default.html, whoami.html)
+   Remove this whole section once those pages use
+   .top-controls and .topbar-compact like index.html
    -------------------------------------------- */
 
-.inline-path {
-  font-family: inherit;
-  font-size: inherit;
-  font-weight: inherit;
-  line-height: inherit;
-  background-color: transparent;
-  border: 0;
-  padding: 0;
-  color: #ffffff;
+body > .theme-toggle {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1100;
 }
 
-html[data-theme="light"] .inline-path {
-  color: #000000;
-}
-/* --------------------------------------------
-   Article grid (homepage)
-   -------------------------------------------- */
-
-.article-grid {
+.topbar:not(.topbar-compact) {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 2rem;
-  row-gap: 3rem;
-  margin-top: 2rem;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-bottom: 4rem;
 }
 
-.article-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.6rem;
-  color: var(--text);
-  text-decoration: none;
+.topbar:not(.topbar-compact) .main-nav {
+  grid-column: 2;
+  margin-top: 0;
 }
 
-.article-card-title {
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--text);
-}
-
-.article-card-date {
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-.article-card:hover .article-card-title,
-.article-card:focus-visible .article-card-title {
-  color: var(--link-hover);
-  text-shadow:
-    0 0 6px var(--glow-strong),
-    0 0 18px var(--glow-faint);
+.topbar:not(.topbar-compact) .language-switch {
+  grid-column: 3;
+  justify-self: end;
 }
 
 @media (max-width: 700px) {
-  .article-grid {
+  .topbar:not(.topbar-compact) {
     grid-template-columns: 1fr;
-    row-gap: 2.5rem;
+    row-gap: 1.25rem;
+    margin-bottom: 3rem;
   }
-}
-@media (max-width: 700px) {
-  .page {
-    padding-top: 4rem;
+
+  .topbar:not(.topbar-compact) .language-switch {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .topbar:not(.topbar-compact) .main-nav {
+    grid-column: 1;
+    grid-row: 2;
   }
 }
