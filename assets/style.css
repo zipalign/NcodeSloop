@@ -320,7 +320,10 @@ html[data-theme="light"] .theme-icon-moon {
    -------------------------------------------- */
 
 .hero {
-  text-align: center;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .site-title {
@@ -454,18 +457,6 @@ html[data-theme="light"] .theme-icon-moon {
   position: absolute;
   left: 0;
   color: var(--green);
-}
-
-.welcome-image {
-  text-align: center;
-  margin: 2rem 0;
-}
-
-.welcome-image img {
-  display: block;
-  margin: 0 auto;
-  max-width: 100%;
-  height: auto;
 }
 
 .coming-soon {
@@ -683,6 +674,51 @@ html[data-theme="light"] .lightbox {
 .lightbox-close:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 2px;
+}
+
+/* Scroll cue */
+.scroll-cue {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.scroll-cue svg {
+  animation: scroll-cue-bounce 2.2s ease-in-out infinite;
+}
+
+@keyframes scroll-cue-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+.scroll-cue:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue svg {
+    animation: none;
+  }
 }
 
 /* --------------------------------------------
