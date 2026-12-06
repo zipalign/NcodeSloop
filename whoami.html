@@ -67,33 +67,13 @@ permalink: /whoami.html
       </nav>
     </div>
 
-<header class="hero">
-      <h1 class="site-title">
-  <a class="site-title-link" href="index.html">
-    <span id="site-title-text"></span><span class="cursor" aria-hidden="true">_</span>
-  </a>
-</h1>
-
-      <ul class="site-points" data-lang-text="it">
-        <li>mitigare la raccolta di dati da parte dei <a href="{{ '/assets/gafam.png' | relative_url }}" class="gafam-link">GAFAM</a></li>
-        <li>trovare alternative valide ai software mainstream</li>
-        <li>privacy, controllo e cifratura</li>
-      </ul>
-
-      <ul class="site-points hidden" data-lang-text="en">
-        <li>mitigate data collection by <a href="{{ '/assets/gafam.png' | relative_url }}" class="gafam-link">GAFAM</a></li>
-        <li>find viable alternatives to mainstream software</li>
-        <li>privacy, control and encryption</li>
-      </ul>
-      
-    </header>
-
     <main>
       <section class="whoami-section">
-        <h2 class="section-title" data-lang-text="it">./whoami?</h2>
-        <h2 class="section-title hidden" data-lang-text="en">./whoami?</h2>
+        <h1 class="whoami-title" id="whoami-title">
+          <span id="whoami-title-text"></span><span class="cursor" aria-hidden="true">_</span>
+        </h1>
 
-        <div class="whoami-text" data-lang-text="it">
+        <div class="whoami-text whoami-text-animated" data-lang-text="it">
           <p>who I am?</p>
           <p>in the back of my awareness<br>
   I find words<br>
@@ -102,10 +82,10 @@ permalink: /whoami.html
           and I will spend the rest of forever<br>
           trying to figure out<br>
   who I am</p>  
-<p>[<a href="https://www.youtube.com/watch?v=A5e6fhPVnLs" target="_blank" rel="noopener noreferrer">animæ partus</a>]</p>
+          <p>[<a href="https://www.youtube.com/watch?v=A5e6fhPVnLs" target="_blank" rel="noopener noreferrer">animæ partus</a>]</p>
         </div>
 
-        <div class="whoami-text hidden" data-lang-text="en">
+        <div class="whoami-text whoami-text-animated hidden" data-lang-text="en">
           <p>who I am?</p>
           <p>in the back of my awareness<br>
   I find words<br>
@@ -114,7 +94,7 @@ permalink: /whoami.html
           and I will spend the rest of forever<br>
           trying to figure out<br>
   who I am</p>
-<p>[<a href="https://www.youtube.com/watch?v=A5e6fhPVnLs" target="_blank" rel="noopener noreferrer">animæ partus</a>]</p>
+          <p>[<a href="https://www.youtube.com/watch?v=A5e6fhPVnLs" target="_blank" rel="noopener noreferrer">animæ partus</a>]</p>
         </div>
       </section>
     </main>
@@ -269,19 +249,30 @@ permalink: /whoami.html
   </script>
   <script>
     (function () {
-      const titleText = document.getElementById('site-title-text');
+      const titleText = document.getElementById('whoami-title-text');
+      const textBlocks = document.querySelectorAll('.whoami-text-animated');
       if (!titleText) return;
 
-      const text = './NcodeSloop';
+      const text = './whoami?';
       const speed = 150;
+      const textDelay = 1000;
       let index = 0;
+
+      function showText() {
+        textBlocks.forEach(block => {
+          block.classList.add('visible');
+        });
+      }
 
       function type() {
         if (index <= text.length) {
           titleText.textContent = text.slice(0, index);
           index++;
           setTimeout(type, speed);
+          return;
         }
+
+        setTimeout(showText, textDelay);
       }
 
       setTimeout(type, 400);

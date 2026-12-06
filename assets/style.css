@@ -596,6 +596,26 @@ html[data-theme="light"] .theme-icon-moon {
   margin-bottom: 1rem;
 }
 
+.whoami-title {
+  margin: 0 0 2rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--green);
+}
+
+.whoami-text-animated {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+
+.whoami-text-animated.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* --------------------------------------------
    8. Code and inline paths
    -------------------------------------------- */
@@ -821,6 +841,12 @@ html[data-theme="light"] .lightbox {
   .lightbox-image {
     filter: none;
     transform: none;
+  }
+  
+  .whoami-text-animated {
+  opacity: 1;
+  transform: none;
+  transition: none;
   }
 }
 
