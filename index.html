@@ -349,40 +349,6 @@
 
   <script>
     (function () {
-      const cue = document.getElementById('scroll-cue');
-      const articles = document.getElementById('articles');
-
-      if (!cue || !articles) return;
-
-      function goToArticles() {
-        const firstCard = articles.querySelector('.article-card:not(.hidden)');
-
-        if (firstCard) {
-          firstCard.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          });
-        } else {
-          articles.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          });
-        }
-      }
-
-      cue.addEventListener('click', goToArticles);
-
-      document.querySelectorAll('.main-nav a[href$="#articles"]').forEach(link => {
-        link.addEventListener('click', event => {
-          event.preventDefault();
-          goToArticles();
-        });
-      });
-    })();
-  </script>
-
-  <script>
-    (function () {
       const batchSize = 6;
       const grids = document.querySelectorAll('.article-grid');
 
@@ -442,6 +408,27 @@
         goToArticles();
       });
     });
+  })();
+</script>
+
+<script>
+  (function () {
+    const cue = document.getElementById('scroll-cue');
+
+    if (!cue) return;
+
+    function updateCue() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const windowHeight = window.innerHeight;
+      const documentHeight = document.documentElement.scrollHeight;
+      const distanceFromBottom = documentHeight - (scrollTop + windowHeight);
+
+      cue.classList.toggle('fade-out', distanceFromBottom <= 10);
+    }
+
+    window.addEventListener('scroll', updateCue, { passive: true });
+    window.addEventListener('resize', updateCue);
+    updateCue();
   })();
 </script>
 </body>
