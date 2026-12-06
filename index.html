@@ -384,8 +384,16 @@
 
     if (!cue || !articles) return;
 
+    function getActiveGrid() {
+      return Array.from(articles.querySelectorAll('.article-grid'))
+        .find(grid => !grid.classList.contains('hidden'));
+    }
+
     function goToArticles() {
-      const firstCard = articles.querySelector('.article-card:not(.article-card-hidden)');
+      const activeGrid = getActiveGrid();
+      const firstCard = activeGrid
+        ? activeGrid.querySelector('.article-card:not(.article-card-hidden)')
+        : null;
 
       if (firstCard) {
         firstCard.scrollIntoView({
