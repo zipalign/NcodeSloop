@@ -245,43 +245,7 @@ permalink: /whoami.html
         .trim();
     }
 
-    function drawIdle() {
-      const width = canvas.width;
-      const height = canvas.height;
-      const bars = 24;
-      const gap = 3;
-      const barWidth = (width - (bars - 1) * gap) / bars;
-
-      context.clearRect(0, 0, width, height);
-      context.fillStyle = getAccent();
-
-      for (let i = 0; i < bars; i++) {
-        const barHeight = 4 + Math.sin(Date.now() / 220 + i) * 3;
-        context.fillRect(i * (barWidth + gap), height - barHeight, barWidth, barHeight);
-      }
-
-      animationFrame = requestAnimationFrame(drawIdle);
-    }
-
-    function drawAudio() {
-      const width = canvas.width;
-      const height = canvas.height;
-      const bars = 24;
-      const gap = 3;
-      const barWidth = (width - (bars - 1) * gap) / bars;
-
-      analyser.getByteFrequencyData(dataArray);
-      context.clearRect(0, 0, width, height);
-      context.fillStyle = getAccent();
-
-      for (let i = 0; i < bars; i++) {
-        const value = dataArray[i * 2] / 255;
-        const barHeight = Math.max(3, value * height);
-        context.fillRect(i * (barWidth + gap), height - barHeight, barWidth, barHeight);
-      }
-
-      animationFrame = requestAnimationFrame(drawAudio);
-    }
+    const bars = 10
 
     function placePopup(link) {
       const rect = link.getBoundingClientRect();
@@ -316,7 +280,7 @@ permalink: /whoami.html
       audioContext = new (window.AudioContext || window.webkitAudioContext)();
       const source = audioContext.createMediaElementSource(audio);
       analyser = audioContext.createAnalyser();
-      analyser.fftSize = 64;
+      analyser.fftSize = 256;
       dataArray = new Uint8Array(analyser.frequencyBinCount);
 
       source.connect(analyser);
