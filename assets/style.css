@@ -327,10 +327,16 @@ html[data-theme="light"] .theme-icon-moon {
 }
 
 .hero-tight {
-  min-height: auto;
-  padding-top: 1rem;
-  padding-bottom: 42vh;
-  display: block;
+  min-height: 100vh;
+  margin-top: -2.75rem;
+  padding-top: 3.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.articles-section {
+  scroll-margin-top: 2rem;
 }
 
 .site-title {
