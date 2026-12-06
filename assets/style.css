@@ -369,48 +369,64 @@ html[data-theme="light"] .theme-icon-moon {
 
 @keyframes title-glitch {
   0%,
-  96% {
-    transform: translateX(0);
+  92% {
+    transform: translate(0, 0);
     text-shadow:
       0 0 6px var(--glow-soft),
       0 0 22px var(--glow-faint);
   }
 
-  96.4% {
-    transform: translateX(-2px);
+  92.2% {
+    transform: translate(-3px, -2px);
+    text-shadow:
+      -3px 0 var(--glitch-red),
+      3px 0 var(--glitch-blue),
+      0 0 12px var(--glow-strong);
+  }
+
+  92.6% {
+    transform: translate(3px, 2px);
+    text-shadow:
+      3px 0 var(--glitch-red),
+      -3px 0 var(--glitch-blue),
+      0 0 12px var(--glow-strong);
+  }
+
+  93% {
+    transform: translate(-2px, 3px);
     text-shadow:
       -2px 0 var(--glitch-red),
       2px 0 var(--glitch-blue),
       0 0 10px var(--glow-strong);
   }
 
-  96.8% {
-    transform: translateX(2px);
+  93.4% {
+    transform: translate(2px, -3px);
     text-shadow:
       2px 0 var(--glitch-red),
       -2px 0 var(--glitch-blue),
       0 0 10px var(--glow-strong);
   }
 
-  97.2% {
-    transform: translateX(-1px);
+  93.8% {
+    transform: translate(-1px, 1px);
     text-shadow:
       -1px 0 var(--glitch-red),
       1px 0 var(--glitch-blue),
       0 0 8px var(--glow-strong);
   }
 
-  97.6% {
-    transform: translateX(1px);
+  94.2% {
+    transform: translate(1px, -1px);
     text-shadow:
       1px 0 var(--glitch-red),
       -1px 0 var(--glitch-blue),
       0 0 8px var(--glow-strong);
   }
 
-  98%,
+  94.6%,
   100% {
-    transform: translateX(0);
+    transform: translate(0, 0);
     text-shadow:
       0 0 6px var(--glow-soft),
       0 0 22px var(--glow-faint);
@@ -594,6 +610,7 @@ html[data-theme="light"] .theme-icon-moon {
   font-weight: 700;
   line-height: 1.6;
   color: var(--green);
+  animation: title-glitch 7s infinite;
 }
 
 .whoami-text-animated {
@@ -828,7 +845,8 @@ html[data-theme="light"] .lightbox {
     opacity: 1;
   }
 
-  .site-title-link {
+  .site-title-link,
+  .whoami-title {
     animation: none;
     transform: none;
   }
