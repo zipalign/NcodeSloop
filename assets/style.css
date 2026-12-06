@@ -743,7 +743,7 @@ html[data-theme="light"] .inline-path {
 }
 
 .text-popup-content::after {
-  content: "_";
+  content: "|";
   color: var(--green);
   animation: blink 1.1s steps(1) infinite;
 }
