@@ -74,28 +74,14 @@ permalink: /whoami.html
         </h1>
 
         <div class="whoami-text whoami-text-animated" data-lang-text="it">
-          <p>who I am?</p>
-          <p>in the back of my awareness<br>
-  I find words<br>
-          I will call myself..<br>
-          GOD<br>
-          and I will spend the rest of forever<br>
-          trying to figure out<br>
-  who I am</p>  
-          <p>[<a href="#" class="audio-link" data-audio="{{ '/assets/animae_partus.ogg' | relative_url }}">animæ partus</a>]</p>
-        </div>
+  <p class="whoami-typed" id="whoami-typed-it"></p>
+  <p class="whoami-audio">[<a href="#" class="audio-link" data-audio="{{ '/assets/animae_partus.ogg' | relative_url }}">animæ partus</a>]</p>
+</div>
 
         <div class="whoami-text whoami-text-animated hidden" data-lang-text="en">
-          <p>who I am?</p>
-          <p>in the back of my awareness<br>
-  I find words<br>
-          I will call myself..<br>
-          GOD<br>
-          and I will spend the rest of forever<br>
-          trying to figure out<br>
-  who I am</p>
-          <p>[<a href="#" class="audio-link" data-audio="{{ '/assets/animae_partus.ogg' | relative_url }}">animæ partus</a>]</p>
-        </div>
+  <p class="whoami-typed" id="whoami-typed-en"></p>
+  <p class="whoami-audio">[<a href="#" class="audio-link" data-audio="{{ '/assets/animae_partus.ogg' | relative_url }}">animæ partus</a>]</p>
+</div>
       </section>
     </main>
 
@@ -163,41 +149,74 @@ permalink: /whoami.html
   setLanguage(savedLanguage, false);
 </script>
 <script>
-    (function () {
-      const titleText = document.getElementById('whoami-title-text');
-      const textBlocks = document.querySelectorAll('.whoami-text-animated');
-      const footer = document.querySelector('.site-footer');
-      if (!titleText) return;
+  (function () {
+    const titleText = document.getElementById('whoami-title-text');
+    const textBlocks = document.querySelectorAll('.whoami-text-animated');
+    const footer = document.querySelector('.site-footer');
+    const typedElements = {
+      it: document.getElementById('whoami-typed-it'),
+      en: document.getElementById('whoami-typed-en')
+    };
 
-      const text = './whoami?';
-      const speed = 150;
-      const textDelay = 3000;
-      let index = 0;
+    if (!titleText) return;
 
-      function showText() {
-        textBlocks.forEach(block => {
-          block.classList.add('visible');
-        });
+    const title = './whoami?';
+    const texts = {
+      it: 'who I am?\nin the back of my awareness\nI find words\nI will call myself..\nGOD\nand I will spend the rest of forever\ntrying to figure out\nwho I am',
+      en: 'who I am?\nin the back of my awareness\nI find words\nI will call myself..\nGOD\nand I will spend the rest of forever\ntrying to figure out\nwho I am'
+    };
 
-        if (footer) {
-          footer.classList.add('visible');
-        }
+    const titleSpeed = 150;
+    const textSpeed = 28;
+    const textDelay = 3000;
+    let titleIndex = 0;
+
+    function typeTitle() {
+      if (titleIndex <= title.length) {
+        titleText.textContent = title.slice(0, titleIndex);
+        titleIndex++;
+        setTimeout(typeTitle, titleSpeed);
+        return;
       }
+
+      setTimeout(showText, textDelay);
+    }
+
+    function showText() {
+      textBlocks.forEach(block => {
+        block.classList.add('visible');
+      });
+
+      if (footer) {
+        footer.classList.add('visible');
+      }
+
+      typeText();
+    }
+
+    function typeText() {
+      const language = document.documentElement.lang || 'en';
+      const element = typedElements[language] || typedElements.en;
+      const text = texts[language] || texts.en;
+
+      if (!element) return;
+
+      let index = 0;
 
       function type() {
         if (index <= text.length) {
-          titleText.textContent = text.slice(0, index);
+          element.textContent = text.slice(0, index);
           index++;
-          setTimeout(type, speed);
-          return;
+          setTimeout(type, textSpeed);
         }
-
-        setTimeout(showText, textDelay);
       }
 
-      setTimeout(type, 400);
-    })();
-  </script>
+      type();
+    }
+
+    setTimeout(typeTitle, 400);
+  })();
+</script>
    <script>
     (function () {
       const toggle = document.getElementById('theme-toggle');
