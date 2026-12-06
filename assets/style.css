@@ -743,6 +743,7 @@ html[data-theme="light"] .inline-path {
   line-height: 1.6;
   color: var(--text-soft);
   min-height: 5.5rem;
+  white-space: pre-line;
 }
 
 .text-popup-content::after {
