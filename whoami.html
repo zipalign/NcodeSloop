@@ -107,7 +107,7 @@ permalink: /whoami.html
 
 <div class="audio-popup" id="audio-popup" role="dialog" aria-modal="false" aria-label="animæ partus" aria-hidden="true">
   <canvas class="audio-equalizer" id="audio-equalizer" width="180" height="36"></canvas>
-
+  <p class="audio-credits" id="audio-credits"></p>
 </div>
   <script>
   const buttons = document.querySelectorAll('.lang-button');
@@ -224,6 +224,7 @@ permalink: /whoami.html
   (function () {
     const popup = document.getElementById('audio-popup');
     const canvas = document.getElementById('audio-equalizer');
+	const creditsElement = document.getElementById('audio-credits');
 
     if (!popup || !canvas) {
       console.error('Audio popup: elemento popup o canvas non trovato.');
@@ -238,6 +239,7 @@ permalink: /whoami.html
     let dataArray = null;
     let animationFrame = null;
     let activeLink = null;
+	let creditsTimeout = null;
 
     function getAccent() {
       return getComputedStyle(document.documentElement)
@@ -247,6 +249,10 @@ permalink: /whoami.html
 
 const bars = 10;
 const gap = 6;
+const credits = {
+  it: 'tutti i diritti riservati a Pain of Salvation. la mia vera salvezza durante i giorni duri dell'adolescenza',
+  en: 'all rights reserved to Pain of Salvation. my real salvation during the harsh days of my adolescence'
+};
 
 function drawIdle() {
   const width = canvas.width;
@@ -327,35 +333,84 @@ function drawAudio() {
     }
 
     function startAudio(link) {
-      const audioUrl = link.dataset.audio;
+  const audioUrl = link.dataset.audio;
 
-      if (!audioUrl) {
-        console.error('Audio popup: attributo data-audio mancante.');
-        return;
+  if (!audioUrl) {
+    console.error('Audio popup: attributo data-audio mancante.');
+    return;
+  }
+
+  audio = new Audio(audioUrl);
+  audio.loop = false;
+
+  audio.addEventListener('error', () => {
+    console.error('Audio popup: impossibile caricare il file audio:', audioUrl);
+  });
+
+  audio.addEventListener('ended', () => {
+    showCredits();
+  });
+
+  audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  const source = audioContext.createMediaElementSource(audio);
+  analyser = audioContext.createAnalyser();
+  analyser.fftSize = 256;
+  dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+  source.connect(analyser);
+  analyser.connect(audioContext.destination);
+
+  audio.play().catch(error => {
+    console.error('Audio popup: riproduzione non avviata.', error);
+  });
+
+  drawAudio();
+}
+
+function showCredits() {
+  cancelAnimationFrame(animationFrame);
+
+  const fade = setInterval(() => {
+    let hasSignal = false;
+
+    for (let i = 0; i < dataArray.length; i++) {
+      if (dataArray[i] > 0) {
+        hasSignal = true;
+        break;
       }
-
-      audio = new Audio(audioUrl);
-      audio.loop = false;
-
-      audio.addEventListener('error', () => {
-        console.error('Audio popup: impossibile caricare il file audio:', audioUrl);
-      });
-
-      audioContext = new (window.AudioContext || window.webkitAudioContext)();
-      const source = audioContext.createMediaElementSource(audio);
-      analyser = audioContext.createAnalyser();
-      analyser.fftSize = 256;
-      dataArray = new Uint8Array(analyser.frequencyBinCount);
-
-      source.connect(analyser);
-      analyser.connect(audioContext.destination);
-
-      audio.play().catch(error => {
-        console.error('Audio popup: riproduzione non avviata.', error);
-      });
-
-      drawAudio();
     }
+
+    if (!hasSignal) {
+      clearInterval(fade);
+      drawIdle();
+      typeCredits();
+      return;
+    }
+
+    analyser.getByteFrequencyData(dataArray);
+  }, 50);
+}
+
+function typeCredits() {
+  const language = document.documentElement.lang || 'en';
+  const text = credits[language] || credits.en;
+  const speed = 18;
+
+  let index = 0;
+
+  function type() {
+    if (index <= text.length) {
+      canvas.style.opacity = '0';
+      popup.classList.add('credits');
+      popup.setAttribute('aria-label', text);
+      creditsElement.textContent = text.slice(0, index);
+      index++;
+      creditsTimeout = setTimeout(type, speed);
+    }
+  }
+
+  type();
+}
 
     function openPopup(event) {
       const link = event.target.closest('.audio-link');
@@ -381,16 +436,20 @@ function drawAudio() {
     }
 
     function closePopup() {
-      popup.classList.remove('open');
-      popup.setAttribute('aria-hidden', 'true');
+  popup.classList.remove('open');
+  popup.setAttribute('aria-hidden', 'true');
 
-      if (audio) {
-        audio.pause();
-      }
+  if (audio) {
+    audio.pause();
+  }
 
-      cancelAnimationFrame(animationFrame);
-      drawIdle();
-    }
+  cancelAnimationFrame(animationFrame);
+  clearTimeout(creditsTimeout);
+  creditsElement.textContent = '';
+  popup.classList.remove('credits');
+  canvas.style.opacity = '1';
+  drawIdle();
+}
 
     document.addEventListener('click', event => {
       if (event.target.closest('.audio-link')) {
