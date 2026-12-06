@@ -222,10 +222,13 @@ permalink: /whoami.html
   </script>
   <script>
   (function () {
-    const audioLink = document.querySelector('.audio-link');
     const popup = document.getElementById('audio-popup');
     const canvas = document.getElementById('audio-equalizer');
-    if (!audioLink || !popup || !canvas) return;
+
+    if (!popup || !canvas) {
+      console.error('Audio popup: elemento popup o canvas non trovato.');
+      return;
+    }
 
     const context = canvas.getContext('2d');
     const margin = 16;
@@ -234,6 +237,13 @@ permalink: /whoami.html
     let analyser = null;
     let dataArray = null;
     let animationFrame = null;
+    let activeLink = null;
+
+    function getAccent() {
+      return getComputedStyle(document.documentElement)
+        .getPropertyValue('--green')
+        .trim();
+    }
 
     function drawIdle() {
       const width = canvas.width;
@@ -243,7 +253,7 @@ permalink: /whoami.html
       const barWidth = (width - (bars - 1) * gap) / bars;
 
       context.clearRect(0, 0, width, height);
-      context.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--green');
+      context.fillStyle = getAccent();
 
       for (let i = 0; i < bars; i++) {
         const barHeight = 4 + Math.sin(Date.now() / 220 + i) * 3;
@@ -262,9 +272,7 @@ permalink: /whoami.html
 
       analyser.getByteFrequencyData(dataArray);
       context.clearRect(0, 0, width, height);
-
-      const accent = getComputedStyle(document.documentElement).getPropertyValue('--green');
-      context.fillStyle = accent;
+      context.fillStyle = getAccent();
 
       for (let i = 0; i < bars; i++) {
         const value = dataArray[i * 2] / 255;
@@ -275,8 +283,8 @@ permalink: /whoami.html
       animationFrame = requestAnimationFrame(drawAudio);
     }
 
-    function placePopup(event) {
-      const rect = audioLink.getBoundingClientRect();
+    function placePopup(link) {
+      const rect = link.getBoundingClientRect();
       const popupWidth = popup.offsetWidth;
       const popupHeight = popup.offsetHeight;
 
@@ -290,9 +298,20 @@ permalink: /whoami.html
       popup.style.top = top + 'px';
     }
 
-    function startAudio() {
-      audio = new Audio(audioLink.dataset.audio);
+    function startAudio(link) {
+      const audioUrl = link.dataset.audio;
+
+      if (!audioUrl) {
+        console.error('Audio popup: attributo data-audio mancante.');
+        return;
+      }
+
+      audio = new Audio(audioUrl);
       audio.loop = true;
+
+      audio.addEventListener('error', () => {
+        console.error('Audio popup: impossibile caricare il file audio:', audioUrl);
+      });
 
       audioContext = new (window.AudioContext || window.webkitAudioContext)();
       const source = audioContext.createMediaElementSource(audio);
@@ -303,21 +322,31 @@ permalink: /whoami.html
       source.connect(analyser);
       analyser.connect(audioContext.destination);
 
-      audio.play();
+      audio.play().catch(error => {
+        console.error('Audio popup: riproduzione non avviata.', error);
+      });
+
       drawAudio();
     }
 
     function openPopup(event) {
-      event.preventDefault();
+      const link = event.target.closest('.audio-link');
 
-      placePopup(event);
+      if (!link) return;
+
+      event.preventDefault();
+      activeLink = link;
+
+      placePopup(link);
       popup.classList.add('open');
       popup.setAttribute('aria-hidden', 'false');
 
       if (!audio) {
-        startAudio();
+        startAudio(link);
       } else if (audio.paused) {
-        audio.play();
+        audio.play().catch(error => {
+          console.error('Audio popup: riproduzione non avviata.', error);
+        });
         cancelAnimationFrame(animationFrame);
         drawAudio();
       }
@@ -335,9 +364,16 @@ permalink: /whoami.html
       drawIdle();
     }
 
-    audioLink.addEventListener('click', openPopup);
+    document.addEventListener('click', event => {
+      if (event.target.closest('.audio-link')) {
+        openPopup(event);
+        return;
+      }
 
-    popup.addEventListener('click', closePopup);
+      if (popup.classList.contains('open') && !popup.contains(event.target)) {
+        closePopup();
+      }
+    });
 
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && popup.classList.contains('open')) {
