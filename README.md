@@ -16,7 +16,7 @@
 
 ## ./what is it
 
-**NcodeSloop** is a static site dedicated to cybersecurity, ethical ux/ui, free and open source software and digital sovereignty.
+**NcodeSloop** is a static site dedicated to cybersecurity, ethical UX/UI, free and open source software and digital sovereignty.
 open tools, respectful interfaces, control in the hands of the user.
 
 🔗 **[zipalign.github.io/NcodeSloop](https://zipalign.github.io/NcodeSloop/)**
