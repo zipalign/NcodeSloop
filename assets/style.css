@@ -591,6 +591,13 @@ html[data-theme="light"] .theme-icon-moon {
   border-top: 1px solid var(--border);
 }
 
+.post-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 2rem auto;
+}
+
 /* --------------------------------------------
    7. Whoami page
    -------------------------------------------- */
