@@ -82,7 +82,7 @@ permalink: /whoami.html
           and I will spend the rest of forever<br>
           trying to figure out<br>
   who I am</p>  
-          <p>[<a href="https://www.youtube.com/watch?v=A5e6fhPVnLs" target="_blank" rel="noopener noreferrer">animæ partus</a>]</p>
+          <p>[<a href="#" class="audio-link" data-audio="{{ '/assets/animae_partus.ogg' | relative_url }}">animæ partus</a>]</p>
         </div>
 
         <div class="whoami-text whoami-text-animated hidden" data-lang-text="en">
@@ -94,7 +94,7 @@ permalink: /whoami.html
           and I will spend the rest of forever<br>
           trying to figure out<br>
   who I am</p>
-          <p>[<a href="https://www.youtube.com/watch?v=A5e6fhPVnLs" target="_blank" rel="noopener noreferrer">animæ partus</a>]</p>
+          <p>[<a href="#" class="audio-link" data-audio="{{ '/assets/animae_partus.ogg' | relative_url }}">animæ partus</a>]</p>
         </div>
       </section>
     </main>
@@ -105,11 +105,10 @@ permalink: /whoami.html
 
   </div>
 
-  <div class="lightbox" id="gafam-lightbox" role="dialog" aria-modal="true" aria-label="GAFAM" aria-hidden="true">
-    <button type="button" class="lightbox-close" aria-label="Chiudi / Close">×</button>
-    <img src="{{ '/assets/gafam.png' | relative_url }}" alt="GAFAM" class="lightbox-image">
-  </div>
+<div class="audio-popup" id="audio-popup" role="dialog" aria-modal="false" aria-label="animæ partus" aria-hidden="true">
+  <canvas class="audio-equalizer" id="audio-equalizer" width="180" height="36"></canvas>
 
+</div>
   <script>
   const buttons = document.querySelectorAll('.lang-button');
   const italianTexts = document.querySelectorAll('[data-lang-text="it"]');
@@ -163,90 +162,6 @@ permalink: /whoami.html
 
   setLanguage(savedLanguage, false);
 </script>
-
-  <script>
-    (function () {
-      const links = document.querySelectorAll('.gafam-link');
-      const box = document.getElementById('gafam-lightbox');
-      if (!box || links.length === 0) return;
-
-      const closeButton = box.querySelector('.lightbox-close');
-      const image = box.querySelector('.lightbox-image');
-      const margin = 16;
-      let lastFocused = null;
-
-      function placeImage(x, y) {
-        const width = image.offsetWidth;
-        const height = image.offsetHeight;
-        const viewportWidth = window.innerWidth;
-        const viewportHeight = window.innerHeight;
-
-        let left = x;
-        let top = y;
-
-        left = Math.max(margin, Math.min(left, viewportWidth - width - margin));
-        top = Math.max(margin, Math.min(top, viewportHeight - height - margin));
-
-        image.style.left = left + 'px';
-        image.style.top = top + 'px';
-        image.style.transformOrigin = (x - left) + 'px ' + (y - top) + 'px';
-      }
-
-      function openBox(event) {
-        event.preventDefault();
-        lastFocused = document.activeElement;
-
-        let x = event.clientX;
-        let y = event.clientY;
-
-        if (x === 0 && y === 0) {
-          const rect = event.currentTarget.getBoundingClientRect();
-          x = rect.left + rect.width / 2;
-          y = rect.top + rect.height / 2;
-        }
-
-        const theme = document.documentElement.dataset.theme || 'dark';
-        const imageSrc = theme === 'light' ? '{{ "/assets/gafam_light.png" | relative_url }}' : '{{ "/assets/gafam.png" | relative_url }}';
-        image.src = imageSrc;
-
-        function show() {
-          placeImage(x, y);
-          requestAnimationFrame(() => {
-            box.classList.add('open');
-            box.setAttribute('aria-hidden', 'false');
-            document.body.classList.add('no-scroll');
-            setTimeout(() => closeButton.focus(), 50);
-          });
-        }
-
-        if (image.complete && image.naturalWidth > 0) {
-          show();
-        } else {
-          image.addEventListener('load', show, { once: true });
-        }
-      }
-
-      function closeBox() {
-        box.classList.remove('open');
-        box.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('no-scroll');
-        if (lastFocused) lastFocused.focus();
-      }
-
-      links.forEach(link => link.addEventListener('click', openBox));
-      closeButton.addEventListener('click', closeBox);
-
-      box.addEventListener('click', event => {
-        if (event.target === box) closeBox();
-      });
-
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && box.classList.contains('open')) {
-          closeBox();
-        }
-      });
-    })();
-  </script>
 <script>
     (function () {
       const titleText = document.getElementById('whoami-title-text');
@@ -305,5 +220,133 @@ permalink: /whoami.html
       applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
     })();
   </script>
+  <script>
+  (function () {
+    const audioLink = document.querySelector('.audio-link');
+    const popup = document.getElementById('audio-popup');
+    const canvas = document.getElementById('audio-equalizer');
+    if (!audioLink || !popup || !canvas) return;
+
+    const context = canvas.getContext('2d');
+    const margin = 16;
+    let audio = null;
+    let audioContext = null;
+    let analyser = null;
+    let dataArray = null;
+    let animationFrame = null;
+
+    function drawIdle() {
+      const width = canvas.width;
+      const height = canvas.height;
+      const bars = 24;
+      const gap = 3;
+      const barWidth = (width - (bars - 1) * gap) / bars;
+
+      context.clearRect(0, 0, width, height);
+      context.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--green');
+
+      for (let i = 0; i < bars; i++) {
+        const barHeight = 4 + Math.sin(Date.now() / 220 + i) * 3;
+        context.fillRect(i * (barWidth + gap), height - barHeight, barWidth, barHeight);
+      }
+
+      animationFrame = requestAnimationFrame(drawIdle);
+    }
+
+    function drawAudio() {
+      const width = canvas.width;
+      const height = canvas.height;
+      const bars = 24;
+      const gap = 3;
+      const barWidth = (width - (bars - 1) * gap) / bars;
+
+      analyser.getByteFrequencyData(dataArray);
+      context.clearRect(0, 0, width, height);
+
+      const accent = getComputedStyle(document.documentElement).getPropertyValue('--green');
+      context.fillStyle = accent;
+
+      for (let i = 0; i < bars; i++) {
+        const value = dataArray[i * 2] / 255;
+        const barHeight = Math.max(3, value * height);
+        context.fillRect(i * (barWidth + gap), height - barHeight, barWidth, barHeight);
+      }
+
+      animationFrame = requestAnimationFrame(drawAudio);
+    }
+
+    function placePopup(event) {
+      const rect = audioLink.getBoundingClientRect();
+      const popupWidth = popup.offsetWidth;
+      const popupHeight = popup.offsetHeight;
+
+      let left = rect.left + rect.width / 2 - popupWidth / 2;
+      let top = rect.bottom + 10;
+
+      left = Math.max(margin, Math.min(left, window.innerWidth - popupWidth - margin));
+      top = Math.min(top, window.innerHeight - popupHeight - margin);
+
+      popup.style.left = left + 'px';
+      popup.style.top = top + 'px';
+    }
+
+    function startAudio() {
+      audio = new Audio(audioLink.dataset.audio);
+      audio.loop = true;
+
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      const source = audioContext.createMediaElementSource(audio);
+      analyser = audioContext.createAnalyser();
+      analyser.fftSize = 64;
+      dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+      source.connect(analyser);
+      analyser.connect(audioContext.destination);
+
+      audio.play();
+      drawAudio();
+    }
+
+    function openPopup(event) {
+      event.preventDefault();
+
+      placePopup(event);
+      popup.classList.add('open');
+      popup.setAttribute('aria-hidden', 'false');
+
+      if (!audio) {
+        startAudio();
+      } else if (audio.paused) {
+        audio.play();
+        cancelAnimationFrame(animationFrame);
+        drawAudio();
+      }
+    }
+
+    function closePopup() {
+      popup.classList.remove('open');
+      popup.setAttribute('aria-hidden', 'true');
+
+      if (audio) {
+        audio.pause();
+      }
+
+      cancelAnimationFrame(animationFrame);
+      drawIdle();
+    }
+
+    audioLink.addEventListener('click', openPopup);
+
+    popup.addEventListener('click', closePopup);
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && popup.classList.contains('open')) {
+        closePopup();
+      }
+    });
+
+    drawIdle();
+  })();
+</script>
 </body>
 </html>
