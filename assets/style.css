@@ -437,15 +437,6 @@ html[data-theme="light"] .theme-icon-moon {
   }
 }
 
-.site-description {
-  max-width: 42rem;
-  margin: 1.75rem auto 0;
-  font-size: clamp(0.9rem, 2.4vw, 1.05rem);
-  font-weight: 400;
-  color: var(--text-soft);
-  letter-spacing: 0.01em;
-}
-
 .site-points {
   width: fit-content;
   max-width: 42rem;
@@ -769,7 +760,28 @@ html[data-theme="light"] .lightbox {
 }
 
 /* --------------------------------------------
-   11. Responsive
+   11. Footer
+   -------------------------------------------- */
+
+.site-footer {
+  position: fixed;
+  right: max(1.25rem, calc((100vw - 880px) / 2 + 1.25rem));
+  bottom: 1rem;
+  z-index: 800;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* --------------------------------------------
+   12. Responsive
    -------------------------------------------- */
 
 @media (max-width: 700px) {
@@ -793,17 +805,13 @@ html[data-theme="light"] .lightbox {
     margin-top: -0.25rem;
   }
 
-  .site-description {
-    font-size: 0.9rem;
-  }
-
   .main-nav {
     gap: 0.75rem 1rem;
   }
 }
 
 /* --------------------------------------------
-   12. Accessibility
+   13. Accessibility
    -------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -842,11 +850,11 @@ html[data-theme="light"] .lightbox {
     filter: none;
     transform: none;
   }
-  
+
   .whoami-text-animated {
-  opacity: 1;
-  transform: none;
-  transition: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 
@@ -854,10 +862,6 @@ html[data-theme="light"] .lightbox {
   .site-title,
   .site-title-link {
     text-shadow: none;
-  }
-
-  .site-description {
-    color: var(--text);
   }
 
   .main-nav a,
