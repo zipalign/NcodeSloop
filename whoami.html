@@ -272,7 +272,8 @@ function drawAudio() {
 
   analyser.getByteFrequencyData(dataArray);
   context.clearRect(0, 0, width, height);
-  context.fillStyle = getAccent();
+
+  const accent = getAccent();
 
   for (let i = 0; i < bars; i++) {
     const start = Math.floor((i / bars) * dataArray.length * 0.65);
@@ -287,8 +288,24 @@ function drawAudio() {
     const normalized = average / 255;
     const boosted = Math.pow(normalized, 0.65);
     const barHeight = 3 + boosted * (height - 3);
+    const x = i * (barWidth + gap);
+    const y = height - barHeight;
 
-    context.fillRect(i * (barWidth + gap), height - barHeight, barWidth, barHeight);
+    context.save();
+    context.beginPath();
+    context.rect(x, y, barWidth, barHeight);
+    context.clip();
+
+    context.fillStyle = accent;
+    context.fillRect(x, y, barWidth, barHeight);
+
+    context.fillStyle = 'rgba(0, 0, 0, 0.45)';
+
+    for (let scanY = y; scanY < height; scanY += 3) {
+      context.fillRect(x, scanY, barWidth, 1);
+    }
+
+    context.restore();
   }
 
   animationFrame = requestAnimationFrame(drawAudio);
@@ -318,7 +335,7 @@ function drawAudio() {
       }
 
       audio = new Audio(audioUrl);
-      audio.loop = true;
+      audio.loop = false;
 
       audio.addEventListener('error', () => {
         console.error('Audio popup: impossibile caricare il file audio:', audioUrl);
