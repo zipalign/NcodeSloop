@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://zipalign.github.io/NcodeSloop/">
-    <img src="assets/readme-banner.svg" alt="./NcodeSloop_" width="100%">
+    <img src="assets/readme-banner.svg" alt="./NcodeSloop |" width="100%">
   </a>
 </p>
 
