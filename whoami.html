@@ -245,7 +245,54 @@ permalink: /whoami.html
         .trim();
     }
 
-    const bars = 10
+const bars = 10;
+const gap = 6;
+
+function drawIdle() {
+  const width = canvas.width;
+  const height = canvas.height;
+  const barWidth = (width - (bars - 1) * gap) / bars;
+
+  context.clearRect(0, 0, width, height);
+  context.fillStyle = getAccent();
+
+  for (let i = 0; i < bars; i++) {
+    const wave = Math.sin(Date.now() / 180 + i * 0.8);
+    const barHeight = 4 + ((wave + 1) / 2) * 6;
+    context.fillRect(i * (barWidth + gap), height - barHeight, barWidth, barHeight);
+  }
+
+  animationFrame = requestAnimationFrame(drawIdle);
+}
+
+function drawAudio() {
+  const width = canvas.width;
+  const height = canvas.height;
+  const barWidth = (width - (bars - 1) * gap) / bars;
+
+  analyser.getByteFrequencyData(dataArray);
+  context.clearRect(0, 0, width, height);
+  context.fillStyle = getAccent();
+
+  for (let i = 0; i < bars; i++) {
+    const start = Math.floor((i / bars) * dataArray.length * 0.65);
+    const end = Math.floor(((i + 1) / bars) * dataArray.length * 0.65);
+    let sum = 0;
+
+    for (let j = start; j < end; j++) {
+      sum += dataArray[j];
+    }
+
+    const average = sum / Math.max(1, end - start);
+    const normalized = average / 255;
+    const boosted = Math.pow(normalized, 0.65);
+    const barHeight = 3 + boosted * (height - 3);
+
+    context.fillRect(i * (barWidth + gap), height - barHeight, barWidth, barHeight);
+  }
+
+  animationFrame = requestAnimationFrame(drawAudio);
+}
 
     function placePopup(link) {
       const rect = link.getBoundingClientRect();
