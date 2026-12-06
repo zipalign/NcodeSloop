@@ -247,10 +247,11 @@ permalink: /whoami.html
       });
     })();
   </script>
-  <script>
+<script>
     (function () {
       const titleText = document.getElementById('whoami-title-text');
       const textBlocks = document.querySelectorAll('.whoami-text-animated');
+      const footer = document.querySelector('.site-footer');
       if (!titleText) return;
 
       const text = './whoami?';
@@ -262,6 +263,10 @@ permalink: /whoami.html
         textBlocks.forEach(block => {
           block.classList.add('visible');
         });
+
+        if (footer) {
+          footer.classList.add('visible');
+        }
       }
 
       function type() {

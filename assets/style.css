@@ -774,6 +774,14 @@ html[data-theme="light"] .lightbox {
   text-align: right;
   font-size: 0.8rem;
   color: var(--muted);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+
+.site-footer.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .site-footer p {
@@ -855,6 +863,12 @@ html[data-theme="light"] .lightbox {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  
+  .site-footer {
+  opacity: 1;
+  transform: none;
+  transition: none;
   }
 }
 

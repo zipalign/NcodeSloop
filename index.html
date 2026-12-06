@@ -283,6 +283,7 @@
     (function () {
       const titleText = document.getElementById('site-title-text');
       const points = document.querySelectorAll('.site-points-animated li');
+      const footer = document.querySelector('.site-footer');
       if (!titleText) return;
 
       const text = './NcodeSloop';
@@ -295,6 +296,10 @@
           point.style.animationDelay = (pointIndex * 180) + 'ms';
           point.classList.add('visible');
         });
+
+        if (footer) {
+          footer.classList.add('visible');
+        }
       }
 
       function type() {
