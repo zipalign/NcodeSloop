@@ -411,25 +411,38 @@
     })();
   </script>
 
-  <script>
-    (function () {
-      const cue = document.getElementById('scroll-cue');
+<script>
+  (function () {
+    const cue = document.getElementById('scroll-cue');
+    const articles = document.getElementById('articles');
 
-      if (!cue) return;
+    if (!cue || !articles) return;
 
-      function updateCue() {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop;
-        const windowHeight = window.innerHeight;
-        const documentHeight = document.documentElement.scrollHeight;
-        const distanceFromBottom = documentHeight - (scrollTop + windowHeight);
+    function goToArticles() {
+      const firstCard = articles.querySelector('.article-card:not(.article-card-hidden)');
 
-        cue.classList.toggle('fade-out', distanceFromBottom <= 10);
+      if (firstCard) {
+        firstCard.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      } else {
+        articles.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
       }
+    }
 
-      window.addEventListener('scroll', updateCue, { passive: true });
-      window.addEventListener('resize', updateCue);
-      updateCue();
-    })();
-  </script>
+    cue.addEventListener('click', goToArticles);
+
+    document.querySelectorAll('.main-nav a[href$="#articles"]').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        goToArticles();
+      });
+    });
+  })();
+</script>
 </body>
 </html>
