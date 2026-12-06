@@ -65,32 +65,12 @@
       </nav>
     </div>
 
-    <header class="hero">
-      <h1 class="site-title">
-        <a class="site-title-link" href="{{ '/' | relative_url }}">
-          <span id="site-title-text"></span><span class="cursor" aria-hidden="true">_</span>
-        </a>
-      </h1>
-
-      <ul class="site-points" data-lang-text="it">
-        <li>mitigare la raccolta di dati da parte dei <a href="{{ '/assets/gafam.png' | relative_url }}" class="gafam-link">GAFAM</a></li>
-        <li>trovare alternative valide ai software mainstream</li>
-        <li>privacy, controllo e cifratura</li>
-      </ul>
-
-      <ul class="site-points hidden" data-lang-text="en">
-        <li>mitigate data collection by <a href="{{ '/assets/gafam.png' | relative_url }}" class="gafam-link">GAFAM</a></li>
-        <li>find viable alternatives to mainstream software</li>
-        <li>privacy, control and encryption</li>
-      </ul>
-    </header>
-
     <main>
       {% if page.article %}
       <section class="articles-section">
-        <h2 class="section-title article-page-title">
+        <h1 class="section-title article-page-title">
           {{ page.title }}
-        </h2>
+        </h1>
 
         {% if page.categories and page.categories.size > 0 %}
         <div class="article-card-categories">
@@ -297,27 +277,6 @@
           closeBox();
         }
       });
-    })();
-  </script>
-
-  <script>
-    (function () {
-      const titleText = document.getElementById('site-title-text');
-      if (!titleText) return;
-
-      const text = './NcodeSloop';
-      const speed = 150;
-      let index = 0;
-
-      function type() {
-        if (index <= text.length) {
-          titleText.textContent = text.slice(0, index);
-          index++;
-          setTimeout(type, speed);
-        }
-      }
-
-      setTimeout(type, 400);
     })();
   </script>
 

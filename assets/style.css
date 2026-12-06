@@ -283,7 +283,7 @@ html[data-theme="light"] .theme-icon-moon {
   justify-content: flex-start;
   min-height: 2.75rem;
   margin-top: -1rem;
-  margin-bottom: 4rem;
+  margin-bottom: 2rem;
 }
 
 .main-nav {
@@ -324,6 +324,13 @@ html[data-theme="light"] .theme-icon-moon {
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+.hero-tight {
+  min-height: auto;
+  padding-top: 1rem;
+  padding-bottom: 42vh;
+  display: block;
 }
 
 .site-title {
@@ -457,6 +464,17 @@ html[data-theme="light"] .theme-icon-moon {
   position: absolute;
   left: 0;
   color: var(--green);
+}
+
+.site-points-animated li {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+
+.site-points-animated li.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .coming-soon {
@@ -682,7 +700,10 @@ html[data-theme="light"] .lightbox {
   outline-offset: 2px;
 }
 
-/* Scroll cue */
+/* --------------------------------------------
+   10. Scroll cue
+   -------------------------------------------- */
+
 .scroll-cue {
   position: fixed;
   bottom: 28px;
@@ -694,7 +715,7 @@ html[data-theme="light"] .lightbox {
   width: 56px;
   height: 56px;
   padding: 0;
-  color: var(--accent);
+  color: var(--green);
   background: transparent;
   border: 0;
   cursor: pointer;
@@ -716,24 +737,18 @@ html[data-theme="light"] .lightbox {
 }
 
 .scroll-cue:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--green);
   outline-offset: 4px;
   border-radius: 50%;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .scroll-cue svg {
-    animation: none;
-  }
-}
-
 /* --------------------------------------------
-   10. Responsive
+   11. Responsive
    -------------------------------------------- */
 
 @media (max-width: 700px) {
   .topbar-compact {
-    margin-bottom: 3rem;
+    margin-bottom: 2rem;
     padding-right: 10.5rem;
   }
 
@@ -762,7 +777,7 @@ html[data-theme="light"] .lightbox {
 }
 
 /* --------------------------------------------
-   11. Accessibility
+   12. Accessibility
    -------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -774,6 +789,16 @@ html[data-theme="light"] .lightbox {
   .site-title-link {
     animation: none;
     transform: none;
+  }
+
+  .site-points-animated li {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .scroll-cue svg {
+    animation: none;
   }
 
   .lang-button,

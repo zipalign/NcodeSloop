@@ -61,32 +61,29 @@
     <div class="topbar topbar-compact">
       <nav class="main-nav" aria-label="Navigazione principale">
         <a href="{{ '/whoami.html' | relative_url }}" data-lang-text="it">whoami?</a>
-        <a href="{{ '/index.html' | relative_url }}#articles" data-lang-text="it">articoli</a>
 
         <a href="{{ '/whoami.html' | relative_url }}" data-lang-text="en" class="hidden">whoami?</a>
-        <a href="{{ '/index.html' | relative_url }}#articles" data-lang-text="en" class="hidden">articles</a>
       </nav>
     </div>
 
-<header class="hero">
+    <header class="hero hero-tight">
       <h1 class="site-title">
-  <a class="site-title-link" href="index.html">
-    <span id="site-title-text"></span><span class="cursor" aria-hidden="true">_</span>
-  </a>
-</h1>
+        <a class="site-title-link" href="index.html">
+          <span id="site-title-text"></span><span class="cursor" aria-hidden="true">_</span>
+        </a>
+      </h1>
 
-      <ul class="site-points" data-lang-text="it">
+      <ul class="site-points site-points-animated" data-lang-text="it">
         <li>mitigare la raccolta di dati da parte dei <a href="{{ '/assets/gafam.png' | relative_url }}" class="gafam-link">GAFAM</a></li>
         <li>trovare alternative valide ai software mainstream</li>
         <li>privacy, controllo e cifratura</li>
       </ul>
 
-      <ul class="site-points hidden" data-lang-text="en">
+      <ul class="site-points site-points-animated hidden" data-lang-text="en">
         <li>mitigate data collection by <a href="{{ '/assets/gafam.png' | relative_url }}" class="gafam-link">GAFAM</a></li>
         <li>find viable alternatives to mainstream software</li>
         <li>privacy, control and encryption</li>
       </ul>
-      
     </header>
 
     <button type="button" class="scroll-cue" id="scroll-cue" aria-label="Scorri verso gli articoli / Scroll to articles">
@@ -285,18 +282,30 @@
   <script>
     (function () {
       const titleText = document.getElementById('site-title-text');
+      const points = document.querySelectorAll('.site-points-animated li');
       if (!titleText) return;
 
       const text = './NcodeSloop';
       const speed = 150;
+      const pointsDelay = 1000;
       let index = 0;
+
+      function showPoints() {
+        points.forEach((point, pointIndex) => {
+          point.style.animationDelay = (pointIndex * 180) + 'ms';
+          point.classList.add('visible');
+        });
+      }
 
       function type() {
         if (index <= text.length) {
           titleText.textContent = text.slice(0, index);
           index++;
           setTimeout(type, speed);
+          return;
         }
+
+        setTimeout(showPoints, pointsDelay);
       }
 
       setTimeout(type, 400);
