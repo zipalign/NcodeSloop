@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "create a navigable web page from your whatsapp chats"
-date: 2026-12-04 12:00:00 +0100
+date: 2026-08-24 12:00:00 +0100
 lang: en
 ref: wa-export
 description: "create a navigable web page from your whatsapp chats"
