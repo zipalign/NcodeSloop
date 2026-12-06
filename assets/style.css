@@ -670,72 +670,7 @@ html[data-theme="light"] .inline-path {
 }
 
 /* --------------------------------------------
-   9. Lightbox GAFAM
-   -------------------------------------------- */
-
-.gafam-link {
-  cursor: pointer;
-}
-
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 1200;
-  background: rgba(2, 6, 3, 0.88);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.45s ease, visibility 0.45s ease;
-}
-
-html[data-theme="light"] .lightbox {
-  background: rgba(244, 245, 242, 0.88);
-}
-
-.lightbox.open {
-  opacity: 1;
-  visibility: visible;
-}
-
-.lightbox-image {
-  position: absolute;
-  left: 0;
-  top: 0;
-  max-width: 90vw;
-  max-height: 85vh;
-  object-fit: contain;
-  border: 1px solid var(--border);
-  box-shadow: 0 0 30px var(--glow-faint);
-  filter: blur(14px);
-  transform: scale(0.25);
-  transition: filter 0.6s ease, transform 0.6s ease;
-}
-
-.lightbox.open .lightbox-image {
-  filter: blur(0);
-  transform: scale(1);
-}
-
-.lightbox-close {
-  position: absolute;
-  top: 1rem;
-  right: 1.25rem;
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--green-soft);
-  font: inherit;
-  font-size: 1.5rem;
-  line-height: 1;
-  padding: 0.25rem 0.65rem;
-  cursor: pointer;
-}
-
-.lightbox-close:focus-visible {
-  outline: 2px solid var(--green);
-  outline-offset: 2px;
-}
-
-/* --------------------------------------------
-   Audio popup
+   9. Audio popup
    -------------------------------------------- */
 
 .audio-link {
@@ -771,7 +706,50 @@ html[data-theme="light"] .lightbox {
 }
 
 /* --------------------------------------------
-   10. Scroll cue
+   10. GAFAM text popup
+   -------------------------------------------- */
+
+.gafam-link {
+  cursor: pointer;
+}
+
+.text-popup {
+  position: fixed;
+  z-index: 1150;
+  max-width: 420px;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 0 24px var(--glow-faint);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.text-popup.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.text-popup-content {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+  min-height: 5.5rem;
+}
+
+.text-popup-content::after {
+  content: "_";
+  color: var(--green);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+/* --------------------------------------------
+   11. Scroll cue
    -------------------------------------------- */
 
 .scroll-cue {
@@ -813,7 +791,7 @@ html[data-theme="light"] .lightbox {
 }
 
 /* --------------------------------------------
-   11. Footer
+   12. Footer
    -------------------------------------------- */
 
 .site-footer {
@@ -842,7 +820,7 @@ html[data-theme="light"] .lightbox {
 }
 
 /* --------------------------------------------
-   12. Responsive
+   13. Responsive
    -------------------------------------------- */
 
 @media (max-width: 700px) {
@@ -872,7 +850,7 @@ html[data-theme="light"] .lightbox {
 }
 
 /* --------------------------------------------
-   13. Accessibility
+   14. Accessibility
    -------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {

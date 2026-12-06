@@ -74,13 +74,13 @@
       </h1>
 
       <ul class="site-points site-points-animated" data-lang-text="it">
-        <li>mitigare la raccolta di dati da parte dei <a href="{{ '/assets/gafam.png' | relative_url }}" class="gafam-link">GAFAM</a></li>
+        <li>mitigare la raccolta di dati da parte dei <a href="#" class="gafam-link" data-lang="it">GAFAM</a></li>
         <li>trovare alternative valide ai software mainstream</li>
         <li>privacy, controllo e cifratura</li>
       </ul>
 
       <ul class="site-points site-points-animated hidden" data-lang-text="en">
-        <li>mitigate data collection by <a href="{{ '/assets/gafam.png' | relative_url }}" class="gafam-link">GAFAM</a></li>
+        <li>mitigate data collection by <a href="#" class="gafam-link" data-lang="en">GAFAM</a></li>
         <li>find viable alternatives to mainstream software</li>
         <li>privacy, control and encryption</li>
       </ul>
@@ -137,9 +137,8 @@
 
   </div>
 
-  <div class="lightbox" id="gafam-lightbox" role="dialog" aria-modal="true" aria-label="GAFAM" aria-hidden="true">
-    <button type="button" class="lightbox-close" aria-label="Chiudi / Close">×</button>
-    <img src="{{ '/assets/gafam.png' | relative_url }}" alt="GAFAM" class="lightbox-image">
+  <div class="text-popup" id="gafam-popup" role="dialog" aria-modal="false" aria-label="GAFAM" aria-hidden="true">
+  <p class="text-popup-content" id="gafam-popup-text"></p>
   </div>
 
   <script>
@@ -197,88 +196,100 @@
 </script>
 
   <script>
-    (function () {
-      const links = document.querySelectorAll('.gafam-link');
-      const box = document.getElementById('gafam-lightbox');
-      if (!box || links.length === 0) return;
+  (function () {
+    const links = document.querySelectorAll('.gafam-link');
+    const popup = document.getElementById('gafam-popup');
+    const textElement = document.getElementById('gafam-popup-text');
 
-      const closeButton = box.querySelector('.lightbox-close');
-      const image = box.querySelector('.lightbox-image');
+    if (!links.length || !popup || !textElement) return;
+
+    const texts = {
+      it: 'GAFAM è un acronimo utilizzato per descrivere cinque delle più influenti e dominanti società di tecnologia multinazionali: Google, Apple, Meta [Facebook], Amazon e Microsoft',
+      en: 'GAFAM is an acronym used to describe five of the most influential and dominant multinational technology companies: Google, Apple, Meta [Facebook], Amazon, and Microsoft'
+    };
+
+    const speed = 22;
+    let typing = null;
+    let activeLink = null;
+
+    function placePopup(link) {
+      const rect = link.getBoundingClientRect();
+      const popupWidth = popup.offsetWidth;
+      const popupHeight = popup.offsetHeight;
       const margin = 16;
-      let lastFocused = null;
 
-      function placeImage(x, y) {
-        const width = image.offsetWidth;
-        const height = image.offsetHeight;
-        const viewportWidth = window.innerWidth;
-        const viewportHeight = window.innerHeight;
+      let left = rect.left + rect.width / 2 - popupWidth / 2;
+      let top = rect.bottom + 10;
 
-        let left = x;
-        let top = y;
+      left = Math.max(margin, Math.min(left, window.innerWidth - popupWidth - margin));
+      top = Math.min(top, window.innerHeight - popupHeight - margin);
 
-        left = Math.max(margin, Math.min(left, viewportWidth - width - margin));
-        top = Math.max(margin, Math.min(top, viewportHeight - height - margin));
+      popup.style.left = left + 'px';
+      popup.style.top = top + 'px';
+    }
 
-        image.style.left = left + 'px';
-        image.style.top = top + 'px';
-        image.style.transformOrigin = (x - left) + 'px ' + (y - top) + 'px';
-      }
+    function typeText(text) {
+      clearTimeout(typing);
+      textElement.textContent = '';
 
-      function openBox(event) {
-        event.preventDefault();
-        lastFocused = document.activeElement;
+      let index = 0;
 
-        let x = event.clientX;
-        let y = event.clientY;
-
-        if (x === 0 && y === 0) {
-          const rect = event.currentTarget.getBoundingClientRect();
-          x = rect.left + rect.width / 2;
-          y = rect.top + rect.height / 2;
-        }
-
-        const theme = document.documentElement.dataset.theme || 'dark';
-        const imageSrc = theme === 'light' ? '{{ "/assets/gafam_light.png" | relative_url }}' : '{{ "/assets/gafam.png" | relative_url }}';
-        image.src = imageSrc;
-
-        function show() {
-          placeImage(x, y);
-          requestAnimationFrame(() => {
-            box.classList.add('open');
-            box.setAttribute('aria-hidden', 'false');
-            document.body.classList.add('no-scroll');
-            setTimeout(() => closeButton.focus(), 50);
-          });
-        }
-
-        if (image.complete && image.naturalWidth > 0) {
-          show();
-        } else {
-          image.addEventListener('load', show, { once: true });
+      function type() {
+        if (index <= text.length) {
+          textElement.textContent = text.slice(0, index);
+          index++;
+          typing = setTimeout(type, speed);
         }
       }
 
-      function closeBox() {
-        box.classList.remove('open');
-        box.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('no-scroll');
-        if (lastFocused) lastFocused.focus();
+      type();
+    }
+
+    function openPopup(event) {
+      const link = event.target.closest('.gafam-link');
+
+      if (!link) return;
+
+      event.preventDefault();
+      activeLink = link;
+
+      const language = link.dataset.lang || document.documentElement.lang || 'en';
+      const text = texts[language] || texts.en;
+
+      placePopup(link);
+      popup.classList.add('open');
+      popup.setAttribute('aria-hidden', 'false');
+
+      typeText(text);
+    }
+
+    function closePopup() {
+      clearTimeout(typing);
+      popup.classList.remove('open');
+      popup.setAttribute('aria-hidden', 'true');
+      textElement.textContent = '';
+      activeLink = null;
+    }
+
+    links.forEach(link => {
+      link.addEventListener('click', openPopup);
+    });
+
+    document.addEventListener('click', event => {
+      if (event.target.closest('.gafam-link')) return;
+
+      if (popup.classList.contains('open') && !popup.contains(event.target)) {
+        closePopup();
       }
+    });
 
-      links.forEach(link => link.addEventListener('click', openBox));
-      closeButton.addEventListener('click', closeBox);
-
-      box.addEventListener('click', event => {
-        if (event.target === box) closeBox();
-      });
-
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && box.classList.contains('open')) {
-          closeBox();
-        }
-      });
-    })();
-  </script>
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && popup.classList.contains('open')) {
+        closePopup();
+      }
+    });
+  })();
+</script>
   <script>
     (function () {
       const titleText = document.getElementById('site-title-text');
