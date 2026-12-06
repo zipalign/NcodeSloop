@@ -598,6 +598,10 @@ html[data-theme="light"] .theme-icon-moon {
   margin: 2rem auto;
 }
 
+.post-content code {
+  font-size: 1em;
+}
+
 /* --------------------------------------------
    7. Whoami page
    -------------------------------------------- */
