@@ -57,11 +57,9 @@
   </div>
 
   <div class="page">
-
     <div class="topbar topbar-compact">
       <nav class="main-nav" aria-label="Navigazione principale">
         <a href="{{ '/whoami.html' | relative_url }}" data-lang-text="it">whoami?</a>
-
         <a href="{{ '/whoami.html' | relative_url }}" data-lang-text="en" class="hidden">whoami?</a>
       </nav>
     </div>
@@ -134,167 +132,163 @@
     <footer class="site-footer">
       <p>./NcodeSloop &copy; {{ site.time | date: '%Y' }}</p>
     </footer>
-
   </div>
 
   <div class="text-popup" id="gafam-popup" role="dialog" aria-modal="false" aria-label="GAFAM" aria-hidden="true">
-  <p class="text-popup-content" id="gafam-popup-text"></p>
+    <p class="text-popup-content" id="gafam-popup-text"></p>
   </div>
 
   <script>
-  const buttons = document.querySelectorAll('.lang-button');
-  const italianTexts = document.querySelectorAll('[data-lang-text="it"]');
-  const englishTexts = document.querySelectorAll('[data-lang-text="en"]');
-  const storageKey = 'ncodesloop-language';
-  const defaultLanguage = 'en';
+    const buttons = document.querySelectorAll('.lang-button');
+    const italianTexts = document.querySelectorAll('[data-lang-text="it"]');
+    const englishTexts = document.querySelectorAll('[data-lang-text="en"]');
+    const storageKey = 'ncodesloop-language';
+    const defaultLanguage = 'en';
 
-  function setLanguage(language, savePreference = true) {
-    if (language !== 'it' && language !== 'en') {
-      language = defaultLanguage;
+    function setLanguage(language, savePreference = true) {
+      if (language !== 'it' && language !== 'en') {
+        language = defaultLanguage;
+      }
+
+      buttons.forEach(button => {
+        const isActive = button.dataset.lang === language;
+        button.classList.toggle('active', isActive);
+        button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+
+      italianTexts.forEach(element => {
+        element.classList.toggle('hidden', language !== 'it');
+      });
+
+      englishTexts.forEach(element => {
+        element.classList.toggle('hidden', language !== 'en');
+      });
+
+      document.documentElement.lang = language;
+
+      if (savePreference) {
+        try {
+          localStorage.setItem(storageKey, language);
+        } catch (error) {}
+      }
     }
 
     buttons.forEach(button => {
-      const isActive = button.dataset.lang === language;
-      button.classList.toggle('active', isActive);
-      button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      button.addEventListener('click', () => {
+        setLanguage(button.dataset.lang);
+      });
     });
 
-    italianTexts.forEach(element => {
-      element.classList.toggle('hidden', language !== 'it');
-    });
+    let savedLanguage = defaultLanguage;
 
-    englishTexts.forEach(element => {
-      element.classList.toggle('hidden', language !== 'en');
-    });
-
-    document.documentElement.lang = language;
-
-    if (savePreference) {
-      try {
-        localStorage.setItem(storageKey, language);
-      } catch (error) {
-        // Se lo storage non è disponibile, il sito continua a funzionare.
-      }
+    try {
+      savedLanguage = localStorage.getItem(storageKey) || defaultLanguage;
+    } catch (error) {
+      savedLanguage = defaultLanguage;
     }
-  }
 
-  buttons.forEach(button => {
-    button.addEventListener('click', () => {
-      setLanguage(button.dataset.lang);
-    });
-  });
-
-  let savedLanguage = defaultLanguage;
-
-  try {
-    savedLanguage = localStorage.getItem(storageKey) || defaultLanguage;
-  } catch (error) {
-    savedLanguage = defaultLanguage;
-  }
-
-  setLanguage(savedLanguage, false);
-</script>
+    setLanguage(savedLanguage, false);
+  </script>
 
   <script>
-  (function () {
-    const links = document.querySelectorAll('.gafam-link');
-    const popup = document.getElementById('gafam-popup');
-    const textElement = document.getElementById('gafam-popup-text');
+    (function () {
+      const links = document.querySelectorAll('.gafam-link');
+      const popup = document.getElementById('gafam-popup');
+      const textElement = document.getElementById('gafam-popup-text');
 
-    if (!links.length || !popup || !textElement) return;
+      if (!links.length || !popup || !textElement) return;
 
-    const texts = {
-      it: 'GAFAM è un acronimo utilizzato per descrivere cinque delle più influenti e dominanti società di tecnologia multinazionali: Google, Apple, Meta [Facebook], Amazon e Microsoft',
-      en: 'GAFAM is an acronym used to describe five of the most influential and dominant multinational technology companies: Google, Apple, Meta [Facebook], Amazon, and Microsoft'
-    };
+      const texts = {
+        it: 'GAFAM è un acronimo utilizzato per descrivere cinque delle più influenti e dominanti società di tecnologia multinazionali: Google, Apple, Meta [Facebook], Amazon e Microsoft',
+        en: 'GAFAM is an acronym used to describe five of the most influential and dominant multinational technology companies: Google, Apple, Meta [Facebook], Amazon, and Microsoft'
+      };
 
-    const speed = 22;
-    let typing = null;
-    let activeLink = null;
+      const speed = 22;
+      let typing = null;
 
-    function placePopup(link) {
-      const rect = link.getBoundingClientRect();
-      const popupWidth = popup.offsetWidth;
-      const popupHeight = popup.offsetHeight;
-      const margin = 16;
+      function placePopup(link) {
+        const rect = link.getBoundingClientRect();
+        const popupWidth = popup.offsetWidth;
+        const popupHeight = popup.offsetHeight;
+        const margin = 16;
 
-      let left = rect.left + rect.width / 2 - popupWidth / 2;
-      let top = rect.bottom + 10;
+        let left = rect.left + rect.width / 2 - popupWidth / 2;
+        let top = rect.bottom + 10;
 
-      left = Math.max(margin, Math.min(left, window.innerWidth - popupWidth - margin));
-      top = Math.min(top, window.innerHeight - popupHeight - margin);
+        left = Math.max(margin, Math.min(left, window.innerWidth - popupWidth - margin));
+        top = Math.min(top, window.innerHeight - popupHeight - margin);
 
-      popup.style.left = left + 'px';
-      popup.style.top = top + 'px';
-    }
+        popup.style.left = left + 'px';
+        popup.style.top = top + 'px';
+      }
 
-    function typeText(text) {
-      clearTimeout(typing);
-      textElement.textContent = '';
+      function typeText(text) {
+        clearTimeout(typing);
+        textElement.textContent = '';
 
-      let index = 0;
+        let index = 0;
 
-      function type() {
-        if (index <= text.length) {
-          textElement.textContent = text.slice(0, index);
-          index++;
-          typing = setTimeout(type, speed);
+        function type() {
+          if (index <= text.length) {
+            textElement.textContent = text.slice(0, index);
+            index++;
+            typing = setTimeout(type, speed);
+          }
         }
+
+        type();
       }
 
-      type();
-    }
+      function openPopup(event) {
+        const link = event.target.closest('.gafam-link');
 
-    function openPopup(event) {
-      const link = event.target.closest('.gafam-link');
+        if (!link) return;
 
-      if (!link) return;
+        event.preventDefault();
 
-      event.preventDefault();
-      activeLink = link;
+        const language = link.dataset.lang || document.documentElement.lang || 'en';
+        const text = texts[language] || texts.en;
 
-      const language = link.dataset.lang || document.documentElement.lang || 'en';
-      const text = texts[language] || texts.en;
+        placePopup(link);
+        popup.classList.add('open');
+        popup.setAttribute('aria-hidden', 'false');
 
-      placePopup(link);
-      popup.classList.add('open');
-      popup.setAttribute('aria-hidden', 'false');
-
-      typeText(text);
-    }
-
-    function closePopup() {
-      clearTimeout(typing);
-      popup.classList.remove('open');
-      popup.setAttribute('aria-hidden', 'true');
-      textElement.textContent = '';
-      activeLink = null;
-    }
-
-    links.forEach(link => {
-      link.addEventListener('click', openPopup);
-    });
-
-    document.addEventListener('click', event => {
-      if (event.target.closest('.gafam-link')) return;
-
-      if (popup.classList.contains('open') && !popup.contains(event.target)) {
-        closePopup();
+        typeText(text);
       }
-    });
 
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && popup.classList.contains('open')) {
-        closePopup();
+      function closePopup() {
+        clearTimeout(typing);
+        popup.classList.remove('open');
+        popup.setAttribute('aria-hidden', 'true');
+        textElement.textContent = '';
       }
-    });
-  })();
-</script>
+
+      links.forEach(link => {
+        link.addEventListener('click', openPopup);
+      });
+
+      document.addEventListener('click', event => {
+        if (event.target.closest('.gafam-link')) return;
+
+        if (popup.classList.contains('open') && !popup.contains(event.target)) {
+          closePopup();
+        }
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && popup.classList.contains('open')) {
+          closePopup();
+        }
+      });
+    })();
+  </script>
+
   <script>
     (function () {
       const titleText = document.getElementById('site-title-text');
       const points = document.querySelectorAll('.site-points-animated li');
       const footer = document.querySelector('.site-footer');
+
       if (!titleText) return;
 
       const text = './NcodeSloop';
@@ -327,9 +321,11 @@
       setTimeout(type, 400);
     })();
   </script>
-   <script>
+
+  <script>
     (function () {
       const toggle = document.getElementById('theme-toggle');
+
       if (!toggle) return;
 
       function applyTheme(theme) {
@@ -341,6 +337,7 @@
         const current = document.documentElement.getAttribute('data-theme') || 'dark';
         const next = current === 'light' ? 'dark' : 'light';
         applyTheme(next);
+
         try {
           localStorage.setItem('theme', next);
         } catch (e) {}
@@ -349,10 +346,12 @@
       applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
     })();
   </script>
+
   <script>
     (function () {
       const cue = document.getElementById('scroll-cue');
       const articles = document.getElementById('articles');
+
       if (!cue || !articles) return;
 
       function goToArticles() {
@@ -381,6 +380,7 @@
       });
     })();
   </script>
+
   <script>
     (function () {
       const batchSize = 6;
@@ -408,6 +408,27 @@
 
         observer.observe(grid);
       });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const cue = document.getElementById('scroll-cue');
+
+      if (!cue) return;
+
+      function updateCue() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const windowHeight = window.innerHeight;
+        const documentHeight = document.documentElement.scrollHeight;
+        const distanceFromBottom = documentHeight - (scrollTop + windowHeight);
+
+        cue.classList.toggle('fade-out', distanceFromBottom <= 10);
+      }
+
+      window.addEventListener('scroll', updateCue, { passive: true });
+      window.addEventListener('resize', updateCue);
+      updateCue();
     })();
   </script>
 </body>

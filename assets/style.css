@@ -173,7 +173,7 @@ a:focus-visible {
 }
 
 /* --------------------------------------------
-   3. Top controls (language + theme)
+   3. Top controls
    -------------------------------------------- */
 
 .top-controls {
@@ -209,7 +209,6 @@ a:focus-visible {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 30%;
-  corner-shape: squircle;
   cursor: pointer;
   transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
@@ -490,15 +489,8 @@ html[data-theme="light"] .theme-icon-moon {
   transform: translateY(0);
 }
 
-.coming-soon {
-  margin-top: 5rem;
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
 /* --------------------------------------------
-   6. Articles (homepage grid and article page)
+   6. Articles
    -------------------------------------------- */
 
 .article-grid {
@@ -778,6 +770,12 @@ html[data-theme="light"] .inline-path {
   background: transparent;
   border: 0;
   cursor: pointer;
+  transition: opacity 0.4s ease;
+}
+
+.scroll-cue.fade-out {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .scroll-cue svg {
@@ -892,26 +890,16 @@ html[data-theme="light"] .inline-path {
     transition: none;
   }
 
-  .lightbox,
-  .lightbox-image {
-    transition: none;
-  }
-
-  .lightbox-image {
-    filter: none;
-    transform: none;
-  }
-
   .whoami-text-animated {
     opacity: 1;
     transform: none;
     transition: none;
   }
-  
+
   .site-footer {
-  opacity: 1;
-  transform: none;
-  transition: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 
@@ -928,4 +916,3 @@ html[data-theme="light"] .inline-path {
     border-bottom-color: var(--text);
   }
 }
-
