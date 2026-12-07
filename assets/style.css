@@ -630,6 +630,8 @@ html[data-theme="light"] .theme-icon-moon {
 
 .post-content {
   font-family: var(--font-body);
+  text-align: justify;
+  hyphens: manual;
 }
 
 .post-content img {
