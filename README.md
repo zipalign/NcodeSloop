@@ -6,8 +6,7 @@
 
 <p align="center">
   <a href="https://zipalign.github.io/NcodeSloop/">
-    <img alt="site online" src="https://img.shields.io/badge/site-online-0f5c28?style=flat-square&labelColor=050805">
-  </a>
+  <a href="https://zipalign.github.io/NcodeSloop/"><img alt="site online" src="https://img.shields.io/badge/site-online-0f5c28?style=flat-square&labelColor=050805"></a>
   <img alt="jekyll" src="https://img.shields.io/badge/jekyll-github_pages-0f5c28?style=flat-square&labelColor=050805">
   <img alt="languages" src="https://img.shields.io/badge/languages-it_%7C_en-0f5c28?style=flat-square&labelColor=050805">
   <img alt="theme" src="https://img.shields.io/badge/theme-dark_%7C_light-0f5c28?style=flat-square&labelColor=050805">
@@ -67,18 +66,6 @@ NcodeSloop/
 | typography | JetBrains Mono |
 | content | Markdown, Kramdown |
 | themes | Dark and light, persisted in `localStorage` |
-
-## ./local development
-
-```bash
-bundle install
-bundle exec jekyll serve
-```
-
-Then open:
-
-```text
-http://127.0.0.1:4000/NcodeSloop/
 ```
 
 ## ./publishing
