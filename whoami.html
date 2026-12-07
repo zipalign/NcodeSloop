@@ -69,9 +69,9 @@ permalink: /whoami.html
 
     <main>
       <section class="whoami-section">
-        <h1 class="whoami-title" id="whoami-title">
-          <span id="whoami-title-text"></span><span class="cursor" aria-hidden="true">|</span>
-        </h1>
+        <h1 class="whoami-title">
+  <span id="whoami-title-text"></span><span class="whoami-cursor" id="whoami-title-cursor">|</span>
+</h1>
 
         <div class="whoami-text whoami-text-animated" data-lang-text="it">
   <p class="whoami-typed" id="whoami-typed-it"></p>
@@ -151,6 +151,7 @@ permalink: /whoami.html
 <script>
   (function () {
     const titleText = document.getElementById('whoami-title-text');
+    const titleCursor = document.getElementById('whoami-title-cursor');
     const textBlocks = document.querySelectorAll('.whoami-text-animated');
     const footer = document.querySelector('.site-footer');
     const typedElements = {
@@ -183,6 +184,10 @@ permalink: /whoami.html
     }
 
     function showText() {
+      if (titleCursor) {
+        titleCursor.classList.add('hidden');
+      }
+
       textBlocks.forEach(block => {
         block.classList.add('visible');
       });
