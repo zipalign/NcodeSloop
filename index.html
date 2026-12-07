@@ -7,15 +7,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
-    (function () {
-      try {
-        const saved = localStorage.getItem('theme');
-        if (saved === 'light' || saved === 'dark') {
-          document.documentElement.setAttribute('data-theme', saved);
-        }
-      } catch (e) {}
-    })();
-  </script>
+  (function () {
+    let theme = 'dark';
+
+    try {
+      const saved = localStorage.getItem('theme');
+
+      if (saved === 'light' || saved === 'dark') {
+        theme = saved;
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+        theme = 'light';
+      }
+    } catch (error) {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+        theme = 'light';
+      }
+    }
+
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
   <title>./NcodeSloop</title>
   <meta name="description" content="./NcodeSloop">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
@@ -339,29 +350,30 @@
   </script>
 
   <script>
-    (function () {
-      const toggle = document.getElementById('theme-toggle');
+  (function () {
+    const toggle = document.getElementById('theme-toggle');
 
-      if (!toggle) return;
+    if (!toggle) return;
 
-      function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        toggle.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
-      }
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      toggle.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+    }
 
-      toggle.addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-theme') || 'dark';
-        const next = current === 'light' ? 'dark' : 'light';
-        applyTheme(next);
+    toggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'light' ? 'dark' : 'light';
 
-        try {
-          localStorage.setItem('theme', next);
-        } catch (e) {}
-      });
+      applyTheme(next);
 
-      applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
-    })();
-  </script>
+      try {
+        localStorage.setItem('theme', next);
+      } catch (error) {}
+    });
+
+    applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+  })();
+</script>
 
   <script>
     (function () {
