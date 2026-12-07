@@ -43,7 +43,7 @@
         font-size="22" fill="#d7e8dc">privacy, control and encryption</text>
 
   <text x="66" y="252"
-        font-family="'JetBrains Mono','Fira Code','Cascadia Code',Menlo,Consolas,'Courier New',monospace"
+        font-family="'Inter','system-ui','-apple-system',Segoe UI,sans-serif"
         font-size="16" fill="#7f8c85">mitigate data collection by GAFAM · find viable alternatives to mainstream software · digital sovereignty</text>
 
 </svg>
