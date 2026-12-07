@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "morphe manager: rethinking the patching system on android"
+title: "morphe-manager: rethinking the patching system on android"
 date: 2026-12-07 12:00:00 +0100
 lang: en
 ref: morphe-manager
-description: "morphe manager: rethinking the patching system on android"
+description: "morphe-manager: rethinking the patching system on android"
 article: true
 categories:
   - android
@@ -18,7 +18,7 @@ they had become so popular that even *bait* web pages with names similar to the 
 I always followed the events involving the team from a relatively safe distance. I only used their youtube app to avoid ad breaks, playback interruptions when the app was not in the foreground, and other wonderful annoyances resulting from the fact that I did not want to excessively fatten the mountain view company, which tries in every way to wear users down just to squeeze a few cents out of them for the premium subscription [*do you want to know how much your car is worth?* has now become a [meme]({{ '/assets/files/morphe-manager/meme.png' | relative_url }}){: .image-popup } on reddit].
 I do not know in detail what happened inside the revanced team, but in conjunction with the declaration of war launched by spotify against their patched app for skipping ads [just to identify a time frame, the two events could very well be unrelated and have no correlation], the development of apps by the team under the revanced name ceased to exist.
 some of the most active developers rebuilt a new project from scratch, along with a patching system completely different from what existed with revanced.
-that is how morphe was born.
+that is how [morphe](https://morphe.software/){:target="_blank"} was born.
 
 ## what is morphe-manager
 unlike individual *modded* .apk files designed to work directly after installation, morphe has a control center called morphe-manager.

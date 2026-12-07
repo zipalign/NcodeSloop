@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "morphe manager: ripensare il sistema di patching su android"
+title: "morphe-manager: ripensare il sistema di patching su android"
 date: 2026-12-07 12:00:00 +0100
 lang: it
 ref: morphe-manager
-description: "morphe manager: ripensare il sistema di patching su android"
+description: "morphe-manager: ripensare il sistema di patching su android"
 article: true
 categories:
   - android
@@ -17,7 +17,7 @@ erano diventati talmente popolari, che erano state create addirittura delle pagi
 ho sempre seguito da una distanza relativamente ragguardevole le vicende che interessavano il team, mi limitavo a usufruire della loro app per youtube in modo da non avere blocchi pubblicitari, interruzione della riproduzione senza l'app in primo piano o altre fantastiche noie derivanti dal fatto che non volessi ingrassare oltremodo l'azienda di mountain view, che prova in ogni modo a puntare allo sfinimento dell'utente pur di scucirgli qualche spiccio per l'abbonamento premium [*vuoi sapere quanto vale la tua auto?* è diventato ormai un [meme]({{ '/assets/files/morphe-manager/meme.png' | relative_url }}){: .image-popup } su reddit].
 non conosco nel dettaglio cosa sia successo all'interno del team revanced, ma in concomitanza con la dichiarazione di guerra lanciata da spotify nei confronti della loro app patchata per skippare la pubblicità [giusto per identificare un lasso temporale, i due eventi potrebbero benissimo essere svincolati e non avere alcuna correlazione] lo sviluppo delle app da parte del team sotto il nome revanced ha smesso di esistere.
 alcuni degli sviluppatori più attivi hanno ricostruito da zero un nuovo progetto, e un sistema di patching completamente nuovo rispetto a quanto fosse in essere con revanced.
-è così che è nato morphe.
+è così che è nato [morphe](https://morphe.software/){:target="_blank"}.
 
 ## Cos'è morphe-manager
 a differenza dei singoli file .apk *moddati* per funzionare direttamente dopo l'installazione, morphe ha un centro di controllo chiamato morphe-manager.
