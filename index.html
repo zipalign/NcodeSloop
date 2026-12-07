@@ -7,26 +7,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
-  (function () {
-    let theme = 'dark';
+    (function () {
+      let theme = 'dark';
 
-    try {
-      const saved = localStorage.getItem('theme');
+      try {
+        const saved = localStorage.getItem('theme');
 
-      if (saved === 'light' || saved === 'dark') {
-        theme = saved;
-      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-        theme = 'light';
+        if (saved === 'light' || saved === 'dark') {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          theme = 'light';
+        }
+      } catch (error) {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          theme = 'light';
+        }
       }
-    } catch (error) {
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-        theme = 'light';
-      }
-    }
 
-    document.documentElement.setAttribute('data-theme', theme);
-  })();
-</script>
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
   <title>./NcodeSloop</title>
   <meta name="description" content="./NcodeSloop">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
@@ -83,13 +83,13 @@
       </h1>
 
       <ul class="site-points site-points-animated" data-lang-text="it">
-        <li>mitigare la raccolta di dati da parte dei <a href="#" class="gafam-link" data-lang="it">GAFAM</a></li>
+        <li>mitigare la raccolta di dati da parte dei <a href="#" class="text-popup-link" data-lang="it">GAFAM</a></li>
         <li>trovare alternative valide ai software mainstream</li>
         <li>privacy, controllo e cifratura</li>
       </ul>
 
       <ul class="site-points site-points-animated hidden" data-lang-text="en">
-        <li>mitigate data collection by <a href="#" class="gafam-link" data-lang="en">GAFAM</a></li>
+        <li>mitigate data collection by <a href="#" class="text-popup-link" data-lang="en">GAFAM</a></li>
         <li>find viable alternatives to mainstream software</li>
         <li>privacy, control and encryption</li>
       </ul>
@@ -161,8 +161,8 @@
     </footer>
   </div>
 
-  <div class="text-popup" id="gafam-popup" role="dialog" aria-modal="false" aria-label="GAFAM" aria-hidden="true">
-    <p class="text-popup-content" id="gafam-popup-text"></p>
+  <div class="text-popup" id="text-popup" role="dialog" aria-modal="false" aria-label="Informazione / Information" aria-hidden="true">
+    <p class="text-popup-content" id="text-popup-content"></p>
   </div>
 
   <script>
@@ -219,9 +219,9 @@
 
   <script>
     (function () {
-      const links = document.querySelectorAll('.gafam-link');
-      const popup = document.getElementById('gafam-popup');
-      const textElement = document.getElementById('gafam-popup-text');
+      const links = document.querySelectorAll('a.text-popup-link');
+      const popup = document.getElementById('text-popup');
+      const textElement = document.getElementById('text-popup-content');
 
       if (!links.length || !popup || !textElement) return;
 
@@ -267,14 +267,14 @@
       }
 
       function openPopup(event) {
-        const link = event.target.closest('.gafam-link');
+        const link = event.target.closest('a.text-popup-link');
 
         if (!link) return;
 
         event.preventDefault();
 
         const language = link.dataset.lang || document.documentElement.lang || 'en';
-        const text = texts[language] || texts.en;
+        const text = link.dataset.popupText || texts[language] || texts.en;
 
         placePopup(link);
         popup.classList.add('open');
@@ -295,7 +295,7 @@
       });
 
       document.addEventListener('click', event => {
-        if (event.target.closest('.gafam-link')) return;
+        if (event.target.closest('a.text-popup-link')) return;
 
         if (popup.classList.contains('open') && !popup.contains(event.target)) {
           closePopup();
@@ -350,30 +350,29 @@
   </script>
 
   <script>
-  (function () {
-    const toggle = document.getElementById('theme-toggle');
+    (function () {
+      const toggle = document.getElementById('theme-toggle');
 
-    if (!toggle) return;
+      if (!toggle) return;
 
-    function applyTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      toggle.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
-    }
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        toggle.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+      }
 
-    toggle.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') || 'dark';
-      const next = current === 'light' ? 'dark' : 'light';
+      toggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = current === 'light' ? 'dark' : 'light';
+        applyTheme(next);
 
-      applyTheme(next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch (error) {}
+      });
 
-      try {
-        localStorage.setItem('theme', next);
-      } catch (error) {}
-    });
-
-    applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
-  })();
-</script>
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+    })();
+  </script>
 
   <script>
     (function () {
