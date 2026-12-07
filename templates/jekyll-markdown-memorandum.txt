@@ -34,6 +34,10 @@ Risultato:
 
 Nota: il sottolineato richiede HTML inline, Markdown puro non lo supporta.
 
+TEXT POPUP
+
+[text](#){: .text-popup-link data-popup-text="popup" }
+
 -----------------------------------------------------
 3. LINK
 -----------------------------------------------------

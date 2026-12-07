@@ -30,8 +30,7 @@ dal momento che quella stessa directory su pCloud la posso sincronizzare anche s
 ricapitolando quindi, avrò una directory chiamata <span class="inline-path">WA-Export</span> con al suo interno la directory <span class="inline-path">\Media</span> di whatsapp, esportata dal telefono, e i due file <span class="inline-path">.db</span> esportati dalla directory accessibile solo coi permessi di root.
 ora dovrò copiare al suo interno altri 2 file:
 
-- [questo script in python]({{ '/assets/files/WA-export/wa_single_chat_exporter.py' | relative_url }}){:target="_blank"} [bisogna ovviamente avere [python](https://www.python.org/downloads/){:target="_blank"} installato sulla propria macchina e aggiungerlo al [path](#){: .text-popup-link data-popup-text="per aggiungere Python alle variabili d'ambiente in Windows, vai su Pannello di controllo > Sistema > Impostazioni di sistema avanzate > Variabili d'ambiente, quindi modifica la variabile PATH aggiungendo il percorso di installazione di Python, ad
-esempio C:\Python3x. Assicurati di riavviare il prompt dei comandi per applicare le modifiche" }nelle variabili d'ambiente]
+- [questo script in python]({{ '/assets/files/WA-export/wa_single_chat_exporter.py' | relative_url }}){:target="_blank"} [bisogna ovviamente avere [python](https://www.python.org/downloads/){:target="_blank"} installato sulla propria macchina e aggiungerlo al [path](#){: .text-popup-link data-popup-text="per aggiungere python alle variabili d'ambiente in windows, vai su pannello di controllo > sistema > impostazioni di sistema avanzate > variabili d'ambiente, quindi modifica la variabile PATH aggiungendo il percorso di installazione di python, ad esempio C:\Python3x. assicurati di riavviare il prompt dei comandi per applicare le modifiche" } nelle variabili d'ambiente]
 - il [file <span class="inline-path">.json</span>]({{ '/assets/files/WA-export/legacy_emoji_map.json' | relative_url }}){:target="_blank"} con la mappa delle emoji
 
 ora c'è tutto per iniziare l'esportazione.
@@ -45,7 +44,7 @@ va sostituito ovviamente il numero di telefono del contatto [senza prefisso inte
 ho aggiunto allo script il suffisso <span class="inline-path">--page-size 200</span> al fine di non appesantire la pagina html creata, utile soprattutto per conversazioni ricche di contenuti.
 per quanto riguarda invece i gruppi, il procedimento è piuttosto simile, ma bisogna ottenere la lista dei relativi <span class="inline-path">chat_id</span>, <span class="inline-path">chat_jid</span> e <span class="inline-path">group_name</span>.
 per farlo, sempre tramite cmd o powershell, bisogna prima scaricare [sqlite](https://sqlite.org/download.html){:target="_blank"} [per me il file <span class="inline-path">.zip</span> di <span class="inline-path">sqlite-tools-win-x64</span>] e posizionare i file contenuti nello <span class="inline-path">.zip</span> sotto <span class="inline-path">C:</span> nella directory <span class="inline-path">\sqlite</span>.
-fatto ciò, si deve aggiungere anche quella cartella al path delle [variabili d'ambiente]({{ '/assets/files/WA-export/PATH-sqlite.png' | relative_url }}){:target="_blank"} del sistema, e poi dare da cmd o powershell il comando:
+fatto ciò, si deve aggiungere anche quella cartella al path delle [variabili d'ambiente](#){: .text-popup-link data-popup-text="per aggiungere SQLite alle variabili d'ambiente in windows, vai su pannello di controllo > sistema > impostazioni di sistema avanzate > variabili d'ambiente, quindi modifica la variabile PATH aggiungendo il percorso di installazione di SQLite, ad esempio C:\sqlite. assicurati di riavviare il prompt dei comandi per applicare le modifiche" } del sistema, e poi dare da cmd o powershell il comando:
 
 ```sql
 sqlite3 -header -csv msgstore.db "

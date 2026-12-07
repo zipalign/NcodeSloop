@@ -846,10 +846,10 @@ body.image-popup-open {
 }
 
 /* --------------------------------------------
-   11. GAFAM text popup
+   11. Text popup
    -------------------------------------------- */
 
-.gafam-link {
+.text-popup-link {
   cursor: pointer;
 }
 
