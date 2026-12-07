@@ -52,6 +52,6 @@ si capisce che si tratta dell'app *ungoogled* dal momento che l'icona ha toni ce
 
 ## Le incertezze sul futuro
 
-Con l'inizio del nuovo anno, AD 2027, google apporterà una stretta significativa al sideloading delle app [l'installazione fuori dai canali ufficiali]. queste modifiche ovviamente riguarderanno tutti i dispositivi google certified, quindi la quasi totalità dei telefoni android in circolazione. gli unici che non verranno impattati da questa stretta saranno i dispositivi con un OS android *vanilla* o AOSP-based, come grapheneOS o lineageOS.
+con l'inizio del nuovo anno, AD 2027, google apporterà una stretta significativa al sideloading delle app [l'installazione fuori dai canali ufficiali]. queste modifiche ovviamente riguarderanno tutti i dispositivi google certified, quindi la quasi totalità dei telefoni android in circolazione. gli unici che non verranno impattati da questa stretta saranno i dispositivi con un OS android *vanilla* o AOSP-based, come grapheneOS o lineageOS.
 dapprincipio non sarà un big deal: basterà entrare nelle opzioni sviluppatore, abilitare il flag per il sideloading e attendere 24 ore. dopo quel lasso di tempo tornerà tutto come prima.
 ma il punto è un altro, e solleva grandi preoccupazioni: questo è solo il primo passo verso una restrizione arbitraria dell'utilizzo degli utenti sul proprio hardware. nulla mi toglie dalla testa che, presto o tardi [più presto che tardi] google estenderà questa restrizione e toglierà il periodo di cooldown di 24 ore, rendendo il sideloading su android di fatto impossibile.
