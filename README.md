@@ -30,7 +30,7 @@ open tools, respectful interfaces, control in the hands of the user.
 ## ./features
 
 - **bilingual** — italian and english, with english as the default language and the choice saved in the browser
-- **light/dark theme** — dark by default, preference saved in `localStorage`
+- **light/dark theme** — system-aware by default, manual preference saved in `localStorage`
 - **translated articles** — every post has an `it` and `en` version linked by the same `ref`
 - **terminal aesthetic** — jetbrains mono font, scanlines, green glow and typewriter title
 - **no trackers** — only html, css and vanilla javascript, with no client-side dependencies
