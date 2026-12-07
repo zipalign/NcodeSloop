@@ -66,6 +66,18 @@ NcodeSloop/
 | typography | JetBrains Mono |
 | content | Markdown, Kramdown |
 | themes | Dark and light, persisted in `localStorage` |
+
+## ./local development
+
+```bash
+bundle install
+bundle exec jekyll serve
+```
+
+Then open:
+
+```text
+http://127.0.0.1:4000/NcodeSloop/
 ```
 
 ## ./publishing
