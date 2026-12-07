@@ -1121,11 +1121,6 @@ body.image-popup-open {
    17. Scrollbars
    -------------------------------------------- */
 
-html {
-  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
-  scrollbar-width: thin;
-}
-
 html::-webkit-scrollbar {
   width: 10px;
   height: 10px;
