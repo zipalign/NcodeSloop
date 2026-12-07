@@ -29,7 +29,7 @@ html[data-theme="dark"] {
 
 html[data-theme="light"] {
   color-scheme: light;
-  --scrollbar-thumb: #cfe6d6;
+  --scrollbar-thumb: #72ad83;
   --scrollbar-thumb-hover: #1a7f37;
   --scrollbar-track: #f4f5f2;
 }
