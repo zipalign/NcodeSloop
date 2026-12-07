@@ -25,3 +25,65 @@ layout: default
     </a>
   </p>
 </article>
+
+<script>
+  (function () {
+    const links = document.querySelectorAll('a.image-popup');
+
+    if (!links.length) return;
+
+    const popup = document.createElement('div');
+    popup.className = 'image-popup-overlay';
+    popup.setAttribute('role', 'dialog');
+    popup.setAttribute('aria-modal', 'true');
+    popup.setAttribute('aria-label', 'Immagine / Image');
+
+    popup.innerHTML = `
+      <button type="button" class="image-popup-close" aria-label="Chiudi / Close">&times;</button>
+      <img class="image-popup-image" alt="">
+    `;
+
+    document.body.appendChild(popup);
+
+    const image = popup.querySelector('.image-popup-image');
+    const closeButton = popup.querySelector('.image-popup-close');
+
+    function openPopup(event) {
+      const link = event.target.closest('a.image-popup');
+
+      if (!link) return;
+
+      event.preventDefault();
+
+      image.src = link.getAttribute('href');
+      image.alt = link.textContent || 'Immagine / Image';
+
+      popup.classList.add('open');
+      document.body.classList.add('image-popup-open');
+    }
+
+    function closePopup() {
+      popup.classList.remove('open');
+      document.body.classList.remove('image-popup-open');
+      image.src = '';
+    }
+
+    links.forEach(link => {
+      link.addEventListener('click', openPopup);
+    });
+
+    closeButton.addEventListener('click', closePopup);
+
+    popup.addEventListener('click', event => {
+      if (event.target === popup) {
+        closePopup();
+      }
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && popup.classList.contains('open')) {
+        closePopup();
+      }
+    });
+  })();
+</script>

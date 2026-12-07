@@ -793,7 +793,60 @@ html[data-theme="light"] .inline-path {
 }
 
 /* --------------------------------------------
-   10. GAFAM text popup
+   10. Image popup
+   -------------------------------------------- */
+
+.image-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.85);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 250ms ease, visibility 250ms ease;
+}
+
+.image-popup-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.image-popup-image {
+  max-width: min(92vw, 900px);
+  max-height: 82vh;
+  border: 1px solid var(--border);
+  box-shadow: 0 0 40px var(--glow-faint);
+}
+
+.image-popup-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.image-popup-close:hover {
+  color: var(--green);
+  border-color: var(--green);
+}
+
+body.image-popup-open {
+  overflow: hidden;
+}
+
+/* --------------------------------------------
+   11. GAFAM text popup
    -------------------------------------------- */
 
 .gafam-link {
@@ -837,7 +890,7 @@ html[data-theme="light"] .inline-path {
 }
 
 /* --------------------------------------------
-   11. Scroll cue
+   12. Scroll cue
    -------------------------------------------- */
 
 .scroll-cue {
@@ -885,7 +938,7 @@ html[data-theme="light"] .inline-path {
 }
 
 /* --------------------------------------------
-   12. Footer
+   13. Footer
    -------------------------------------------- */
 
 .site-footer {
@@ -918,7 +971,7 @@ html[data-theme="light"] .inline-path {
 }
 
 /* --------------------------------------------
-   13. Footer logos
+   14. Footer logos
    -------------------------------------------- */
 
 .footer-logos {
@@ -952,7 +1005,7 @@ html[data-theme="light"] .inline-path {
 }
 
 /* --------------------------------------------
-   14. Responsive
+   15. Responsive
    -------------------------------------------- */
 
 @media (max-width: 700px) {
@@ -982,7 +1035,7 @@ html[data-theme="light"] .inline-path {
 }
 
 /* --------------------------------------------
-   15. Accessibility
+   16. Accessibility
    -------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
