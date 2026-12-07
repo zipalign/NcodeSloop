@@ -67,19 +67,6 @@ NcodeSloop/
 | content | Markdown, Kramdown |
 | themes | Dark and light, persisted in `localStorage` |
 
-## ./local development
-
-```bash
-bundle install
-bundle exec jekyll serve
-```
-
-Then open:
-
-```text
-http://127.0.0.1:4000/NcodeSloop/
-```
-
 ## ./publishing
 
 The site is published through GitHub Pages. Commit the changes with GitHub Desktop and push to `main`; GitHub Pages builds the Jekyll site automatically.
