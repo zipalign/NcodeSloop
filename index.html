@@ -66,22 +66,10 @@
 
     <header class="hero hero-tight">
       <h1 class="site-title">
-  <a class="site-title-link" href="index.html">
-    <span id="site-title-text"></span><span class="cursor" aria-hidden="true">|</span>
-<span class="title-logos" aria-hidden="true">
-  <span class="title-logo title-logo-android">
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-      <path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.86-.5l-1.86 3.22a11.32 11.32 0 0 0-8.36 0L6.4 5.8a.5.5 0 0 0-.86.5l1.84 3.18A9.06 9.06 0 0 0 2.5 17h19a9.06 9.06 0 0 0-4.9-7.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/>
-    </svg>
-  </span>
-  <span class="title-logo title-logo-windows">
-  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-    <path d="M3 3h8.25v8.25H3V3zm9.75 0H21v8.25h-8.25V3zM3 12.75h8.25V21H3v-8.25zm9.75 0H21V21h-8.25v-8.25z"/>
-  </svg>
-</span>
-</span>
-  </a>
-</h1>
+        <a class="site-title-link" href="index.html">
+          <span id="site-title-text"></span><span class="cursor" aria-hidden="true">|</span>
+        </a>
+      </h1>
 
       <ul class="site-points site-points-animated" data-lang-text="it">
         <li>mitigare la raccolta di dati da parte dei <a href="#" class="gafam-link" data-lang="it">GAFAM</a></li>
@@ -142,7 +130,23 @@
     </main>
 
     <footer class="site-footer">
-      <p>./NcodeSloop &copy; {{ site.time | date: '%Y' }}</p>
+      <p>
+        <span class="footer-logos" aria-hidden="true">
+          <span class="footer-logo footer-logo-android">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+              <path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.86-.5l-1.86 3.22a11.32 11.32 0 0 0-8.36 0L6.4 5.8a.5.5 0 0 0-.86.5l1.84 3.18A9.06 9.06 0 0 0 2.5 17h19a9.06 9.06 0 0 0-4.9-7.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/>
+            </svg>
+          </span>
+
+          <span class="footer-logo footer-logo-windows">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+              <path d="M3 3h8.25v8.25H3V3zm9.75 0H21v8.25h-8.25V3zM3 12.75h8.25V21H3v-8.25zm9.75 0H21V21h-8.25v-8.25z"/>
+            </svg>
+          </span>
+        </span>
+
+        ./NcodeSloop &copy; {{ site.time | date: '%Y' }}
+      </p>
     </footer>
   </div>
 
@@ -309,21 +313,15 @@
       let index = 0;
 
       function showPoints() {
-  points.forEach((point, pointIndex) => {
-    point.style.animationDelay = (pointIndex * 180) + 'ms';
-    point.classList.add('visible');
-  });
+        points.forEach((point, pointIndex) => {
+          point.style.animationDelay = (pointIndex * 180) + 'ms';
+          point.classList.add('visible');
+        });
 
-  const logos = document.querySelector('.title-logos');
-
-  if (logos) {
-    logos.classList.add('visible');
-  }
-
-  if (footer) {
-    footer.classList.add('visible');
-  }
-}
+        if (footer) {
+          footer.classList.add('visible');
+        }
+      }
 
       function type() {
         if (index <= text.length) {
@@ -395,50 +393,50 @@
     })();
   </script>
 
-<script>
-  (function () {
-    const cue = document.getElementById('scroll-cue');
-    const articles = document.getElementById('articles');
+  <script>
+    (function () {
+      const cue = document.getElementById('scroll-cue');
+      const articles = document.getElementById('articles');
 
-    if (!cue || !articles) return;
+      if (!cue || !articles) return;
 
-    function goToArticles() {
-      articles.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
+      function goToArticles() {
+        articles.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+
+      cue.addEventListener('click', goToArticles);
+
+      document.querySelectorAll('.main-nav a[href$="#articles"]').forEach(link => {
+        link.addEventListener('click', event => {
+          event.preventDefault();
+          goToArticles();
+        });
       });
-    }
+    })();
+  </script>
 
-    cue.addEventListener('click', goToArticles);
+  <script>
+    (function () {
+      const cue = document.getElementById('scroll-cue');
 
-    document.querySelectorAll('.main-nav a[href$="#articles"]').forEach(link => {
-      link.addEventListener('click', event => {
-        event.preventDefault();
-        goToArticles();
-      });
-    });
-  })();
-</script>
+      if (!cue) return;
 
-<script>
-  (function () {
-    const cue = document.getElementById('scroll-cue');
+      function updateCue() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const windowHeight = window.innerHeight;
+        const documentHeight = document.documentElement.scrollHeight;
+        const distanceFromBottom = documentHeight - (scrollTop + windowHeight);
 
-    if (!cue) return;
+        cue.classList.toggle('fade-out', distanceFromBottom <= 10);
+      }
 
-    function updateCue() {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const windowHeight = window.innerHeight;
-      const documentHeight = document.documentElement.scrollHeight;
-      const distanceFromBottom = documentHeight - (scrollTop + windowHeight);
-
-      cue.classList.toggle('fade-out', distanceFromBottom <= 10);
-    }
-
-    window.addEventListener('scroll', updateCue, { passive: true });
-    window.addEventListener('resize', updateCue);
-    updateCue();
-  })();
-</script>
+      window.addEventListener('scroll', updateCue, { passive: true });
+      window.addEventListener('resize', updateCue);
+      updateCue();
+    })();
+  </script>
 </body>
 </html>
