@@ -45,7 +45,7 @@ but fortunately, even in this case, there is a patch source that solves this pro
 ![wa size]({{ '/assets/files/morphe-manager/aa-patches.png' | relative_url }})
 
 to apply these patches, however, it is mandatory to have **root permissions** on your device. the installation of the modified android auto .apk cannot happen without them, since AA is a system app.
-by proceeding with the installation through root mount, though, the patches can be successfully applied and android auto finally recognizes the modified app, making it appear in the menu:
+by proceeding with the installation through root-mount, though, the patches can be successfully applied and android auto finally recognizes the modified app, making it appear in the menu:
 
 ![wa size]({{ '/assets/files/morphe-manager/aa-launcher.png' | relative_url }})
 
