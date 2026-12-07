@@ -25,8 +25,8 @@
     </pattern>
   </defs>
 
-  <rect width="1200" height="300" fill="url(#bg)"/>
-  <rect width="1200" height="300" fill="url(#scanlines)"/>
+  <rect width="1000" height="300" fill="url(#bg)"/>
+  <rect width="1000" height="300" fill="url(#scanlines)"/>
 
   <rect x="24" y="24" width="1152" height="252" rx="18"
         fill="none" stroke="#1d5c33" stroke-width="2"/>
