@@ -681,19 +681,6 @@ html[data-theme="light"] .theme-icon-moon {
   display: block;
 }
 
-/* Terminal buttons */
-.post-content pre::before {
-  content: "";
-  display: block;
-  width: 54px;
-  height: 10px;
-  margin-bottom: 0.8rem;
-  background:
-    radial-gradient(circle at 5px 5px, #ff5f57 4px, transparent 4.5px),
-    radial-gradient(circle at 27px 5px, #febc2e 4px, transparent 4.5px),
-    radial-gradient(circle at 49px 5px, #28c840 4px, transparent 4.5px);
-}
-
 /* --------------------------------------------
    7. Whoami page
    -------------------------------------------- */
