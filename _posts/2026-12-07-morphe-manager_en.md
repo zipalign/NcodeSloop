@@ -11,7 +11,7 @@ categories:
   - sideloading
 ---
 
-## from reVanced to morphe
+## from ReVanced to Morphe
 
 there was a period in the android world when releases of *patched* apps was thriving, especially those related to the most popular streaming services such as spotify and youtube. the most active development team in that space went by the name of *vanced*, later renamed *re-vanced*.
 they had become so popular that even *bait* web pages with names similar to the original one had been created, publishing patched apps of dubious content themselves [.apk files that mostly did work, but probably contained malicious code inside].
