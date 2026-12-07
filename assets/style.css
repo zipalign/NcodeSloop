@@ -102,6 +102,9 @@ html[data-theme="light"] {
   --blue-noise: rgba(40, 90, 200, 0.02);
 }
 
+--font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+--font-mono: "JetBrains Mono", monospace;
+
 /* --------------------------------------------
    2. Reset and base
    -------------------------------------------- */
@@ -145,7 +148,7 @@ body {
     );
   background-blend-mode: screen, normal, normal;
   color: var(--text);
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   line-height: 1.6;
 }
 
@@ -629,7 +632,7 @@ html[data-theme="light"] .theme-icon-moon {
    -------------------------------------------- */
 
 .whoami-text p {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 1rem;
   line-height: 1.6;
   color: var(--text);
@@ -638,7 +641,7 @@ html[data-theme="light"] .theme-icon-moon {
 
 .whoami-title {
   margin: 0 0 2rem;
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.6;
@@ -1005,7 +1008,20 @@ body.image-popup-open {
 }
 
 /* --------------------------------------------
-   15. Responsive
+   15. Inter typography
+   -------------------------------------------- */
+
+.post-meta,
+.post-content,
+.text-popup-content,
+.site-points,
+.site-footer,
+.language-switch {
+  font-family: var(--font-body);
+}
+
+/* --------------------------------------------
+   16. Responsive
    -------------------------------------------- */
 
 @media (max-width: 700px) {
@@ -1035,7 +1051,7 @@ body.image-popup-open {
 }
 
 /* --------------------------------------------
-   16. Accessibility
+   17. Accessibility
    -------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
