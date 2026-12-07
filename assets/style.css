@@ -641,21 +641,9 @@ html[data-theme="light"] .theme-icon-moon {
   margin: 2rem auto;
 }
 
-.post-content pre {
-  font-family: var(--font-mono);
-}
-
-.post-content pre code {
-  font-family: var(--font-mono);
-}
-
 .post-content code {
   font-family: var(--font-mono);
   font-size: 1em;
-  background: var(--code-bg);
-  color: var(--code-text);
-  padding: 0.15em 0.4em;
-  border-radius: 4px;
 }
 
 /* --------------------------------------------
