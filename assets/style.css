@@ -585,20 +585,33 @@ html[data-theme="light"] .theme-icon-moon {
   letter-spacing: 0.05em;
 }
 
+.posts-section {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .post-title {
   margin: 0 0 1rem;
+  max-width: 100%;
+  min-width: 0;
   font-family: var(--font-mono);
   font-size: clamp(1.75rem, 5vw, 2.75rem);
   font-weight: 700;
   line-height: 1.15;
   color: var(--green);
   overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .post-title a {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
   color: var(--green);
   text-decoration: none;
   overflow-wrap: anywhere;
+  word-break: break-word;
   transition: color 0.15s ease, text-shadow 0.15s ease;
 }
 
@@ -613,9 +626,11 @@ html[data-theme="light"] .theme-icon-moon {
 .post-content {
   margin-top: 2rem;
   max-width: 42rem;
+  min-width: 0;
   font-family: var(--font-body);
   text-align: justify;
   hyphens: manual;
+  overflow-wrap: anywhere;
 }
 
 .post-content p {
