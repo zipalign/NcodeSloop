@@ -33,9 +33,7 @@ a [web page](https://morphe-patches.software/#apps:new){:target="_blank"} has be
 the extremely interesting thing for me, though, is this: I have been trying for some time to replace the use of some data-hungry apps with more ethical counterparts, or at least ones that do not constantly profile me.
 however, there are apps that, despite having fairly valid alternatives, force me to make compromises that undermine their use and/or the user experience [commonly called UX/UI]. one of these is undoubtedly navigation through google maps.
 but fortunately the developer bearinmind came to my rescue, whose patches allowed me to mitigate [and not by a little] the collection of my data on such an important and *sensitive* application as google maps.
-here is the list of functions that their patches allowed me to apply:
-
-![wa size]({{ '/assets/files/morphe-manager/gmaps-patches.png' | relative_url }})
+[here]({{ '/assets/files/morphe-manager/gmaps-patches.png' | relative_url }}){: .image-popup } is the list of functions that their patches allowed me to apply.
 
 these patches allow me to use google maps without signing in to my google account [it would still be possible through microG, though], and the collection of data about my movements, the places I visit and the times I am at home is significantly reduced with these.
 however there still was a major problem: the app [not having been installed through official channels] did not appear in the list of apps compatible with android auto, making in-car navigation take a leap back in time of about ten years, when we still had to rely on the phone display to get directions.
