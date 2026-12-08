@@ -93,6 +93,24 @@
         <li>find viable alternatives to mainstream software</li>
         <li>privacy, control and encryption</li>
       </ul>
+
+      <div class="hero-terminal" id="hero-terminal">
+        <div class="terminal-window">
+          <div class="terminal-header">
+            <span class="terminal-dots" aria-hidden="true">
+              <span class="terminal-dot terminal-dot-red"></span>
+              <span class="terminal-dot terminal-dot-yellow"></span>
+              <span class="terminal-dot terminal-dot-green"></span>
+            </span>
+            <span class="terminal-title">ncodesloop@localhost:~</span>
+          </div>
+
+          <div class="terminal-body">
+            <p class="terminal-text" id="hero-terminal-text"></p>
+            <span class="terminal-cursor" aria-hidden="true">|</span>
+          </div>
+        </div>
+      </div>
     </header>
 
     <button type="button" class="scroll-cue" id="scroll-cue" aria-label="Scorri verso i post / Scroll to posts">
@@ -315,13 +333,47 @@
       const titleText = document.getElementById('site-title-text');
       const points = document.querySelectorAll('.site-points-animated li');
       const footer = document.querySelector('.site-footer');
+      const terminal = document.getElementById('hero-terminal');
+      const terminalText = document.getElementById('hero-terminal-text');
 
       if (!titleText) return;
 
       const text = './NcodeSloop';
       const speed = 150;
       const pointsDelay = 1000;
+      const terminalDelay = 1000;
+      const terminalSpeed = 18;
       let index = 0;
+      let terminalTimer = null;
+
+      const terminalTexts = {
+        it: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+        en: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'
+      };
+
+      function getLanguage() {
+        return document.documentElement.lang || 'en';
+      }
+
+      function typeTerminalText() {
+        const language = getLanguage();
+        const message = terminalTexts[language] || terminalTexts.en;
+
+        clearTimeout(terminalTimer);
+        terminalText.textContent = '';
+
+        let terminalIndex = 0;
+
+        function type() {
+          if (terminalIndex <= message.length) {
+            terminalText.textContent = message.slice(0, terminalIndex);
+            terminalIndex++;
+            terminalTimer = setTimeout(type, terminalSpeed);
+          }
+        }
+
+        type();
+      }
 
       function showPoints() {
         points.forEach((point, pointIndex) => {
@@ -332,6 +384,13 @@
         if (footer) {
           footer.classList.add('visible');
         }
+
+        setTimeout(() => {
+          if (terminal) {
+            terminal.classList.add('visible');
+            typeTerminalText();
+          }
+        }, terminalDelay);
       }
 
       function type() {
@@ -344,6 +403,14 @@
 
         setTimeout(showPoints, pointsDelay);
       }
+
+      document.querySelectorAll('.lang-button').forEach(button => {
+        button.addEventListener('click', () => {
+          if (terminal && terminal.classList.contains('visible')) {
+            typeTerminalText();
+          }
+        });
+      });
 
       setTimeout(type, 400);
     })();
