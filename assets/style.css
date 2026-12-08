@@ -578,11 +578,45 @@ html[data-theme="light"] .theme-icon-moon {
   display: inline-block;
   padding: 0.2rem 0.6rem;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--green-dim);
   border-radius: 12px;
-  color: var(--muted);
+  color: var(--green-soft);
   font-size: 0.75rem;
   letter-spacing: 0.05em;
+  text-shadow:
+    0 0 4px var(--glow-faint),
+    0 0 10px var(--glow-faint);
+  box-shadow:
+    0 0 6px var(--glow-faint),
+    0 0 14px var(--glow-faint);
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    text-shadow 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.post-card-category:hover,
+.post-card-category:focus-visible {
+  color: var(--green);
+  border-color: var(--green);
+  text-shadow:
+    0 0 6px var(--glow-soft),
+    0 0 16px var(--glow-faint);
+  box-shadow:
+    0 0 8px var(--glow-soft),
+    0 0 20px var(--glow-faint);
+}
+
+html[data-theme="light"] .post-card-category {
+  text-shadow: none;
+  box-shadow: none;
+}
+
+html[data-theme="light"] .post-card-category:hover,
+html[data-theme="light"] .post-card-category:focus-visible {
+  text-shadow: none;
+  box-shadow: 0 0 6px var(--glow-soft);
 }
 
 .posts-section {
