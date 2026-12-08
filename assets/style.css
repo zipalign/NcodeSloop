@@ -627,7 +627,7 @@ html[data-theme="light"] .post-card-category:focus-visible {
 
 .post-title {
   margin: 0 0 1rem;
-  max-width: 100%;
+  max-width: 42rem;
   min-width: 0;
   font-family: var(--font-mono);
   font-size: clamp(1.75rem, 5vw, 2.75rem);
