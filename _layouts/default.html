@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
 
-<body data-is-article="{% if page.article %}true{% else %}false{% endif %}" data-page-lang="{{ page.lang | default: 'en' }}">
+<body data-is-post="{% if page.article %}true{% else %}false{% endif %}" data-page-lang="{{ page.lang | default: 'en' }}">
   <div class="top-controls">
     <div class="language-switch">
       <div class="language-switch-inner" role="group" aria-label="Selezione lingua">
@@ -78,20 +78,22 @@
 
     <main>
       {% if page.article %}
-      <section class="articles-section">
-        <h1 class="section-title article-page-title">
-          {{ page.title }}
+      <section class="posts-section">
+        <h1 class="post-title">
+          <a href="{{ page.url | relative_url }}">
+            {{ page.title | escape }}
+          </a>
         </h1>
 
         {% if page.categories and page.categories.size > 0 %}
-        <div class="article-card-categories">
+        <div class="post-card-categories">
           {% for category in page.categories %}
-            <span class="article-card-category">{{ category }}</span>
+            <span class="post-card-category">{{ category }}</span>
           {% endfor %}
         </div>
         {% endif %}
 
-        <div class="article-content">
+        <div class="post-content">
           {{ content }}
         </div>
       </section>
@@ -110,7 +112,7 @@
     const languageButtons = document.querySelectorAll('.lang-button');
     const storageKey = 'ncodesloop-language';
     const defaultLanguage = 'en';
-    const isArticle = document.body.dataset.isArticle === 'true';
+    const isPost = document.body.dataset.isPost === 'true';
     const pageLang = document.body.dataset.pageLang || defaultLanguage;
 
     {% if page.article and page.ref %}
@@ -143,8 +145,8 @@
         element.classList.toggle('hidden', element.dataset.langText !== language);
       });
 
-      document.querySelectorAll('[data-post-lang]').forEach(article => {
-        article.classList.toggle('hidden', article.dataset.postLang !== language);
+      document.querySelectorAll('[data-post-lang]').forEach(post => {
+        post.classList.toggle('hidden', post.dataset.postLang !== language);
       });
 
       languageButtons.forEach(button => {
@@ -164,7 +166,7 @@
       button.addEventListener('click', () => {
         const targetLang = button.dataset.lang;
 
-        if (isArticle && targetLang !== pageLang) {
+        if (isPost && targetLang !== pageLang) {
           const target = translations.find(item => item.lang === targetLang);
 
           if (target) {
@@ -189,7 +191,7 @@
       savedLanguage = defaultLanguage;
     }
 
-    if (isArticle) {
+    if (isPost) {
       const preferredTranslation = translations.find(item => item.lang === savedLanguage);
 
       if (savedLanguage !== pageLang && preferredTranslation) {
