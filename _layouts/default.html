@@ -79,17 +79,16 @@
     <main>
       {% if page.article %}
       <section class="articles-section">
-        <h1 class="article-page-title">
-  <a href="{{ page.url | relative_url }}">
-    {{ page.title | escape }}
-  </a>
-</h1>
+        <h1 class="section-title article-page-title">
+          {{ page.title }}
+        </h1>
 
-<div class="article-card-categories">
-  {% for category in page.categories %}
-    <span class="article-card-category">{{ category }}</span>
-  {% endfor %}
-</div>
+        {% if page.categories and page.categories.size > 0 %}
+        <div class="article-card-categories">
+          {% for category in page.categories %}
+            <span class="article-card-category">{{ category }}</span>
+          {% endfor %}
+        </div>
         {% endif %}
 
         <div class="article-content">
