@@ -645,6 +645,30 @@ html[data-theme="light"] .theme-icon-moon {
   margin: 2rem auto;
 }
 
+.post-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 2em;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.post-title a {
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.post-title a:hover,
+.post-title a:focus-visible {
+  color: var(--green);
+  text-shadow:
+    0 0 6px var(--glow-strong),
+    0 0 18px var(--glow-faint);
+}
+
 /* Inline code */
 .post-content code {
   font-family: var(--font-mono);
