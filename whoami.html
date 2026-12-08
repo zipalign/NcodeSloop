@@ -107,70 +107,21 @@ permalink: /whoami.html
   <p class="audio-credits" id="audio-credits"></p>
 </div>
   <script>
-  const buttons = document.querySelectorAll('.lang-button');
-  const italianTexts = document.querySelectorAll('[data-lang-text="it"]');
-  const englishTexts = document.querySelectorAll('[data-lang-text="en"]');
-  const storageKey = 'ncodesloop-language';
-  const defaultLanguage = 'en';
-
-  function setLanguage(language, savePreference = true) {
-    if (language !== 'it' && language !== 'en') {
-      language = defaultLanguage;
-    }
-
-    buttons.forEach(button => {
-      const isActive = button.dataset.lang === language;
-      button.classList.toggle('active', isActive);
-      button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-    });
-
-    italianTexts.forEach(element => {
-      element.classList.toggle('hidden', language !== 'it');
-    });
-
-    englishTexts.forEach(element => {
-      element.classList.toggle('hidden', language !== 'en');
-    });
-
-    document.documentElement.lang = language;
-
-    if (savePreference) {
-      try {
-        localStorage.setItem(storageKey, language);
-      } catch (error) {
-        // Se lo storage non è disponibile, il sito continua a funzionare.
-      }
-    }
-  }
-
-  buttons.forEach(button => {
-    button.addEventListener('click', () => {
-      setLanguage(button.dataset.lang);
-    });
-  });
-
-  let savedLanguage = defaultLanguage;
-
-  try {
-    savedLanguage = localStorage.getItem(storageKey) || defaultLanguage;
-  } catch (error) {
-    savedLanguage = defaultLanguage;
-  }
-
-  setLanguage(savedLanguage, false);
-</script>
-<script>
   (function () {
+    const buttons = document.querySelectorAll('.lang-button');
+    const italianTexts = document.querySelectorAll('[data-lang-text="it"]');
+    const englishTexts = document.querySelectorAll('[data-lang-text="en"]');
+    const storageKey = 'ncodesloop-language';
+    const defaultLanguage = 'en';
+
     const titleText = document.getElementById('whoami-title-text');
     const titleCursor = document.getElementById('whoami-title-cursor');
-    const textBlocks = document.querySelectorAll('.whoami-text-animated');
     const footer = document.querySelector('.site-footer');
+
     const typedElements = {
       it: document.getElementById('whoami-typed-it'),
       en: document.getElementById('whoami-typed-en')
     };
-
-    if (!titleText) return;
 
     const title = './whoami?';
     const texts = {
@@ -181,7 +132,67 @@ permalink: /whoami.html
     const titleSpeed = 400;
     const textSpeed = 28;
     const textDelay = 3000;
+
     let titleIndex = 0;
+    let textStarted = false;
+    const typingTimers = {
+      it: null,
+      en: null
+    };
+
+    function setLanguage(language, savePreference = true) {
+      if (language !== 'it' && language !== 'en') {
+        language = defaultLanguage;
+      }
+
+      buttons.forEach(button => {
+        const isActive = button.dataset.lang === language;
+        button.classList.toggle('active', isActive);
+        button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+
+      italianTexts.forEach(element => {
+        element.classList.toggle('hidden', language !== 'it');
+      });
+
+      englishTexts.forEach(element => {
+        element.classList.toggle('hidden', language !== 'en');
+      });
+
+      document.documentElement.lang = language;
+
+      if (textStarted) {
+        startTyping(language);
+      }
+
+      if (savePreference) {
+        try {
+          localStorage.setItem(storageKey, language);
+        } catch (error) {}
+      }
+    }
+
+    function startTyping(language) {
+      const element = typedElements[language];
+      const text = texts[language];
+
+      if (!element || !text) return;
+
+      clearTimeout(typingTimers[language]);
+
+      let index = 0;
+      element.textContent = '';
+
+      function type() {
+        if (index <= text.length) {
+          element.textContent = text.slice(0, index);
+          index++;
+          typingTimers[language] = setTimeout(type, textSpeed);
+        }
+      }
+
+      type();
+    }
 
     function typeTitle() {
       if (titleIndex <= title.length) {
@@ -199,7 +210,9 @@ permalink: /whoami.html
         titleCursor.classList.add('hidden');
       }
 
-      textBlocks.forEach(block => {
+      const currentLanguage = document.documentElement.lang || defaultLanguage;
+
+      document.querySelectorAll('.whoami-text-animated').forEach(block => {
         block.classList.add('visible');
       });
 
@@ -207,28 +220,25 @@ permalink: /whoami.html
         footer.classList.add('visible');
       }
 
-      typeText();
+      textStarted = true;
+      startTyping(currentLanguage);
     }
 
-    function typeText() {
-      const language = document.documentElement.lang || 'en';
-      const element = typedElements[language] || typedElements.en;
-      const text = texts[language] || texts.en;
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        setLanguage(button.dataset.lang);
+      });
+    });
 
-      if (!element) return;
+    let savedLanguage = defaultLanguage;
 
-      let index = 0;
-
-      function type() {
-        if (index <= text.length) {
-          element.textContent = text.slice(0, index);
-          index++;
-          setTimeout(type, textSpeed);
-        }
-      }
-
-      type();
+    try {
+      savedLanguage = localStorage.getItem(storageKey) || defaultLanguage;
+    } catch (error) {
+      savedLanguage = defaultLanguage;
     }
+
+    setLanguage(savedLanguage, false);
 
     setTimeout(typeTitle, 400);
   })();
