@@ -12,10 +12,6 @@ categories:
   - PC
 ---
 
-stasera ho imparato che c'è un baco sui sistemi di protezione e sicurezza di google che consente ad un attaccante di poter accedere ad un account google semplicemente aprendo la pagina di login utilizzando un browser che abbia memorizzato i cookie del proprietario della email.
-per ottenere tali cookie è sufficiente disegnare un malware che consenta di esportare verso un server esterno o un indirizzo di posta elettronica i dati della vittima, in questo caso i cookie memorizzati sul PC dai vari browser.
-una volta che l'attaccante dispone di tali dati, gli sarà sufficiente importarli sulla propria macchina, fare refresh [F5] sul proprio browser e magicamente sarà loggato all'interno dell'account della vittima.
-
 stasera ho imparato che il meccanismo di sessione basato sui cookie di google ha un limite di sicurezza strutturale: un attaccante può accedere a un account google semplicemente aprendo la pagina di login con un browser che abbia memorizzato i cookie del proprietario dell'email, senza bisogno di password né di verifica in due passaggi.
 per ottenere tali cookie è necessario che la vittima sia già infetta: basta che il malware sia progettato per esportare verso un server esterno o un indirizzo di posta elettronica i dati della vittima, in questo caso i cookie memorizzati sul PC dai vari browser.
 una volta che l'attaccante dispone di tali dati, gli sarà sufficiente importarli sulla propria macchina, fare refresh [F5] sul proprio browser e magicamente sarà loggato all'interno dell'account della vittima.
