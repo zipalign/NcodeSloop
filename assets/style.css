@@ -19,6 +19,7 @@
   --scrollbar-thumb: #1d5c33;
   --scrollbar-thumb-hover: #33ff66;
   --scrollbar-track: #040705;
+  --terminal-soft-green: #a8ffc6;
 }
 
 @media (prefers-color-scheme: light) {
@@ -617,7 +618,7 @@ html[data-theme="light"] .theme-icon-moon {
   font-family: var(--font-mono);
   font-size: 0.95rem;
   line-height: 1.7;
-  color: var(--text-soft);
+  color: var(--terminal-soft-green);
   overflow-wrap: anywhere;
 }
 
