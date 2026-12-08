@@ -616,7 +616,7 @@ html[data-theme="light"] .theme-icon-moon {
 .terminal-text {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.95rem;
+  font-size: clamp(0.8rem, 2.2vw, 1rem);
   line-height: 1.7;
   color: var(--terminal-soft-green);
   overflow-wrap: anywhere;
