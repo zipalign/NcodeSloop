@@ -164,11 +164,11 @@ body::after {
       var(--scanline) 0,
       var(--scanline) 1px,
       transparent 1px,
-      transparent 3px
+      transparent 4px
     );
-  background-size: 100% 3px;
+  background-size: 100% 4px;
   background-repeat: repeat;
-  opacity: 0.55;
+  opacity: 0.85;
   transform: translateZ(0);
   will-change: transform;
 }
