@@ -371,7 +371,7 @@ html[data-theme="light"] .theme-icon-moon {
   justify-content: flex-start;
 }
 
-.articles-section {
+.posts-section {
   scroll-margin-top: 2rem;
 }
 
@@ -528,10 +528,10 @@ html[data-theme="light"] .theme-icon-moon {
 }
 
 /* --------------------------------------------
-   6. Articles
+   6. Posts
    -------------------------------------------- */
 
-.article-grid {
+.post-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 2rem;
@@ -539,7 +539,7 @@ html[data-theme="light"] .theme-icon-moon {
   margin-top: 2rem;
 }
 
-.article-card {
+.post-card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -548,32 +548,33 @@ html[data-theme="light"] .theme-icon-moon {
   text-decoration: none;
 }
 
-.article-card-title {
+.post-card-title {
   font-weight: 700;
   line-height: 1.35;
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 
-.article-card-date {
+.post-card-date {
   font-size: 0.8rem;
   color: var(--muted);
 }
 
-.article-card:hover .article-card-title,
-.article-card:focus-visible .article-card-title {
+.post-card:hover .post-card-title,
+.post-card:focus-visible .post-card-title {
   color: var(--link-hover);
   text-shadow:
     0 0 6px var(--glow-strong),
     0 0 18px var(--glow-faint);
 }
 
-.article-card-categories {
+.post-card-categories {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
 }
 
-.article-card-category {
+.post-card-category {
   display: inline-block;
   padding: 0.2rem 0.6rem;
   background: var(--surface);
@@ -584,32 +585,55 @@ html[data-theme="light"] .theme-icon-moon {
   letter-spacing: 0.05em;
 }
 
-.article-page-title {
+.post-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
   font-size: clamp(1.75rem, 5vw, 2.75rem);
+  font-weight: 700;
   line-height: 1.15;
+  color: var(--green);
+  overflow-wrap: anywhere;
 }
 
-.article-content {
+.post-title a {
+  color: var(--green-soft);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.15s ease, text-shadow 0.15s ease;
+}
+
+.post-title a:hover,
+.post-title a:focus-visible {
+  color: var(--green);
+  text-shadow:
+    0 0 6px var(--glow-strong),
+    0 0 18px var(--glow-faint);
+}
+
+.post-content {
   margin-top: 2rem;
   max-width: 42rem;
+  font-family: var(--font-body);
+  text-align: justify;
+  hyphens: manual;
 }
 
-.article-content p {
+.post-content p {
   margin: 0 0 1.25rem;
   color: var(--text-soft);
 }
 
-.article-content h2,
-.article-content h3 {
+.post-content h2,
+.post-content h3 {
   margin: 2rem 0 0.75rem;
   color: var(--green);
 }
 
-.article-content a {
+.post-content a {
   color: var(--link);
 }
 
-.article-content ul {
+.post-content ul {
   margin: 0 0 1.25rem;
   padding-left: 1.5rem;
   color: var(--text-soft);
@@ -630,12 +654,6 @@ html[data-theme="light"] .theme-icon-moon {
 
 .post-meta {
   font-family: var(--font-body);
-}
-
-.post-content {
-  font-family: var(--font-body);
-  text-align: justify;
-  hyphens: manual;
 }
 
 .post-content img {
@@ -1075,7 +1093,7 @@ body.image-popup-open {
     padding-right: 10.5rem;
   }
 
-  .article-grid {
+  .post-grid {
     grid-template-columns: 1fr;
     row-gap: 2.5rem;
   }
@@ -1153,6 +1171,7 @@ body.image-popup-open {
     border-bottom-color: var(--text);
   }
 }
+
 /* --------------------------------------------
    17. Scrollbars
    -------------------------------------------- */
