@@ -1,5 +1,6 @@
 ---
 layout: post
+title: "morphe-manager: rethinking the patching system on android"
 date: 2026-12-07 12:00:00 +0100
 lang: en
 ref: morphe-manager
@@ -11,7 +12,6 @@ categories:
 ---
 
 ## from ReVanced to Morphe
-
 there was a period in the android world when releases of *patched* apps was thriving, especially those related to the most popular streaming services such as spotify and youtube. the most active development team in that space went by the name of *vanced*, later renamed *re-vanced*.
 they had become so popular that even *bait* web pages with names similar to the original one had been created, publishing patched apps of dubious content themselves [.apk files that mostly did work, but probably contained malicious code inside].
 I always followed the events involving the team from a relatively safe distance. I only used their youtube app to avoid ad breaks, playback interruptions when the app was not in the foreground, and other wonderful annoyances resulting from the fact that I did not want to excessively fatten the mountain view company, which tries in every way to wear users down just to squeeze a few cents out of them for the premium subscription [*do you want to know how much your car is worth?* has now become a [meme]({{ '/assets/files/morphe-manager/meme.png' | relative_url }}){: .image-popup } on reddit].
