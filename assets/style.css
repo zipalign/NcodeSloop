@@ -139,25 +139,20 @@ body {
       var(--glow-faint) 0%,
       transparent 65%
     ),
-    repeating-linear-gradient(
+    linear-gradient(
       to bottom,
       var(--scanline) 0,
       var(--scanline) 1px,
       transparent 1px,
       transparent 3px
-    ),
-    repeating-linear-gradient(
-      to right,
-      var(--red-noise) 0,
-      var(--red-noise) 1px,
-      var(--green-noise) 1px,
-      var(--green-noise) 2px,
-      var(--blue-noise) 2px,
-      var(--blue-noise) 3px,
-      transparent 3px,
-      transparent 4px
     );
-  background-blend-mode: screen, normal, normal;
+  background-size:
+    100% 100%,
+    100% 3px;
+  background-repeat:
+    no-repeat,
+    repeat;
+  background-blend-mode: screen, normal;
   color: var(--text);
   font-family: var(--font-mono);
   line-height: 1.6;
