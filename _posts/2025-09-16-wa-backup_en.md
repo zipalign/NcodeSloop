@@ -17,9 +17,7 @@ thanks to the potential offered by an operating system as future-proof as androi
 during the first firmware changes on my phone [because I have always been excessively nerdy, and I have always found the limitations that go by the name of *default* too restrictive], I was forced to lose my first archives of whatsapp messages and chats.
 but once I had learned the lesson, I managed to keep a fairly linear archive of my chats, at least from 2012 onwards.
 this archive has survived about a dozen phone changes and a three-digit number of firmware changes [for a while even on a weekly basis, in the good old days of Xiaomi orange fridays].
-to this day, after 13 years, this archive amounts to about 18GB
-
-![wa size]({{ '/assets/files/wa-backup/wa-size.jpg' | relative_url }})
+to this day, after 13 years, [this archive]({{ '/assets/files/wa-backup/wa-size.jpg' | relative_url }}){: .image-popup } amounts to about 18GB.
 
 a few years ago, whatsapp finally implemented a rather practical feature: syncing chat backups with a google account, so as to have an always up-to-date cloud copy on gdrive space. this way, whatever might happen to the phone [theft, spontaneous combustion, fried motherboard, kernel panic], the chats would not be saved only locally, but also safely on big G's cloud.
 great, a security layer that would ensure that, in addition to the phone, the chats archived inside whatsapp would not be lost either.
@@ -65,8 +63,6 @@ to bring the files we saved on the cloud back to that path, we can reconfigure a
 we could also bring the files back via MTP, by connecting the phone to a computer that already has the previously synced files locally, but the MTP protocol is extremely slow and cumbersome, especially with a significant number of files to manage.
 up to this point, however, we have not yet reinstalled whatsapp on the phone for the backup restore.
 and this is a fundamental step: whatsapp must be installed on the phone only after the structure under `/Android/Media/` has been created and filled with all the files and folders, otherwise the restore is not offered during startup.
-once the copying / downloading of all the files is finished, we can install whatsapp and start it for the first time. we enter the phone number associated with the backup made previously, and immediately afterwards we will be offered the restore:
+once the copying / downloading of all the files is finished, we can install whatsapp and start it for the first time. we enter the phone number associated with the backup made previously, and immediately afterwards we will be [offered to restore]({{ '/assets/files/wa-backup/wa-restore.png' | relative_url }}){: .image-popup }.
 
-![wa restore]({{ '/assets/files/wa-backup/wa-restore.png' | relative_url }})
-
-it is important to restore at this stage. if we clicked on "skip", the backup would not be restored and the one present locally could be irreversibly corrupted.
+it is extremely important to restore at this stage. if we clicked on "skip", the backup would not be restored and the one present locally could be irreversibly corrupted.

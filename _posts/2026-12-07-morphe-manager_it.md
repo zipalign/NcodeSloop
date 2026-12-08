@@ -33,21 +33,14 @@ grazie al contributo di sviluppatori indipendenti o appassionati, è possibile i
 la cosa estremamente interessante per me però è questa: sto cercando da tempo di sostituire l'utilizzo di alcune app avide di dati con delle controparti più etiche o che quantomeno non effettuino una profilazione costante sulla mia persona.
 esistono però delle app che, pur avendo delle alternative abbastanza valide, mi costringono a scendere a compromessi che mi pregiudicano l'utilizzo e/o l'esperienza utente [le volgarmente dette UX/UI]. una di queste è senza dubbio la navigazione tramite google maps.
 ma fortunatamente è venuto in mio soccorso lo sviluppatore bearinmind, che con le sue patch mi ha permesso di mitigare [e non poco] la raccolta dei miei dati su un'applicazione così importante e *sensibile* come google maps.
-ecco l'elenco delle funzioni che le sue patch mi hanno consentito di applicare:
-
-![wa size]({{ '/assets/files/morphe-manager/gmaps-patches.png' | relative_url }})
+ecco [l'elenco delle funzioni]({{ '/assets/files/morphe-manager/gmaps-patches.png' | relative_url }}){: .image-popup } che le sue patch mi hanno consentito di applicare.
 
 queste patch mi consentono di utilizzare google maps senza effettuare l'accesso al mio account google [sarebbe comunque possibile lo stesso tramite microG], e in questo modo la raccolta dati sui miei spostamenti, i luoghi visitati e gli orari in cui sono a casa viene decisamente ridotta.
 sorgeva però un problema: l'app [non essendo stata installata tramite canali ufficiali] non compariva nella lista di app compatibili con android auto, facendo fare alla navigazione in macchina un salto indietro nel tempo di una decina di anni, quando ancora dovevamo affidarci al display del telefono per ottenere le indicazioni sul percorso.
-ma fortunatamente, anche in questo caso, c'è una sorgente di patch che risolve questo problema:
+ma fortunatamente, anche in questo caso, c'è una [sorgente di patch]({{ '/assets/files/morphe-manager/aa-patches.png' | relative_url }}){: .image-popup } che risolve questo problema.
 
-![wa size]({{ '/assets/files/morphe-manager/aa-patches.png' | relative_url }})
-
-per applicare queste patch, però, è mandatorio avere i **permessi di root** sul proprio dispositivo. l'installazione dell'.apk modificato di android auto non può avvenire senza di quelli, dal momento che si tratta di un'app di sistema.
-procedendo all'installazione tramite root-mount però, le patch possono essere applicate e android auto riconosce finalmente l'app modificata, facendola comparire nel menu:
-
-![wa size]({{ '/assets/files/morphe-manager/aa-launcher.png' | relative_url }})
-
+per applicare queste ultime patch, però, è mandatorio avere i **permessi di root** sul proprio dispositivo. l'installazione dell'.apk modificato di android auto non può avvenire senza di quelli, dal momento che si tratta di un'app di sistema.
+procedendo all'installazione tramite root-mount però, le patch possono essere applicate e android auto riconosce finalmente l'app modificata, facendola comparire nel [launcher di android auto]({{ '/assets/files/morphe-manager/aa-launcher.png' | relative_url }}){: .image-popup }.
 si capisce che si tratta dell'app *ungoogled* dal momento che l'icona ha toni celesti anziché quelli dell'app originale.
 
 ## Le incertezze sul futuro

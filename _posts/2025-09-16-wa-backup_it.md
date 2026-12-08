@@ -17,9 +17,7 @@ grazie alle potenzialità che offriva un sistema operativo così future-proof co
 nei primi passaggi da un firmware all'altro sul mio telefono [perché sono sempre stato eccessivamente nerd, e ho sempre trovato troppo strette le limitazioni che rispondono al nome di *default*] fui costretto a perdere i primi archivi di messaggi e chat whatsapp.
 ma una volta imparata la lezione, sono riuscito più o meno a tenere un archivio abbastanza lineare delle mie chat, almeno a partire dal 2012.
 questo archivio è sopravvissuto a una dozzina di cambi di telefono e a un numero di almeno tre cifre di firmware cambiati [per un periodo anche con cadenza settimanale, ai bei tempi degli orange fridays di Xiaomi].
-ad oggi, dopo 13 anni, questo archivio consta di circa 18GB
-
-![wa size]({{ '/assets/files/wa-backup/wa-size.jpg' | relative_url }})
+ad oggi, dopo 13 anni, [questo archivio]({{ '/assets/files/wa-backup/wa-size.jpg' | relative_url }}){: .image-popup } consta di circa 18GB.
 
 qualche anno fa finalmente whatsapp ha implementato una funzione piuttosto pratica: sincronizzare i backup delle chat con un account google, in modo da avere una copia in cloud sullo spazio gdrive che fosse sempre aggiornata. in questo modo, qualsiasi cosa potesse accadere al telefono [furto, autocombustione, frittura della scheda madre, kernel-panic] le chat non sarebbero state salvate solo in locale, ma anche al sicuro sul cloud di big G.
 ottimo, un layer di sicurezza che potesse far sì di non vedere perdute, oltre al telefono, anche le chat archiviate dentro whatsapp.
@@ -65,8 +63,6 @@ per riportare a quel percorso i file che abbiamo salvato sul cloud, possiamo ric
 potremmo anche riportare i file tramite MTP, collegando il telefono a un computer che abbia già in locale i file sincronizzati in precedenza, ma il protocollo MTP è estremamente lento e farraginoso, soprattutto con una mole importante di file da gestire.
 fino a questo momento però, per il ripristino del backup, non abbiamo ancora mai reinstallato whatsapp sul telefono.
 e questo è un passaggio fondamentale: l'installazione di whatsapp sul telefono va effettuata solo dopo che la struttura sotto `/Android/Media/` è stata creata e riempita di tutti i file e cartelle, altrimenti il ripristino non viene proposto in fase di avvio.
-una volta terminata la copia / download di tutti i file, possiamo installare whatsapp e fare il primo avvio. inseriamo il numero di telefono collegato al backup fatto in precedenza e subito dopo ci verrà proposto il ripristino:
-
-![wa restore]({{ '/assets/files/wa-backup/wa-restore.png' | relative_url }})
+una volta terminata la copia / download di tutti i file, possiamo installare whatsapp e fare il primo avvio. inseriamo il numero di telefono collegato al backup fatto in precedenza e subito dopo ci verrà [proposto il ripristino]({{ '/assets/files/wa-backup/wa-restore.png' | relative_url }}){: .image-popup }.
 
 è importante ripristinare in questa fase. se cliccassimo su "skip", il backup non verrebbe ripristinato e quello presente in locale potrebbe corrompersi irrimediabilmente.
