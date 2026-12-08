@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "TailScale come layer di sicurezza contro il furto di dati"
+title: "tailscale come layer di sicurezza contro il furto di dati"
 date: 2024-10-02 12:00:00 +0100
 lang: it
 ref: tailscale
-description: "TailScale come layer di sicurezza contro il furto di dati"
+description: "tailscale come layer di sicurezza contro il furto di dati"
 article: true
 categories:
   - tailscale
