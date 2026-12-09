@@ -9,7 +9,7 @@ article: true
 categories: [browser, privacy]
 ---
 
-chrome is without a doubt the most widely used web browser in the world [around 70%, according to the latest estimates], while brave sits at roughly one percent [or even less]. both use the same rendering engine [blink, a fork of webkit], so the advantage of one over the other really isn't about speed or benchmarks. it's more a matter of the tools available and privacy protection VS ecosystem and interconnection [at the price of exposing yourself to tracking and profiling]. but in detail, what changes in everyday life when you switch from one to the other, and what do you give up in the process?
+chrome is without a doubt the most widely used web browser in the world [around 70%, according to the [latest estimates]({{ '/assets/files/chrome-brave/browser_rank.pdf' | relative_url }}){:target="_blank" rel="noopener"}], while brave sits at roughly one percent [or even less]. both use the same rendering engine [blink, a fork of webkit], so the advantage of one over the other really isn't about speed or benchmarks. it's more a matter of the tools available and privacy protection VS ecosystem and interconnection [at the price of exposing yourself to tracking and profiling]. but in detail, what changes in everyday life when you switch from one to the other, and what do you give up in the process?
 
 ## what you gain
 
