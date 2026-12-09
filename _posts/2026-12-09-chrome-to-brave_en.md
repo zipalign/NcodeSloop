@@ -9,32 +9,32 @@ article: true
 categories: [browser, privacy]
 ---
 
-chrome and brave share the same engine [chromium], so the question is not which one renders a page faster. the real question is what changes in everyday use when you move from one to the other, and what you give up in the process.
+chrome is without a doubt the most widely used web browser in the world [around 70%, according to the latest estimates], while brave sits at roughly one percent [or even less]. both use the same rendering engine [blink, a fork of webkit], so the advantage of one over the other really isn't about speed or benchmarks. it's more a matter of the tools available and privacy protection VS ecosystem and interconnection [at the price of exposing yourself to tracking and profiling]. but in detail, what changes in everyday life when you switch from one to the other, and what do you give up in the process?
 
 ## what you gain
 
-the main difference is the defaults. brave blocks ads and trackers without installing anything, thanks to shields [a feature built into the browser, not an extension]. chrome leaves that job to extensions.
+the main difference is the default settings. brave blocks ads and trackers without you having to install anything, thanks to shields [a feature built into the browser, not an extension]. chrome, on the other hand, leaves that job to extensions.
+and this is where the biggest point lies. google is pushing ahead with manifest v3, chrome's new extension model, which limits the blocking capabilities of tools like ublock origin. Raymond Hill, the developer of ublock origin, has estimated that blocking effectiveness drops by roughly 30-40% under those constraints. shields, being part of the browser, doesn't depend on manifest v3 and isn't affected by it.
+manifest v3 [mv3] is the format in which chrome extensions are written and controlled by the browser. it doesn't just change a few permissions: it changes the architecture:
+- in mv2 an extension could intercept every network request with `webRequest` in blocking mode, and decide with its own code whether to let it through.
+- in mv3 that mode is no longer available to regular extensions. in its place there is `declarativeNetRequest`: the extension hands chrome a list of rules [for example "block this domain"] and the browser applies them on its own.
+- persistent background pages become service workers, which chrome can suspend when they aren't needed.
 
-and this is where the biggest point lies. google is moving forward with manifest v3, chrome's new extension model, which limits the blocking capabilities of tools like ublock origin. raymond hill, the developer of ublock origin, has estimated that blocking effectiveness drops by roughly 30-40% under those constraints. shields, being part of the browser, does not depend on manifest v3 and is not affected by it.
+google presents all of this as a gain in privacy and performance, and that's factually true.. but only in part: rules evaluated by the browser are faster and don't require host permissions, but the cost is flexibility. declarative rules come with caps on the number of rules, and ublock origin lite, the mv3 version, doesn't accept custom filter lists and can't update its filters independently of the extension.
 
-on performance, let's be honest. brave claims lower cpu and ram usage and faster page loads than chrome, but those are numbers published by brave itself, on a single operating system, and the same study finds no significant difference in javascript benchmarks. the real part of the advantage is that by blocking scripts and trackers, the browser simply has less to load.
+for brave the situation is different: shields isn't an extension, so it doesn't depend on mv2 or mv3. on top of that, brave hosts a few mv2 extensions on its own servers, the full ublock origin included, which can be installed from `brave://settings/extensions/v2`. that's brave's choice and not an obligation, so whether to use them or not is left in the user's hands.
 
-## what you lose, or accept
+## the advantages of the ecosystem and the conscious choice over how your data is used
 
-switching to brave is not free, even if it costs no money.
+switching to brave isn't free, even if it costs no money.
 
-- integration with the google account is less immediate [sync, profiles, passwords]. brave has its own sync, but it is a separate system.
-- brave ships features many people do not want: a crypto wallet, bat [basic attention token] and ai tools. they can be turned off, but they are there.
-- the company's history has a few shadows. in 2020 it emerged that brave was adding an affiliate code to the urls of some cryptocurrency sites typed by users. the company fixed the behavior, but it remains a precedent.
-- the business model still depends on advertising and on its own token, so it is not a choice free of interests.
-- a few sites may break with shields on. turning it off for that site is enough, but it is a friction that chrome does not have.
+- integration with the google account is less immediate [sync, profiles, passwords]. brave has its own sync, but it's a separate system [and, to be honest, even though it works, it doesn't come close to how seamless google chrome is]
+- brave ships features that many people don't want: a crypto wallet, bat [basic attention token] and ai tools. they're the first things i turn off as soon as i install the browser, but it's still a nuisance
+- the company's history has a few shadows: in 2020 it emerged that brave was adding an affiliate code to the URLs of some cryptocurrency sites typed in by users. the company fixed the behavior, but it remains a rather controversial precedent
+- the business model still depends on advertising and on its own token, so it's not a choice free of interests or completely ethical
+- a few sites may break with shields on. turning it off for that site is enough, but it's a friction that using chrome sidesteps without any interaction at all [a bit like sites optimized for internet explorer 6 a few decades ago]
 
 ## the real cost of switching
 
-in practice the cost is low. brave is built on chromium, so extensions from the chrome web store install without trouble, and importing bookmarks, history and passwords takes a few minutes. the real cost is some time spent on settings and giving up a few conveniences of the google ecosystem.
-
-## the balance
-
-for anyone who wants less tracking and ad blocking that does not depend on google's decisions, the cost/benefit ratio is favorable: little changes and a lot is gained in default privacy. for someone who lives inside google services and uses the browser mostly for those, the advantage is subtler and the switch makes less sense.
-
-and if brave's extra features do not convince you, other paths exist [firefox, or a chromium browser without crypto], but that is another discussion.
+in practice the cost is low: brave is built on chromium [blink], so extensions from the chrome web store install without trouble, and importing bookmarks, history and passwords takes a few minutes. the real cost is some time spent on settings and giving up a few conveniences of the google ecosystem.
+for anyone who wants less tracking and ad blocking that doesn't depend on google's decisions, the cost/benefit ratio is favorable: little changes and a lot is gained in default privacy. for someone who lives inside google services and uses the browser mostly for those, using brave instead of chrome is an obviously counterintuitive choice.
