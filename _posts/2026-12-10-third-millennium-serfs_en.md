@@ -80,7 +80,7 @@ none of these episodes is only about privacy in the sense of confidentiality. th
 - the right not to be a victim of discrimination and persecution amplified by algorithms;
 - the independence of institutions that need to be able to work without someone switching off their infrastructure.
 
-whoever controls the infrastructure can, by choice or by legal obligation, surveil, censor or interrupt a service. when a person, an organization or even a tribunal depends on a single platform, its freedom depends on that platform's permission. that's the condition I call, in the title, "serfs of the third millennium".
+whoever controls the infrastructure can, by choice or by legal obligation, surveil, censor or interrupt a service. when a person, an organization or even a tribunal depends on a single platform, its freedom depends on that platform's permission. that's the condition I call, in the title, "third millennium serfs".
 
 ## what we can do
 
@@ -91,4 +91,4 @@ breaking free completely is unrealistic, but reducing dependence is possible:
 3. **keep local copies** of what matters, as the post on whatsapp backups shows.
 4. **encrypt** your data and communications, so that whoever hosts them can't read them. it's a secondary measure: on its own it doesn't solve dependence, but it protects what remains on the services we keep using.
 
-the web was born to belong to everyone. taking back a part of that control isn't an ideological battle, but practical work made of everyday choices.
+the web was born to belong to everyone. taking back a part of that control isn't an ideological battle, but practical work made of everyday choices that require effort and adapting to ever-new challenges.
