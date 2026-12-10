@@ -36,11 +36,11 @@ uso ancora una macchina con windows 10, sto ovviamente valutando il passaggio a 
 i due file di cui sopra vanno messi nella root di una directory creata ad hoc [meglio se a un percorso breve, tipo <span class="inline-path">X:\WA-Export</span>].
 sempre all'interno di quella directory poi, va copiata la directory <span class="inline-path">/Media</span> presente al percorso <span class="inline-path">Android/media/com.whatsapp/WhatsApp</span> [da android 11 in poi la directory è quella riportata. sui telefoni più vecchi, o con installazioni vecchie, si trova invece in <span class="inline-path">WhatsApp/Media</span> nella root della memoria interna].
 
-### copiare la directory Media
+### copiare la directory /Media
 
 questa directory è navigabile sul telefono anche senza permessi di root, ma dal momento che sia per dimensione che per numero di file e sottodirectory allocate è piuttosto ostica da copiare fuori dal telefono con un banale cavo USB tramite protocollo MTP, io ho trovato un metodo alternativo:
-usando [autosync di metaCTRL](https://metactrl.com/){:target="_blank"}, ho configurato una directory su un mio account cloud per sincronizzarsi automaticamente con quel percorso. in questo modo i file e la struttura originale di archiviazione vengono mantenuti intatti e in più ho una copia di backup su cloud.
-dal momento che quella stessa directory su cloud la posso sincronizzare anche sul pc, è molto più rapido e comodo avere già una copia pronta sul computer da poter copincollare nella directory di esportazione, tipo <span class="inline-path">X:\WA-Export</span>.
+usando [autosync](https://metactrl.com/){:target="_blank"} di metaCTRL, ho configurato una directory su un mio cloud privato per sincronizzarsi automaticamente con quel percorso. in questo modo i file e la struttura originale di archiviazione vengono mantenuti intatti e in più ho una copia di backup su cloud.
+visto che quella stessa directory su cloud la posso sincronizzare anche sul pc, è molto più rapido e comodo avere già una copia pronta sul computer da poter copincollare nella directory di esportazione, tipo <span class="inline-path">X:\WA-Export</span>.
 
 ### i file dello script
 

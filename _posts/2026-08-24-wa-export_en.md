@@ -36,10 +36,10 @@ I'm still on a windows 10 machine, and I'm obviously thinking about moving to a 
 the two files above go in the root of a directory created for the occasion [ideally with a short path, like <span class="inline-path">X:\WA-Export</span>].
 inside that same directory you then need to copy the <span class="inline-path">/Media</span> directory found at <span class="inline-path">Android/media/com.whatsapp/WhatsApp</span> [from android 11 onward the directory is the one shown here. on older phones, or older installations, it's in <span class="inline-path">WhatsApp/Media</span> in the root of the internal storage].
 
-### copying the Media directory
+### copying the /Media directory
 
 this directory can be browsed on the phone even without root, but given its size and the sheer number of files and subdirectories it holds, it's rather painful to copy off the phone with a plain USB cable over MTP, so I found an alternative:
-using [autosync by metaCTRL](https://metactrl.com/){:target="_blank"}, I set up a directory on one of my cloud accounts to sync automatically with that path. this way the files and the original storage structure stay intact, and on top of that I get a cloud backup copy.
+using [autosync](https://metactrl.com/){:target="_blank"} by metaCTRL, I set up a directory on one of my private cloud services to sync automatically with that path. this way the files and the original storage structure stay intact, and on top of that I get a cloud backup copy.
 since I can also sync that same cloud directory to the PC, it's much quicker and easier to have a ready-made copy on the computer to copy and paste into the export directory, like <span class="inline-path">X:\WA-Export</span>.
 
 ### the script files
