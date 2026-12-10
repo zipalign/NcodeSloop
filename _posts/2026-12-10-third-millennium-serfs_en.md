@@ -71,7 +71,7 @@ Iran took a different road. in 2009, during the protests over the disputed elect
 
 these are not isolated cases. according to [Access Now's report on 2024](https://www.accessnow.org/press-release/keepiton-internet-shutdowns-2024-en/), the worst year on record, there were 296 shutdowns in 54 countries. the list of countries also includes Bahrain, Iraq, Jordan, Israel and Palestine [no way..].
 
-with a switch like that, the right to get informed and to communicate becomes a concession. and whoever depends on a few big centralized services suffers it with even fewer defenses.
+with a switch like that, the right to get informed and to communicate becomes a concession handed down from above. and whoever depends on a few big centralized services suffers it with even fewer defenses.
 
 ## your phone isn't [entirely] yours anymore: sideloading on android
 
