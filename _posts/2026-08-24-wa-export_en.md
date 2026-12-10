@@ -1,72 +1,87 @@
 ---
 layout: post
-title: "create a navigable web page from your whatsapp chats"
-date: 2026-08-24 12:00:00 +0100
+title: "how to create a browsable web page from your whatsapp chats"
+date: 2026-08-24
 lang: en
 ref: wa-export
-description: "create a navigable web page from your whatsapp chats"
+description: "how to create a browsable web page from your whatsapp chats"
 article: true
-categories:
-  - howto
-  - whatsapp
+categories: [howto, android, whatsapp]
 ---
 
-in my slow but steady journey of disconnecting and emancipating myself from big tech, I found and refined a system suited to my specific case for exporting chats with my whatsapp contacts.
-inside there are 15 years of life, and they have always been at extreme risk during every firmware and phone change I have made over time. I have however managed to preserve everything, at least for 90%, and now I want to archive the most important chats in a way that I am not always tied to using that messaging platform to search for old conversations.
-the fundamental requirement to proceed is having obtained root permissions on your phone. without them, the export would require an additional archive decoding step. I tried, but personally I did not succeed. most likely I made a mistake in the decryption script, but rather than waste time debugging, I preferred to take the easy route, since from the very day I bought my phone I unlocked the bootloader and obtained root privileges with Magisk.
-you therefore need to extract these 2 files from the phone:
+## breaking free from meta and safeguarding memories
 
-- <span class="inline-path">msgstore.db</span>
-- <span class="inline-path">wa.db</span>
+on my slow but steady path of disconnecting from big tech and breaking free of it, I've found and fine-tuned a system that fits my specific case for exporting the chats with my whatsapp contacts.
+there are 15 years of my life in there, and they've always been extremely at risk through every firmware and phone change I've ever gone through over the years. still, I managed to preserve everything, or at least a good 90% of it, and now I want to archive the most important chats so that I'm no longer tied to that messaging platform every time I want to dig up old conversations.
 
-both archived under <span class="inline-path">/data/data/com.whatsapp/databases</span> [directory navigable only with root permissions].
-once the files have been extracted from their save path, they need to be copied to a directory on the PC.
-I still use a Windows 10 machine, I am obviously considering switching to a GNU/Linux distro to get back those vibes I loved so much back in 2008, but it is still a work in progress project.
-the two files above need to be placed in the root of a directory created for this purpose [preferably at a short path, like <span class="inline-path">X:\WA-Export</span>].
-also inside that directory, you need to copy the <span class="inline-path">/Media</span> directory present at the path <span class="inline-path">Android/media/com.whatsapp/WhatsApp</span>. this directory is navigable on the phone even without root permissions, but since both in terms of size and number of files and subdirectories allocated it is a rather cumbersome folder to copy out of the phone with a simple USB cable via MTP protocol, I found an alternative method:
-using [autosync by ttxapps](https://metactrl.com/){:target="_blank"}, I configured a directory on my pCloud account to automatically sync with that path. in this way the files and the original storage structure are kept intact and I also have a backup copy on the cloud.
-since that same directory on pCloud can also be synced to the PC, it is much faster and more convenient to already have a copy ready on the computer to copy-paste into the export directory, like <span class="inline-path">X:\WA-Export</span>.
+**work in progress:** the procedure described in this article is still under development and isn't 100% complete. it works in my specific case, but it might not cover every situation, whatsapp version or phone setup, and some steps might change or be expanded in the future. the article will be updated as the method gets refined.
 
-to sum up, I will have a directory called <span class="inline-path">WA-Export</span> containing the whatsapp <span class="inline-path">\Media</span> directory, exported from the phone, and the two <span class="inline-path">.db</span> files exported from the directory accessible only with root permissions.
-now I need to copy 2 more files inside it:
+## preliminary steps
 
-- [this python script]({{ '/assets/files/WA-export/wa_single_chat_exporter.py' | relative_url }}){:target="_blank"} [you obviously need to have [python](https://www.python.org/downloads/){:target="_blank"} installed on your machine and add it to the [PATH](#){: .text-popup-link data-popup-text="to add python to the environment variables in windows, go to control panel > system > advanced system settings > environment variables, then edit the PATH variable by adding the python installation path, for example C:\Python3x. make sure to restart the command prompt to apply the changes" } in the environment variables]
-- the [.json file]({{ '/assets/files/WA-export/legacy_emoji_map.json' | relative_url }}){:target="_blank"} with the emoji map
+the one hard requirement to follow along is having root access on your phone. without it, the export would need an extra step to decrypt the archive. I tried, but personally I didn't manage it. most likely I got something wrong in the decryption script, but rather than waste time debugging I chose the easy way out, since I've unlocked the bootloader and rooted my phone with magisk since the very day I bought it.
 
-now everything is ready to start the export.
-the command to run via cmd or PowerShell is the following:
+so we need to pull these 2 files off the phone:
 
-```bash
-py wa_single_chat_exporter.py --db msgstore.db --wa-db wa.db --media-root Media --phone 3333333333 --output-dir output\chat-3333333333 --title "contact name" --page-size 200
-```
+- <span class="inline-path">msgstore.db</span> [the messages]
+- <span class="inline-path">wa.db</span> [the address book, which the script uses to get contact names]
 
-you obviously need to replace the contact's phone number [without international prefix] and you can customize the contact name that will appear in the created directory.
-I added the <span class="inline-path">--page-size 200</span> suffix to the script to avoid making the created HTML page too heavy, useful especially for conversations rich in content.
-as for groups, the procedure is quite similar, but you need to obtain the list of the relevant <span class="inline-path">chat_id</span>, <span class="inline-path">chat_jid</span> and <span class="inline-path">group_name</span>.
-to do this, again via cmd or PowerShell, you first need to download [SQLite](https://sqlite.org/download.html){:target="_blank"} [for me the <span class="inline-path">.zip</span> file of <span class="inline-path">sqlite-tools-win-x64</span>] and place the files contained in the <span class="inline-path">.zip</span> under <span class="inline-path">C:</span> in the <span class="inline-path">\sqlite</span> directory.
-once done, you also need to add that folder to the PATH of the [environment variables](#){: .text-popup-link data-popup-text="to add SQLite to the environment variables in windows, go to control panel > system > advanced system settings > environment variables, then edit the PATH variable by adding the SQLite installation path, for example C:\sqlite. make sure to restart the command prompt to apply the changes" } } of the system, and then run from cmd or powershell the command:
+both stored under <span class="inline-path">/data/data/com.whatsapp/databases</span> [a directory you can only browse with root access].
 
-```sql
-sqlite3 -header -csv msgstore.db "
-SELECT
-c._id AS chat_id,
-j.raw_string AS chat_jid,
-c.subject AS group_name
-FROM chat c
-JOIN jid j
-ON c.jid_row_id = j._id
-WHERE j.raw_string LIKE '%@g.us'
-ORDER BY c._id ASC;
-" > whatsapp_groups.csv
-```
+**mind your privacy:** these two files, and the html pages generated from them, contain private conversations. it's best to keep them on an encrypted disk, or at least in a directory that isn't synced or published anywhere.
 
-you will get a .csv file with all the groups present in the whatsapp database, to use as a matrix for exporting chats and related attachments.
-to do this, you use python again with this command:
+## setting up the directory on the PC
+
+once the files are out of their original location, they need to be copied to a directory on the PC.
+I'm still on a windows 10 machine, and I'm obviously thinking about moving to a GNU/Linux distro to get back those vibes I loved so much back in 2008, but that's still a work in progress.
+the two files above go in the root of a directory created for the occasion [ideally with a short path, like <span class="inline-path">X:\WA-Export</span>].
+inside that same directory you then need to copy the <span class="inline-path">/Media</span> directory found at <span class="inline-path">Android/media/com.whatsapp/WhatsApp</span> [from android 11 onward the directory is the one shown here. on older phones, or older installations, it's in <span class="inline-path">WhatsApp/Media</span> in the root of the internal storage].
+
+### copying the Media directory
+
+this directory can be browsed on the phone even without root, but given its size and the sheer number of files and subdirectories it holds, it's rather painful to copy off the phone with a plain USB cable over MTP, so I found an alternative:
+using [autosync by metaCTRL](https://metactrl.com/){:target="_blank"}, I set up a directory on one of my cloud accounts to sync automatically with that path. this way the files and the original storage structure stay intact, and on top of that I get a cloud backup copy.
+since I can also sync that same cloud directory to the PC, it's much quicker and easier to have a ready-made copy on the computer to copy and paste into the export directory, like <span class="inline-path">X:\WA-Export</span>.
+
+### the script files
+
+to recap, I'll have a directory called <span class="inline-path">WA-Export</span> containing whatsapp's <span class="inline-path">\Media</span> directory, exported from the phone, and the two <span class="inline-path">.db</span> files pulled from the directory that's only accessible with root.
+now I need to copy two more files into it:
+
+- [this python script]({{ '/assets/files/WA-export/wa_chat_exporter.py' | relative_url }}){:target="_blank"} [you obviously need [python](https://www.python.org/downloads/){:target="_blank"} installed on your machine, and you need to add it to the [path](#){: .text-popup-link data-popup-text="to add python to your environment variables on windows, go to control panel > system > advanced system settings > environment variables, then edit the PATH variable and add python's install path, for example C:\Python3x. make sure to restart the command prompt for the changes to take effect" } in the environment variables]
+- the [<span class="inline-path">.json</span> file]({{ '/assets/files/WA-export/legacy_emoji_map.json' | relative_url }}){:target="_blank"} with the emoji map
+
+## exporting a contact's chat
+
+now we have everything we need to start the export.
+the command to run in cmd or powershell is the following [the values are just examples]:
 
 ```bash
-py wa_single_chat_exporter.py --db msgstore.db --media-root Media --jid 333333333333-1234567890@g.us --output-dir output\group-1234567890 --title "group name"
+py wa_chat_exporter.py --db msgstore.db --wa-db wa.db --media-root Media --phone 3331234567 --output-dir output\chat-3331234567 --title "Contact Name" --page-size 200
 ```
 
-you obviously need to replace the JID with the one obtained from the <span class="inline-path">.csv</span> file obtained with SQLite, and you can customize the output directory name by replacing <span class="inline-path">group name</span>.
-in this way we will have offline, in navigable HTML format and with the style of a bubble chat, including audio, video and image attachments, every important conversation that was archived on the whatsapp app.
-[here]({{ '/assets/files/WA-export/chat/example.html' | relative_url }}){:target="_blank"} an example.
+you obviously need to swap the example phone number for your contact's [without the country code]. with <span class="inline-path">--title</span> you can customize the contact name that will appear at the top of the generated html pages [if you leave it out, the script uses the name from the address book].
+I added the <span class="inline-path">--page-size 200</span> option to the script to keep the generated html page from getting too heavy, which is especially handy for conversations packed with content: the chat gets split into multiple pages of 200 messages each, with links to move between them.
+
+## exporting a group
+
+groups work in a pretty similar way, but instead of the phone number you need the group's <span class="inline-path">jid</span>, which always looks like <span class="inline-path">...@g.us</span>.
+to get it, just ask the script to list all the groups in the database:
+
+```bash
+py wa_chat_exporter.py --db msgstore.db --list-groups
+```
+
+it will print a list with <span class="inline-path">chat_id</span>, <span class="inline-path">chat_jid</span> and <span class="inline-path">group_name</span>, and also save it to a file called <span class="inline-path">gruppi_whatsapp.csv</span> in the same directory, which you can open with excel. the value in the <span class="inline-path">chat_jid</span> column is the one to use in the export command:
+
+```bash
+py wa_chat_exporter.py --db msgstore.db --media-root Media --jid 3331234567-1234567890@g.us --output-dir output\gruppo-1234567890 --title "Group Name" --page-size 200
+```
+
+obviously you need to replace the example jid with that of the group you want to export, and you can customize the name shown at the top of the pages by replacing <span class="inline-path">Group Name</span>. in group chats, each received message also shows who sent it.
+
+## the result
+
+this way we'll have, offline, in browsable html format and styled like a bubble chat, with audio, video and image attachments included, every important conversation that used to live inside the whatsapp app.
+[here]({{ '/assets/files/WA-export/chat/example.html' | relative_url }}){:target="_blank"} is a sample page showing what a chat will look like after the export [it's not a snippet of a real chat, since sharing that kind of data without consent would be a criminal offense].
+
+a reminder that this procedure is still a *work in progress*: some elements of the chats might not be handled perfectly, and the script is constantly evolving. if something doesn't work as expected in a particular case, the result might differ from the one shown in the example.
