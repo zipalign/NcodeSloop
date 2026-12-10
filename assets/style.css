@@ -1201,6 +1201,20 @@ body.image-popup-open {
   margin: 0;
 }
 
+.site-footer a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s ease, text-shadow 0.15s ease;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--link-hover);
+  text-shadow:
+    0 0 6px var(--glow-strong),
+    0 0 18px var(--glow-faint);
+}
+
 /* --------------------------------------------
    13.1 Footer stay woke marker
    -------------------------------------------- */
