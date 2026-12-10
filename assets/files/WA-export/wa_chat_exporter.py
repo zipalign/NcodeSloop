@@ -57,7 +57,7 @@ def is_group_jid(raw):
     return bool(raw) and raw.endswith('@g.us')
 
 
-def list_groups(db_path, out_csv='gruppi_whatsapp.csv'):
+def list_groups(db_path, out_csv='whatsapp_groups.csv'):
     con = sqlite3.connect(str(db_path))
     cur = con.cursor()
     rows = cur.execute(
@@ -75,7 +75,7 @@ def list_groups(db_path, out_csv='gruppi_whatsapp.csv'):
     for chat_id, jid, name in rows:
         line = f'{chat_id}\t{jid}\t{name or ""}'
         print(line.encode(enc, 'replace').decode(enc))
-    print(f'\n{len(rows)} gruppi trovati. Elenco salvato in {out_csv}')
+    print(f'\n{len(rows)} groups found. List saved to {out_csv}')
 
 
 def find_jid_for_phone(cur, phone_digits):
@@ -91,7 +91,7 @@ def find_jid_for_phone(cur, phone_digits):
         (f'%{phone_digits}%',)
     ).fetchall()
     if not rows:
-        raise RuntimeError(f'Nessun jid trovato per il numero {phone_digits}')
+        raise RuntimeError(f'No jid found for number {phone_digits}')
 
     private_rows = [row for row in rows if is_private_jid(row[1])]
     if private_rows:
@@ -101,13 +101,13 @@ def find_jid_for_phone(cur, phone_digits):
     if non_group_rows:
         return non_group_rows[0]
 
-    raise RuntimeError(f'Nessun jid privato trovato per il numero {phone_digits}; trovati solo gruppi o identificatori non compatibili')
+    raise RuntimeError(f'No private jid found for number {phone_digits}; only groups or incompatible identifiers were found')
 
 
 def find_jid_exact(cur, raw_jid):
     row = cur.execute('SELECT _id, raw_string FROM jid WHERE raw_string = ? LIMIT 1', (raw_jid,)).fetchone()
     if not row:
-        raise RuntimeError(f'JID non trovato: {raw_jid}')
+        raise RuntimeError(f'JID not found: {raw_jid}')
     return row
 
 
@@ -311,18 +311,18 @@ def page_filename(base_slug, page_num):
 def build_navigation(page_num, total_pages, base_slug):
     links = []
     if page_num > 1:
-        links.append(f'<a href="{html.escape(page_filename(base_slug, 1))}">Prima</a>')
-        links.append(f'<a href="{html.escape(page_filename(base_slug, page_num - 1))}">Precedente</a>')
+        links.append(f'<a href="{html.escape(page_filename(base_slug, 1))}">First</a>')
+        links.append(f'<a href="{html.escape(page_filename(base_slug, page_num - 1))}">Previous</a>')
     else:
-        links.append('<span class="disabled">Prima</span>')
-        links.append('<span class="disabled">Precedente</span>')
-    links.append(f'<span class="current">Pagina {page_num} / {total_pages}</span>')
+        links.append('<span class="disabled">First</span>')
+        links.append('<span class="disabled">Previous</span>')
+    links.append(f'<span class="current">Page {page_num} / {total_pages}</span>')
     if page_num < total_pages:
-        links.append(f'<a href="{html.escape(page_filename(base_slug, page_num + 1))}">Successiva</a>')
-        links.append(f'<a href="{html.escape(page_filename(base_slug, total_pages))}">Ultima</a>')
+        links.append(f'<a href="{html.escape(page_filename(base_slug, page_num + 1))}">Next</a>')
+        links.append(f'<a href="{html.escape(page_filename(base_slug, total_pages))}">Last</a>')
     else:
-        links.append('<span class="disabled">Successiva</span>')
-        links.append('<span class="disabled">Ultima</span>')
+        links.append('<span class="disabled">Next</span>')
+        links.append('<span class="disabled">Last</span>')
     return '<div class="pager">' + ''.join(f'<span>{x}</span>' for x in links) + '</div>'
 
 
@@ -349,13 +349,13 @@ a{color:#53bdeb}
 .pager .disabled{display:inline-block;padding:6px 10px;background:#172127;border-radius:8px;opacity:.55}
 .pager .current{display:inline-block;padding:6px 10px;background:#0f171c;border-radius:8px;color:#d8e1e5}
 """
-    note = 'Esportazione locale da msgstore.db con media copiati in ./media'
+    note = 'Local export from msgstore.db with media copied to ./media'
     if is_group:
-        note += ' • vista gruppo con mittente per ogni messaggio ricevuto'
+        note += ' • group view with sender shown for each received message'
     if note_extra:
         note += ' • ' + note_extra
     parts = [
-        f'<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)}</title><style>{css}</style></head><body><div class="wrap"><div class="head"><h1>{html.escape(title)}</h1><div class="sub">{html.escape(range_label)}</div></div><div class="notice">{html.escape(note)}</div>{nav_html}<div class="chat">'
+        f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)}</title><style>{css}</style></head><body><div class="wrap"><div class="head"><h1>{html.escape(title)}</h1><div class="sub">{html.escape(range_label)}</div></div><div class="notice">{html.escape(note)}</div>{nav_html}<div class="chat">'
     ]
     for m in messages:
         parts.append('<div class="msg %s">' % ('me' if m['from_me'] else 'them'))
@@ -371,15 +371,15 @@ a{color:#53bdeb}
             if ext in IMAGE_EXTS:
                 parts.append(f'<a href="{p}" target="_blank" rel="noopener noreferrer"><img src="{p}" alt="{fn}"></a>')
             elif ext in VIDEO_EXTS:
-                parts.append(f'<video controls preload="metadata"><source src="{p}"></video><div class="file"><a href="{p}" target="_blank" rel="noopener noreferrer">Apri video</a></div>')
+                parts.append(f'<video controls preload="metadata"><source src="{p}"></video><div class="file"><a href="{p}" target="_blank" rel="noopener noreferrer">Open video</a></div>')
             elif ext in AUDIO_EXTS:
                 mime = html.escape(audio_mime_for(m['media_rel']))
-                parts.append(f'<audio controls preload="metadata" src="{p}"><source src="{p}" type="{mime}">Il browser non supporta questo audio.</audio><div class="file"><a href="{p}" target="_blank" rel="noopener noreferrer">Apri audio</a></div>')
+                parts.append(f'<audio controls preload="metadata" src="{p}"><source src="{p}" type="{mime}">Your browser does not support this audio.</audio><div class="file"><a href="{p}" target="_blank" rel="noopener noreferrer">Open audio</a></div>')
             else:
-                parts.append(f'<div class="file"><a href="{p}" target="_blank" rel="noopener noreferrer">Apri file: {fn}</a></div>')
+                parts.append(f'<div class="file"><a href="{p}" target="_blank" rel="noopener noreferrer">Open file: {fn}</a></div>')
             parts.append('</div>')
         elif m['media_name']:
-            parts.append(f'<div class="file">Allegato non trovato nella cartella Media: {html.escape(m["media_name"])}</div>')
+            parts.append(f'<div class="file">Attachment not found in the Media directory: {html.escape(m["media_name"])}</div>')
         parts.append(f'<div class="meta">{html.escape(fmt_ts(m["timestamp"]))}</div></div>')
     parts.append(f'</div>{nav_html}</div></body></html>')
     out_html.write_text(''.join(parts), encoding='utf-8')
@@ -395,7 +395,7 @@ def render_paginated_html(messages, title, output_dir, base_slug, is_group=False
         end = min(start + page_size, len(messages))
         chunk = messages[start:end]
         nav_html = build_navigation(page_num, total_pages, base_slug)
-        range_label = f'Messaggi {start + 1}–{end} di {len(messages)}'
+        range_label = f'Messages {start + 1}–{end} of {len(messages)}'
         out_html = output_dir / page_filename(base_slug, page_num)
         render_page(chunk, title, out_html, is_group=is_group, note_extra=note_extra, nav_html=nav_html, range_label=range_label)
         generated.append(out_html)
@@ -406,14 +406,14 @@ def main():
     ap = argparse.ArgumentParser(description='Export WhatsApp single chats or groups from msgstore.db to local HTML with copied media')
     ap.add_argument('--db', required=True)
     ap.add_argument('--media-root', default=None)
-    ap.add_argument('--wa-db', default='wa.db', help='Database contatti WhatsApp (wa.db) per fallback numeri->jid')
-    ap.add_argument('--phone', default=None, help='Numero chat singola, es. 3932246510')
-    ap.add_argument('--jid', default=None, help='JID completo, utile per gruppi: es. 123456789012345@g.us')
-    ap.add_argument('--list-groups', action='store_true', help='Elenca i gruppi (chat_id, chat_jid, group_name) e salva gruppi_whatsapp.csv')
+    ap.add_argument('--wa-db', default='wa.db', help='WhatsApp contacts database (wa.db) used as a fallback to map numbers to jid')
+    ap.add_argument('--phone', default=None, help='Phone number of a single chat, e.g. 3331234567')
+    ap.add_argument('--jid', default=None, help='Full JID, useful for groups: e.g. 3331234567-1234567890@g.us')
+    ap.add_argument('--list-groups', action='store_true', help='List groups (chat_id, chat_jid, group_name) and save whatsapp_groups.csv')
     ap.add_argument('--output-dir', default=None)
     ap.add_argument('--title', default=None)
     ap.add_argument('--emoji-map', default='legacy_emoji_map.json')
-    ap.add_argument('--page-size', type=int, default=200, help='Numero di messaggi per pagina HTML')
+    ap.add_argument('--page-size', type=int, default=200, help='No. of messages per HTML page')
     args = ap.parse_args()
 
     if args.list_groups:
@@ -421,11 +421,11 @@ def main():
         return
 
     if not args.media_root or not args.output_dir:
-        ap.error("--media-root e --output-dir sono obbligatori per l'esportazione")
+        ap.error('--media-root and --output-dir are required for the export')
     if not args.phone and not args.jid:
-        raise RuntimeError('Devi specificare --phone oppure --jid')
+        raise RuntimeError('You must specify either --phone or --jid')
     if args.phone and args.jid:
-        raise RuntimeError('Usa solo uno tra --phone e --jid')
+        raise RuntimeError('Use only one of --phone and --jid')
 
     db = Path(args.db)
     media_root = Path(args.media_root)
@@ -443,20 +443,20 @@ def main():
         jid_id, raw_jid = find_jid_exact(cur, args.jid)
         chat_row_id, resolution_mode = resolve_chat_row_id(cur, jid_id)
         if not chat_row_id:
-            raise RuntimeError(f'Nessuna chat trovata per JID {raw_jid}')
+            raise RuntimeError(f'No chat found for JID {raw_jid}')
     else:
         phone_digits = re.sub(r'\D+', '', args.phone)
         if not phone_digits:
-            raise RuntimeError('Numero telefono non valido')
+            raise RuntimeError('Invalid phone number')
 
         jid_id, raw_jid, chat_row_id, resolution_mode, wa_contact_hit = resolve_via_wa_contacts(cur, args.wa_db, phone_digits)
         if not chat_row_id:
             jid_id, raw_jid = find_jid_for_phone(cur, phone_digits)
             if is_group_jid(raw_jid):
-                raise RuntimeError(f'Il numero {phone_digits} ha risolto un JID di gruppo ({raw_jid}). Usa --jid per i gruppi oppure verifica wa.db.')
+                raise RuntimeError(f'Number {phone_digits} resolved to a group JID ({raw_jid}). Use --jid for groups or check wa.db.')
             chat_row_id, resolution_mode = resolve_chat_row_id(cur, jid_id)
             if not chat_row_id:
-                raise RuntimeError(f'Nessuna chat privata trovata per il numero {phone_digits} né tramite wa.db/wa_contacts, né direttamente, né tramite jid_map')
+                raise RuntimeError(f'No private chat found for number {phone_digits} via wa.db/wa_contacts, directly, or via jid_map')
 
     is_group = raw_jid.endswith('@g.us')
     sender_col_exists = 'sender_jid_row_id' in table_cols(cur, 'message')
@@ -502,7 +502,7 @@ def main():
     if wa_contact_hit:
         pieces = [wa_contact_hit.get(k) for k in ['display_name', 'wa_name', 'sort_name', 'given_name', 'nickname', 'jid'] if wa_contact_hit.get(k)]
         if pieces:
-            note_extra = 'risolto via wa.db: ' + ' | '.join(dict.fromkeys(pieces))
+            note_extra = 'resolved via wa.db: ' + ' | '.join(dict.fromkeys(pieces))
     generated_pages = render_paginated_html(messages, header_title, output_dir, base_slug, is_group=is_group, note_extra=note_extra, page_size=args.page_size)
 
     print(f'Chat JID: {raw_jid}')
