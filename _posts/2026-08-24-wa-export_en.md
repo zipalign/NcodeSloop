@@ -71,10 +71,10 @@ to get it, just ask the script to list all the groups in the database:
 py wa_chat_exporter.py --db msgstore.db --list-groups
 ```
 
-it will print a list with <span class="inline-path">chat_id</span>, <span class="inline-path">chat_jid</span> and <span class="inline-path">group_name</span>, and also save it to a file called <span class="inline-path">gruppi_whatsapp.csv</span> in the same directory, which you can open with excel. the value in the <span class="inline-path">chat_jid</span> column is the one to use in the export command:
+it will print a list with <span class="inline-path">chat_id</span>, <span class="inline-path">chat_jid</span> and <span class="inline-path">group_name</span>, and also save it to a file called <span class="inline-path">whatsapp_groups.csv</span> in the same directory, which you can open with excel. the value in the <span class="inline-path">chat_jid</span> column is the one to use in the export command:
 
 ```bash
-py wa_chat_exporter.py --db msgstore.db --media-root Media --jid 3331234567-1234567890@g.us --output-dir output\gruppo-1234567890 --title "Group Name" --page-size 200
+py wa_chat_exporter.py --db msgstore.db --media-root Media --jid 3331234567-1234567890@g.us --output-dir output\group-1234567890 --title "Group Name" --page-size 200
 ```
 
 obviously you need to replace the example jid with that of the group you want to export, and you can customize the name shown at the top of the pages by replacing <span class="inline-path">Group Name</span>. in group chats, each received message also shows who sent it.
