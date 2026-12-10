@@ -37,7 +37,7 @@ these patches allow me to use google maps without signing in to my google accoun
 however there still was a major problem: the app [not having been installed through official channels] did not appear in the list of apps compatible with android auto, making in-car navigation take a leap back in time of about ten years, when we still had to rely on the phone display to get directions.
 but fortunately, even in this case, there is a [patch source]({{ '/assets/files/morphe-manager/aa-patches.png' | relative_url }}){: .image-popup } that solves this problem.
 
-to apply these very patches, however, it is mandatory to have **root permissions** on your device. the installation of the modified android auto .apk cannot happen without them, since AA is a system app.
+to apply these very patches, however, it is mandatory to have **root permissions** on your device to access system directories. the installation of the modified android auto .apk cannot happen without them, since AA is a system app.
 by proceeding with the installation through root-mount, though, the patches can be successfully applied and android auto finally recognizes the modified app, making it appear in the [android auto launcher]({{ '/assets/files/morphe-manager/aa-launcher.png' | relative_url }}){: .image-popup }.
 you can tell that it is the *ungoogled* app because the icon has light blue tones instead of those of the original app.
 
