@@ -765,7 +765,7 @@ html[data-theme="light"] .post-card-category:focus-visible {
   max-width: 42rem;
   min-width: 0;
   font-family: var(--font-body);
-  text-align: justify;
+  text-align: left;
   hyphens: manual;
   overflow-wrap: anywhere;
 }
