@@ -1,10 +1,8 @@
 ---
 layout: post
 title: "turn whatsapp chats into a browsable web page"
-date: 2026-08-24
 lang: en
 ref: wa-export
-description: "turn whatsapp chats into a browsable web page"
 article: true
 categories: [howto, android, whatsapp]
 ---

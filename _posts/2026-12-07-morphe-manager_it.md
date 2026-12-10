@@ -1,10 +1,8 @@
 ---
 layout: post
 title: "morphe-manager: ripensare il sistema di patching su android"
-date: 2026-12-07 12:00:00 +0100
 lang: it
 ref: morphe-manager
-description: "morphe-manager: ripensare il sistema di patching su android"
 article: true
 categories: [android, sideloading]
 ---

@@ -1,10 +1,8 @@
 ---
 layout: post
 title: "tailscale, a private vpn and session cookie theft"
-date: 2024-06-02
 lang: en
 ref: tailscale
-description: "tailscale, a private vpn and session cookie theft"
 article: true
 categories: [tailscale, android, PC]
 ---

@@ -1,10 +1,8 @@
 ---
 layout: post
 title: "how to back up whatsapp to the cloud without a google account"
-date: 2025-09-16
 lang: en
 ref: wa-backup
-description: "how to back up whatsapp to the cloud without a google account"
 article: true
 categories: [howto, android, whatsapp]
 ---

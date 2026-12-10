@@ -1,10 +1,8 @@
 ---
 layout: post
 title: "da google chrome a brave: costi e benefici"
-date: 2026-12-09
 lang: it
 ref: chrome-to-brave
-description: "da google chrome a brave: costi e benefici"
 article: true
 categories: [browser, privacy]
 ---

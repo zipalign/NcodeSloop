@@ -1,10 +1,8 @@
 ---
 layout: post
 title: "trasformare le chat di whatsapp in una pagina web navigabile"
-date: 2026-08-24
 lang: it
 ref: wa-export
-description: "trasformare le chat di whatsapp in una pagina web navigabile"
 article: true
 categories: [howto, android, whatsapp]
 ---

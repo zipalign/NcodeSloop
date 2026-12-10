@@ -1,10 +1,8 @@
 ---
 layout: post
 title: "creare un backup whatsapp su cloud senza un account google"
-date: 2025-09-16
 lang: it
 ref: wa-backup
-description: "creare un backup whatsapp su cloud senza un account google"
 article: true
 categories: [howto, android, whatsapp]
 ---
