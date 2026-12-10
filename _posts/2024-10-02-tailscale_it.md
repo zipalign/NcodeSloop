@@ -32,7 +32,7 @@ in ogni caso, oggi ho scoperto questa cosa, e in un rigurgito di tempi ormai pas
 ## cosa non fa tailscale
 
 prima di scoprire questa cosa stasera, stamattina mi sono cimentato nell'installazione e configurazione di una VPN privata.
-il software si chiama tailscale, e su internet si trovano diverse guide e video per la configurazione sui vari sistemi operativi.
+il software si chiama [tailscale](https://tailscale.com/){:target="_blank"}, e su internet si trovano diverse guide e video per la configurazione sui vari sistemi operativi.
 
 in buona sostanza, un dispositivo connesso alla rete domestica può funzionare da exit node: gli altri dispositivi [PC, tablet, smartphone, iphone, Mac] che installano tailscale possono scegliere di instradare verso di lui il proprio traffico internet, e sarà l'exit node a uscire verso la rete del provider. non è automatico: ogni dispositivo deve selezionarlo.
 

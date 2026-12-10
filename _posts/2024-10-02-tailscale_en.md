@@ -32,7 +32,7 @@ anyway, I found all this out today, and in a rush of nostalgia for those days I 
 ## what tailscale doesn't do
 
 earlier this morning, before stumbling on all this, I set up a private VPN.
-it's called tailscale, and there are plenty of guides and videos online for every operating system.
+it's called [tailscale](https://tailscale.com/){:target="_blank"}, and there are plenty of guides and videos online for every operating system.
 
 the idea is simple: a device on your home network can act as an exit node. the other devices [PC, tablet, smartphone, iphone, Mac] with tailscale installed can choose to send their internet traffic through it, and the exit node is the only one that actually talks to your provider's network. it's not automatic, though: every device has to opt in.
 
