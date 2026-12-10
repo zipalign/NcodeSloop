@@ -13,14 +13,14 @@ categories: [tailscale, android, PC]
 
 tonight I learned something unsettling: google's cookie-based session mechanism has a built-in security weakness. an attacker can walk straight into your google account just by loading your session cookies into their browser. no password, no two-step verification, nothing.
 
-of course, to get those cookies the victim has to be infected already. all it takes is a piece of malware built to ship the victim's data off to an external server or an email address, in this case the cookies the various browsers store on the PC.
+of course, to get those cookies the victim has to be infected already. all it takes is a piece of malware built to ship the victim's data off to an external server or an email address: in this case data are the cookies the various browsers store on the PC.
 
 once the attacker has them, the rest is almost embarrassingly simple: import them on their own machine, hit refresh [F5], and like magic they're logged into the victim's account. the technique is called session hijacking. some malware goes a step further and abuses an undocumented google endpoint, multilogin, to bring expired cookies back to life, which means the attacker can keep their access even after you change your password.
 
 ## nostalgia trip
 
 there was a time when I ran [a nerdy blog](http://web.archive.org/web/20081216032134/http://www.deviantdark.altervista.org/){:target="_blank"}.
-I had recently switched to GNU/Linux and gotten completely sucked into all those endless debates about free software. I'd basically become a jehovah's witness, just with a lot less spirituality.
+I had recently switched to GNU/Linux back then, and gotten completely sucked into all those endless debates about free software. I'd basically become a jehovah's witness, just with a lot less spirituality.
 
 every time I got something working on an operating system that wasn't windows, I'd write it up on my blog, step by step, down to every command I'd typed in the terminal to, say, get the drivers for my VGA ATI card running. I did it because I was constantly wiping the hard drive and reinstalling everything from scratch. that way I could just get online and follow my own guides to set the machine up again.
 
