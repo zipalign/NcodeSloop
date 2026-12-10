@@ -82,6 +82,6 @@ obviously you need to replace the example jid with that of the group you want to
 ## the result
 
 this way we'll have, offline, in browsable html format and styled like a bubble chat, with audio, video and image attachments included, every important conversation that used to live inside the whatsapp app.
-[here]({{ '/assets/files/WA-export/chat/example.html' | relative_url }}){:target="_blank"} is a sample page showing what a chat will look like after the export [it's not a snippet of a real chat, since sharing that kind of data without consent would be a criminal offense].
+[here]({{ '/assets/files/WA-export/chat/example_en.html' | relative_url }}){:target="_blank"} is a sample page showing what a chat will look like after the export [it's not a snippet of a real chat, since sharing that kind of data without consent would be a criminal offense].
 
 a reminder that this procedure is still a *work in progress*: some elements of the chats might not be handled perfectly, and the script is constantly evolving. if something doesn't work as expected in a particular case, the result might differ from the one shown in the example.

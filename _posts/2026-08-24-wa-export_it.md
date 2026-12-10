@@ -82,6 +82,6 @@ va ovviamente sostituito il jid d'esempio con quello del gruppo che si vuole esp
 ## il risultato
 
 in questo modo avremo offline, in formato html navigabile e con lo stile di una chat a bolle, comprensiva di allegati audio, video e immagini, ogni conversazione importante che era archiviata sull'app di whatsapp.
-[qui]({{ '/assets/files/WA-export/chat/example.html' | relative_url }}){:target="_blank"} una pagina d'esempio di come apparirà una chat dopo l'esportazione [non si tratta di un frammento di chat reale, dal momento che la diffusione non consensuale di tali dati configurerebbe un reato penale].
+[qui]({{ '/assets/files/WA-export/chat/example_it.html' | relative_url }}){:target="_blank"} una pagina d'esempio di come apparirà una chat dopo l'esportazione [non si tratta di un frammento di chat reale, dal momento che la diffusione non consensuale di tali dati configurerebbe un reato penale].
 
 ricordo che questa procedura è ancora un *work in progress*: alcuni elementi delle chat potrebbero non essere gestiti perfettamente, e lo script è in continua evoluzione. se qualcosa non funziona come previsto in un determinato caso specifico, il risultato potrebbe differire da quello mostrato nell'esempio.
