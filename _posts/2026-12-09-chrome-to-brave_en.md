@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "from chrome to brave: costs and benefits"
+title: "from google chrome to brave: costs and benefits"
 date: 2026-12-09
 lang: en
 ref: chrome-to-brave
-description: "from chrome to brave: costs and benefits"
+description: "from google chrome to brave: costs and benefits"
 article: true
 categories: [browser, privacy]
 ---
@@ -40,3 +40,7 @@ switching to brave isn't free, even if it costs no money.
 
 in practice the cost is low: brave is built on chromium [blink], so extensions from the chrome web store install without trouble, and importing bookmarks, history and passwords takes a few minutes. the real cost is some time spent on settings and giving up a few conveniences of the google ecosystem.
 for anyone who wants less tracking and ad blocking that doesn't depend on google's decisions, the cost/benefit ratio is favorable: little changes and a lot is gained in default privacy. for someone who lives inside google services and uses the browser mostly for those, using brave instead of chrome is an obviously counterintuitive choice.
+
+## side note
+
+I still remember the early days when chrome landed on android, just after the old android market had become the google play store. typing "chrome" into the search bar to install the browser, the first result suggested was the ebook of *Burning Chrome*, William Gibson's collection of cyberpunk sci-fi short stories.
