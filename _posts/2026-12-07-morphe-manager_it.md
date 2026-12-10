@@ -6,9 +6,7 @@ lang: it
 ref: morphe-manager
 description: "morphe-manager: ripensare il sistema di patching su android"
 article: true
-categories:
-  - android
-  - sideloading
+categories: [android, sideloading]
 ---
 
 ## da ReVanced a Morphe
