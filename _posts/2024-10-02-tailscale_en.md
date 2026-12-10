@@ -1,31 +1,50 @@
 ---
 layout: post
-title: "tailscale as a security layer against data theft"
-date: 2024-10-02 12:00:00 +0100
+title: "tailscale, a private vpn and session cookie theft"
+date: 2024-06-02
 lang: en
 ref: tailscale
-description: "tailscale as a security layer against data theft"
+description: "tailscale, a private vpn and session cookie theft"
 article: true
-categories:
-  - tailscale
-  - android
-  - PC
+categories: [tailscale, android, PC]
 ---
 
-tonight I learned that there's a bug in google's protection and security systems that lets an attacker access a google account simply by opening the login page with a browser that has stored the email owner's cookies.
-to get those cookies it's enough to write a malware that exports the victim's data to an external server or an email address, in this case the cookies stored on the PC by the various browsers.
-once the attacker has that data, all they need to do is import it onto their own machine, hit refresh [F5] in their browser and magically they'll be logged into the victim's account.
+## a structural flaw in google accounts
 
-there was a time when I kept [a nerd blog](http://web.archive.org/web/20081216032134/http://www.deviantdark.altervista.org/){:target="_blank"}.
-I had started using GNU/Linux machines some time before and had gotten passionate about all those debates over free software. I had turned into a jehovah's witness but with far less spiritual connotations.
-and every time I achieved a success using an operating system other than windows, I'd note it down in my blog, reporting step by step everything I'd had to type in the terminal to, say, install the ATI VGA drivers on my computer. this because I often had to format the hard disk and reinstall the operating system from scratch. that way, I could simply go online and read the various guides I needed to configure my machine right there in my blog.
-and the interesting thing was that there were even people following me and commenting on my posts.
-not that many, truth be told, but still more than ever interacted with me later with the arrival of social networks. but that's another story..
-anyway, today I discovered this google thing, and in a regurgitation of times long past, I felt like writing here also the solution to this kind of flaw which, despite having been exposed for 6 years now, still hasn't been patched by google.
-before discovering this thing tonight, this morning I tried my hand at installing and configuring a private VPN.
-the software is called tailscale, and you can find various guides and videos online for configuring it on the various operating systems.
-basically, a device connected to the home network will act as a gateway for the traffic bounced off the other devices that connect, precisely, to the gateway which filters all their data.
-by installing tailscale on the device that will act as gateway, you'll set the exit node role on it and all the other devices [PC, tablet, smartphone, iphone, Mac] that install tailscale will configure the traffic sent from their device and route it toward the exit node, which will be the only one communicating with the provider's network.
-this way any attacker wanting to infect with malware the device connected to the provider's network would end up with invalid cookies, or anyway cookies on which the victim never logged into their own account.
-on that note, since I use an old android smartphone as gateway and exit node, once I logged into the play store to download the tailscale app, I finally went ahead and removed the google account configured on the android phone.
+tonight I learned something unsettling: google's cookie-based session mechanism has a built-in security weakness. an attacker can walk straight into your google account just by loading your session cookies into their browser. no password, no two-step verification, nothing.
+
+of course, to get those cookies the victim has to be infected already. all it takes is a piece of malware built to ship the victim's data off to an external server or an email address, in this case the cookies the various browsers store on the PC.
+
+once the attacker has them, the rest is almost embarrassingly simple: import them on their own machine, hit refresh [F5], and like magic they're logged into the victim's account. the technique is called session hijacking. some malware goes a step further and abuses an undocumented google endpoint, multilogin, to bring expired cookies back to life, which means the attacker can keep their access even after you change your password.
+
+## nostalgia trip
+
+there was a time when I ran [a nerdy blog](http://web.archive.org/web/20081216032134/http://www.deviantdark.altervista.org/){:target="_blank"}.
+I had recently switched to GNU/Linux and gotten completely sucked into all those endless debates about free software. I'd basically become a jehovah's witness, just with a lot less spirituality.
+
+every time I got something working on an operating system that wasn't windows, I'd write it up on my blog, step by step, down to every command I'd typed in the terminal to, say, get the drivers for my VGA ATI card running. I did it because I was constantly wiping the hard drive and reinstalling everything from scratch. that way I could just get online and follow my own guides to set the machine up again.
+
+and the funny thing is that people actually followed me and commented on my posts.
+not a crowd, truth be told, but still more than I ever heard from anyone once social networks showed up. but that's a story for another day..
+
+anyway, I found all this out today, and in a rush of nostalgia for those days I felt like writing down what can be done about this kind of flaw, and what can't. it was discovered in october 2023 and went public in december of the same year. google says it secured the accounts that were compromised, and this april it announced a protection that ties a session to the device it started on, but that's still experimental, so the root of the problem is still there.
+
+## what tailscale doesn't do
+
+earlier this morning, before stumbling on all this, I set up a private VPN.
+it's called tailscale, and there are plenty of guides and videos online for every operating system.
+
+the idea is simple: a device on your home network can act as an exit node. the other devices [PC, tablet, smartphone, iphone, Mac] with tailscale installed can choose to send their internet traffic through it, and the exit node is the only one that actually talks to your provider's network. it's not automatic, though: every device has to opt in.
+
+at first I figured this might protect me from cookie theft too, but a minute of thinking was enough to see that it doesn't. the malware isn't sniffing cookies off the network. it reads them straight out of the browser on the infected PC and sends them to its own server. the exit node is no barrier, and the stolen cookies stay perfectly valid, because they come from the real session.
+
+tailscale is still handy for other things: encrypting my traffic on networks I don't trust, and reaching my devices at home from anywhere. but against this particular attack, it does nothing.
+
+## what really helps
+
+- keeping the PC clean, because that's where the cookies get stolen
+- if I suspect an infection, going to the devices page of my google account and signing out or revoking the sessions: according to google, a revoked session can't be revived with stolen cookies
+- changing the password, knowing that on its own it won't be enough if the cookie has already been regenerated
+
+speaking of which, since I use an old android phone as both gateway and exit node, once I'd logged into the play store to download the tailscale app, I removed the google account from the phone. it doesn't protect my other devices, but a phone that's always on and always connected is a juicy target, and this way there's less to steal if it ever gets infected.
 because you can never be too careful.
