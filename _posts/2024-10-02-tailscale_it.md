@@ -1,10 +1,8 @@
 ---
 layout: post
 title: "tailscale, una vpn privata e il furto dei cookie di sessione"
-date: 2024-06-02
 lang: it
 ref: tailscale
-description: "tailscale, una vpn privata e il furto dei cookie di sessione"
 article: true
 categories: [tailscale, android, PC]
 ---
