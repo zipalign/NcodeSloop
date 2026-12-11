@@ -1145,26 +1145,6 @@ body.image-popup-open {
   }
 }
 
-/* Mobile: popup a tutta larghezza, ancorato in basso */
-@media (max-width: 640px) {
-  .text-popup {
-    left: 12px !important;
-    right: 12px !important;
-    top: auto !important;
-    bottom: 16px !important;
-    width: auto !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    max-height: 60vh;
-    overflow-y: auto;
-    padding: 0.9rem 1rem;
-  }
-
-  .text-popup-content {
-    min-height: 0;
-  }
-}
-
 /* --------------------------------------------
    12. Scroll cue
    -------------------------------------------- */
