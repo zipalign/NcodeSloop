@@ -7,10 +7,12 @@ article: true
 categories: [privacy]
 ---
 
-## the internet was born free
+## the fragile idea of a free internet
 
 the internet and the web were born with a very precise idea: to give everyone an open space where anybody could read, write and share knowledge without asking anyone's permission. it was a project built on openness and decentralization, meant as a tool for mass democratization. CERN itself, back in 1993, put the web software into the public domain, giving up its rights so that it would stay a common good.
-today a huge chunk of our digital life runs through a handful of private services. email, photos, chats, maps, documents and online identities all sit on platforms we don't control. that's why a site like this talks about alternatives: not out of nostalgia or mannerism, but because the freedom of a network depends on who owns its chokepoints.
+here in Italy, though, we noticed right away how dramatically this idea clashed with the authorities' desire for control and "gatekeeping". in the first half of 1994, a few months after Italy passed its computer crime law, the Guardia di Finanza showed up at dawn at the homes of dozens of sysops: more than a hundred nodes of the amateur network Fidonet were searched, as part of an investigation into an alleged software piracy ring. the operation, known as "Italian Crackdown", involved around two hundred <a href="#" class="text-popup-link" data-lang="en" data-popup-text="acronym for Bulletin Board System, a now-obsolete system that lets users, by connecting their computer to the telephone network through a modem, exchange messages and files, or access databases">BBSs</a> across Italy, that is, most of those active at the time: personal computers, disks and answering machines were seized and the network came out of it decimated, with several BBSs never reopening. **the investigation later established that Fidonet was not being used to trade pirated software**. the volunteers who ran those nodes with their own money and their own time, a free and open alternative to commercial services, were treated as a criminal association. the story is meticulously reconstructed in Carlo Gubitosa's book, [Italian Crackdown](https://www.apogeonline.com/articoli/chi-ricorda-il-crackdown-italiano-carlo-gubitosa/).
+
+today, more than thirty years after those events, a huge chunk of our digital life runs through a handful of private services. mail, photos, chats, maps, documents and online identities all sit on platforms we don't control. and that's the main reason a page like this talks about software alternatives: not out of nostalgia or self-indulgent, narcissistic mannerism, but because the freedom of a network depends on who owns its chokepoints.
 
 ## mass surveillance: PRISM
 

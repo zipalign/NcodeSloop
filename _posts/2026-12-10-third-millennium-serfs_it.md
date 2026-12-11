@@ -7,10 +7,12 @@ article: true
 categories: [privacy]
 ---
 
-## internet nasceva libero
+## la fragile idea di un internet libero
 
 internet e il web sono nati con un'idea precisa: mettere a disposizione di tutti uno spazio aperto, in cui chiunque potesse leggere, scrivere e condividere conoscenza senza chiedere il permesso a nessuno. era un progetto di apertura e decentralizzazione, pensato come strumento di democratizzazione di massa. lo stesso CERN, nel 1993, rese pubblico il software del web rinunciando ai propri diritti, perché restasse un bene comune.
-oggi gran parte della nostra vita digitale passa da pochi servizi privati. email, foto, chat, mappe, documenti e identità online stanno su piattaforme che non controlliamo. per questo un sito come questo parla di alternative: non per nostalgia o manierismo, ma perché la libertà di una rete dipende da chi ne possiede i punti di passaggio.
+qui in Italia abbiamo però notato da subito come questa idea si scontrasse drammaticamente con la volontà di controllo e "gatekeeping" da parte delle autorità. nella prima metà del 1994, pochi mesi dopo l'approvazione in Italia della legge sui crimini informatici, la Guardia di Finanza si presentò all'alba a casa di decine di sysop: furono perquisiti più di cento nodi della rete amatoriale Fidonet, nell'ambito di un'inchiesta su un presunto giro di pirateria software. l'operazione, nota come "Italian Crackdown", coinvolse circa duecento <a href="#" class="text-popup-link" data-lang="it" data-popup-text="acronimo di Bulletin Board System, un sistema oggi disusato che permette agli utenti, collegando il proprio computer alla rete telefonica tramite un modem, di scambiare messaggi e file, oppure di accedere a banche di dati">BBS</a> in tutta Italia, cioè la gran parte di quelle allora attive: computer privati, dischi e segreterie telefoniche finirono sotto sequestro e la rete ne uscì decimata, con diverse BBS che non riaprirono più. **le indagini stabilirono poi che Fidonet non veniva usata per scambiare software pirata**. i volontari che gestivano quei nodi con i propri soldi e il proprio tempo, un'alternativa libera e gratuita ai servizi commerciali, furono trattati come un'associazione a delinquere. la vicenda è ricostruita puntualmente nel libro di Carlo Gubitosa, [Italian Crackdown](https://www.apogeonline.com/articoli/chi-ricorda-il-crackdown-italiano-carlo-gubitosa/).
+
+oggi, a distanza di più di trent'anni da quegli eventi, gran parte della nostra vita digitale passa da pochi servizi privati. email, foto, chat, mappe, documenti e identità online stanno su piattaforme che non controlliamo. ed è il motivo principale per cui una pagina come questa parla di alternative software: non per nostalgia o manierismo narcisista fine a se stesso, ma perché la libertà di una rete dipende da chi ne possiede i punti di passaggio.
 
 ## sorveglianza di massa: PRISM
 
