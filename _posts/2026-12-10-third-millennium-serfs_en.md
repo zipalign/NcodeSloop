@@ -80,7 +80,7 @@ breaking free completely is unrealistic, irrational and gives off conspiracy-the
 
 1. **choose open software** whenever there's a valid alternative, because the code can be verified and isn't tied to a single vendor.
 2. **don't put everything in one account** [or *don't put all your eggs in one basket*] spreading mail, storage and identity across different services limits the damage if one of them gets closed or blocked.
-3. **keep local copies** of what matters, as the post on [whatsapp backups]({% post_url 2025-09-16-wa-backup_en %}){:target="_blank"} shows.
+3. **keep local copies** of what matters, as the post on [whatsapp backups]({{ '/articles/2025/09/16/wa-backup_it/' | relative_url }}){:target="_blank"} shows.
 4. **get informed, inform others and talk about it** with as many people as possible, about the scenarios that would open up if the rules for accessing the internet were really tightened by law: mandatory identity to open an account, installations allowed only for registered apps, shutdowns decided from above. these topics seem distant or technical today, but laws pass more easily when they're hardly talked about, and talking about them beforehand is the only moment when you can still weigh on the choices.
 5. **encrypt** your data and communications, so that whoever hosts them can't read them. it's a secondary measure: on its own it doesn't solve dependence, but it protects what remains on the services we keep using.
 
