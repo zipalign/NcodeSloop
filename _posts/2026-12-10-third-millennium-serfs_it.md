@@ -80,7 +80,7 @@ emanciparsi del tutto è irrealistico, irrazionale e con vibes da complottismo, 
 
 1. **scegliere software aperto** quando esiste un'alternativa valida, perché il codice è verificabile e non legato a un solo fornitore.
 2. **non concentrare tutto in un solo account** [*don't put all your eggs in one basket*, come direbbero oltremanica] distribuire posta, archivio e identità su servizi diversi riduce il danno se uno di questi viene chiuso o bloccato.
-3. **tenere copie locali** di ciò che conta, come mostra il post sul backup di whatsapp.
+3. **tenere copie locali** di ciò che conta, come mostra il [post sul backup di whatsapp]({% post_url 2025-09-16-wa-backup_it %}){:target="_blank"}.
 4. **informarsi, informare e discutere** con quante più persone possibile degli scenari che si aprirebbero se le regole di accesso a internet venissero davvero ristrette per legge: identità obbligatoria per aprire un account, installazioni consentite solo ad app registrate, interruzioni decise dall'alto. sono temi che oggi sembrano lontani o tecnici, ma le leggi passano più facilmente quando se ne parla poco, e parlarne prima è l'unico momento in cui si può ancora pesare sulle scelte.
 5. **cifrare** i dati e le comunicazioni, così che chi li ospita non possa leggerli. è una misura accessoria: da sola non risolve la dipendenza, ma protegge ciò che resta nei servizi che continuiamo a usare.
 
