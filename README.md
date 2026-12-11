@@ -1,12 +1,11 @@
 <p align="center">
-  <a href="https://zipalign.github.io/NcodeSloop/">
-    <img src="assets/readme-banner.svg" alt="./NcodeSloop |" width="100%">
+  <a href="https://heathenbit.github.io/heathenbit/">
+    <img src="assets/readme-banner.svg" alt="./HeathenBit |" width="100%">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://zipalign.github.io/NcodeSloop/">
-  <a href="https://zipalign.github.io/NcodeSloop/"><img alt="site online" src="https://img.shields.io/badge/site-online-0f5c28?style=flat-square&labelColor=050805"></a>
+  <a href="https://heathenbit.github.io/heathenbit/"><img alt="site online" src="https://img.shields.io/badge/site-online-0f5c28?style=flat-square&labelColor=050805"></a>
   <img alt="jekyll" src="https://img.shields.io/badge/jekyll-github_pages-0f5c28?style=flat-square&labelColor=050805">
   <img alt="languages" src="https://img.shields.io/badge/languages-it_%7C_en-0f5c28?style=flat-square&labelColor=050805">
   <img alt="theme" src="https://img.shields.io/badge/theme-dark_%7C_light-0f5c28?style=flat-square&labelColor=050805">
@@ -17,11 +16,11 @@
 
 ## ./what is it
 
-**NcodeSloop** is a static site dedicated to cybersecurity, ethical UX/UI, free and open source software and digital sovereignty.
+**HeathenBit** is a static site dedicated to cybersecurity, ethical UX/UI, free and open source software and digital sovereignty.
 
 Open tools, respectful interfaces, control in the hands of the user.
 
-🔗 **[zipalign.github.io/NcodeSloop](https://zipalign.github.io/NcodeSloop/)**
+🔗 **[heathenbit.github.io/heathenbit](https://heathenbit.github.io/heathenbit/)**
 
 ## ./goals
 
@@ -34,8 +33,9 @@ Open tools, respectful interfaces, control in the hands of the user.
 
 - **Bilingual interface** — Italian and English, with English as the default language and the choice saved in the browser
 - **Light and dark themes** — system-aware by default, with the manual preference saved in `localStorage`
-- **Translated articles** — every post has an `it` and `en` version linked by the same `ref`
+- **Translated articles** — every post has an `it` and `en` version linked by the same `ref`; switching language on a post jumps to its translation
 - **Terminal-inspired design** — JetBrains Mono, scanlines, green glow, typewriter title and terminal-style code blocks
+- **Interactive popups** — typed text bubbles attached to links (full width on mobile, opening from the tap point), an audio popup with a live equalizer and typed credits, and an image lightbox for posts
 - **Readable code** — inline code and extended code blocks use JetBrains Mono; extended blocks use a dark terminal-style surface with horizontal scrolling
 - **Custom scrollbars** — scrollbar colors follow the active light or dark theme
 - **No trackers** — only HTML, CSS and vanilla JavaScript, with no client-side dependencies
@@ -43,13 +43,16 @@ Open tools, respectful interfaces, control in the hands of the user.
 ## ./structure
 
 ```text
-NcodeSloop/
+heathenbit/
 ├── _layouts/
-│   ├── default.html      # base layout: topbar, hero, footer, scripts
-│   └── post.html         # article layout
+│   ├── default.html      # base layout: topbar, footer, language switch, scripts
+│   └── post.html         # article layout and image popup
 ├── _posts/               # articles (one file per language)
 ├── assets/
-│   ├── style.css         # styling, themes, scrollbars and code blocks
+│   ├── style.css         # styling, themes, popups, scrollbars and code blocks
+│   ├── theme.js          # light/dark theme toggle
+│   ├── text-popup.js     # shared text popup
+│   ├── audio-popup.js    # shared audio popup with equalizer
 │   ├── files/            # scripts, images and downloadable files for posts
 │   └── readme-banner.svg # banner for this readme
 ├── index.html            # homepage with article grid
@@ -63,7 +66,7 @@ NcodeSloop/
 | generator | Jekyll |
 | hosting | GitHub Pages |
 | front-end | HTML, CSS, vanilla JavaScript |
-| typography | JetBrains Mono |
+| typography | JetBrains Mono, Inter |
 | content | Markdown, Kramdown |
 | themes | Dark and light, persisted in `localStorage` |
 
@@ -74,5 +77,5 @@ The site is published through GitHub Pages. Commit the changes with GitHub Deskt
 ---
 
 <p align="center">
-  <code>./NcodeSloop &copy; 2026</code>
+  <code>./HeathenBit &copy; 2026</code>
 </p>
