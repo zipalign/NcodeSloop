@@ -24,6 +24,7 @@ Nota: nei post, usa principalmente ## per le sezioni.
 ***testo in grassetto e corsivo***
 ~~testo barrato~~
 <u>testo sottolineato</u>
+// a capo senza capoverso
 
 Risultato:
 - **testo in grassetto**
