@@ -63,36 +63,36 @@
       </h1>
 
       <ul class="site-points site-points-animated" data-lang-text="it">
-        <li>mitigare la raccolta di dati da parte dei <a href="#" class="text-popup-link" data-lang="it">GAFAM</a></li>
+        <li>mitigare la raccolta di dati da parte dei <a href="#" class="text-popup-link" data-lang="it" data-popup-text="GAFAM è un acronimo utilizzato per descrivere cinque delle più influenti e dominanti società di tecnologia multinazionali:&#10;Google, Apple, Meta [Facebook], Amazon e Microsoft.&#10;possono venir chiamate anche &quot;Big Tech&quot;">GAFAM</a></li>
         <li>trovare alternative valide ai software mainstream</li>
         <li>privacy, controllo e cifratura</li>
       </ul>
 
       <ul class="site-points site-points-animated hidden" data-lang-text="en">
-        <li>mitigate data collection by <a href="#" class="text-popup-link" data-lang="en">GAFAM</a></li>
+        <li>mitigate data collection by <a href="#" class="text-popup-link" data-lang="en" data-popup-text="GAFAM is an acronym used to describe five of the most influential and dominant multinational technology companies:&#10;Google, Apple, Meta [Facebook], Amazon, and Microsoft.&#10;they also go by the name &quot;Big Tech&quot;">GAFAM</a></li>
         <li>find viable alternatives to mainstream software</li>
         <li>privacy, control and encryption</li>
       </ul>
 
       <div class="hero-terminal" id="hero-terminal">
-  <div class="terminal-window">
-    <div class="terminal-header">
-      <span class="terminal-title">heathen@bit:~</span>
+        <div class="terminal-window">
+          <div class="terminal-header">
+            <span class="terminal-title">heathen@bit:~</span>
 
-      <span class="terminal-controls" aria-hidden="true">
-        <span class="terminal-control terminal-control-minimize"></span>
-        <span class="terminal-control terminal-control-maximize"></span>
-        <span class="terminal-control terminal-control-close"></span>
-      </span>
-    </div>
+            <span class="terminal-controls" aria-hidden="true">
+              <span class="terminal-control terminal-control-minimize"></span>
+              <span class="terminal-control terminal-control-maximize"></span>
+              <span class="terminal-control terminal-control-close"></span>
+            </span>
+          </div>
 
-    <div class="terminal-body">
-      <p class="terminal-text">
-        <span id="hero-terminal-text"></span><span class="terminal-cursor" aria-hidden="true">|</span>
-      </p>
-    </div>
-  </div>
-</div>
+          <div class="terminal-body">
+            <p class="terminal-text">
+              <span id="hero-terminal-text"></span><span class="terminal-cursor" aria-hidden="true">|</span>
+            </p>
+          </div>
+        </div>
+      </div>
     </header>
 
     <button type="button" class="scroll-cue" id="scroll-cue" aria-label="Scorri verso i post / Scroll to posts">
@@ -140,14 +140,14 @@
       </section>
     </main>
 
-<div class="footer-stay-woke" id="footer-stay-woke">
-  <a
-    href="https://luciusamberg.com/"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Stay Woke — luciusamberg.com"
-  >&lt;O&gt;</a>
-</div>
+    <div class="footer-stay-woke" id="footer-stay-woke">
+      <a
+        href="https://luciusamberg.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Stay Woke — luciusamberg.com"
+      >&lt;O&gt;</a>
+    </div>
 
     <footer class="site-footer">
       <p>
@@ -168,10 +168,6 @@
         <a href="#" class="audio-link" data-audio="{{ '/assets/van.ogg' | relative_url }}">./HeathenBit</a> &copy; {{ site.time | date: '%Y' }}
       </p>
     </footer>
-  </div>
-
-  <div class="text-popup" id="text-popup" role="dialog" aria-modal="false" aria-label="Informazione / Information" aria-hidden="true">
-    <p class="text-popup-content" id="text-popup-content"></p>
   </div>
 
   <div class="audio-popup" id="audio-popup" role="dialog" aria-modal="false" aria-label="van" aria-hidden="true">
@@ -233,103 +229,10 @@
 
   <script>
     (function () {
-      const links = document.querySelectorAll('a.text-popup-link');
-      const popup = document.getElementById('text-popup');
-      const textElement = document.getElementById('text-popup-content');
-
-      if (!links.length || !popup || !textElement) return;
-
-      const texts = {
-        it: 'GAFAM è un acronimo utilizzato per descrivere cinque delle più influenti e dominanti società di tecnologia multinazionali:\nGoogle, Apple, Meta [Facebook], Amazon e Microsoft.\npossono venir chiamate anche "Big Tech"',
-        en: 'GAFAM is an acronym used to describe five of the most influential and dominant multinational technology companies:\nGoogle, Apple, Meta [Facebook], Amazon, and Microsoft.\nthey also go by the name "Big Tech"'
-      };
-
-      const speed = 10;
-      let typing = null;
-
-      function placePopup(link) {
-        const rect = link.getBoundingClientRect();
-        const popupWidth = popup.offsetWidth;
-        const popupHeight = popup.offsetHeight;
-        const margin = 16;
-
-        let left = rect.left + rect.width / 2 - popupWidth / 2;
-        let top = rect.bottom + 10;
-
-        left = Math.max(margin, Math.min(left, window.innerWidth - popupWidth - margin));
-        top = Math.min(top, window.innerHeight - popupHeight - margin);
-
-        popup.style.left = left + 'px';
-        popup.style.top = top + 'px';
-      }
-
-      function typeText(text) {
-        clearTimeout(typing);
-        textElement.textContent = '';
-
-        let index = 0;
-
-        function type() {
-          if (index <= text.length) {
-            textElement.textContent = text.slice(0, index);
-            index++;
-            typing = setTimeout(type, speed);
-          }
-        }
-
-        type();
-      }
-
-      function openPopup(event) {
-        const link = event.target.closest('a.text-popup-link');
-
-        if (!link) return;
-
-        event.preventDefault();
-
-        const language = link.dataset.lang || document.documentElement.lang || 'en';
-        const text = link.dataset.popupText || texts[language] || texts.en;
-
-        placePopup(link);
-        popup.classList.add('open');
-        popup.setAttribute('aria-hidden', 'false');
-
-        typeText(text);
-      }
-
-      function closePopup() {
-        clearTimeout(typing);
-        popup.classList.remove('open');
-        popup.setAttribute('aria-hidden', 'true');
-        textElement.textContent = '';
-      }
-
-      links.forEach(link => {
-        link.addEventListener('click', openPopup);
-      });
-
-      document.addEventListener('click', event => {
-        if (event.target.closest('a.text-popup-link')) return;
-
-        if (popup.classList.contains('open') && !popup.contains(event.target)) {
-          closePopup();
-        }
-      });
-
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && popup.classList.contains('open')) {
-          closePopup();
-        }
-      });
-    })();
-  </script>
-
-  <script>
-    (function () {
       const titleText = document.getElementById('site-title-text');
       const points = document.querySelectorAll('.site-points-animated li');
       const footer = document.querySelector('.site-footer');
-  const footerStayWoke = document.getElementById('footer-stay-woke');
+      const footerStayWoke = document.getElementById('footer-stay-woke');
       const terminal = document.getElementById('hero-terminal');
       const terminalText = document.getElementById('hero-terminal-text');
 
@@ -379,12 +282,12 @@
         });
 
         if (footer) {
-  footer.classList.add('visible');
-}
+          footer.classList.add('visible');
+        }
 
-if (footerStayWoke) {
-  footerStayWoke.classList.add('visible');
-}
+        if (footerStayWoke) {
+          footerStayWoke.classList.add('visible');
+        }
 
         setTimeout(() => {
           if (terminal) {
@@ -493,6 +396,7 @@ if (footerStayWoke) {
     })();
   </script>
 
+  <script src="{{ '/assets/text-popup.js' | relative_url }}" defer></script>
   <script src="{{ '/assets/audio-popup.js' | relative_url }}"></script>
 </body>
 </html>

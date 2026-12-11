@@ -22,10 +22,6 @@ layout: default
   </p>
 </article>
 
-<div class="text-popup" id="text-popup" role="dialog" aria-modal="false" aria-label="Informazione / Information" aria-hidden="true">
-  <p class="text-popup-content" id="text-popup-content"></p>
-</div>
-
 <script>
   (function () {
     const links = document.querySelectorAll('a.image-popup');
@@ -76,99 +72,6 @@ layout: default
 
     popup.addEventListener('click', event => {
       if (event.target === popup) {
-        closePopup();
-      }
-    });
-
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && popup.classList.contains('open')) {
-        closePopup();
-      }
-    });
-  })();
-</script>
-
-<script>
-  (function () {
-    const links = document.querySelectorAll('a.text-popup-link');
-    const popup = document.getElementById('text-popup');
-    const textElement = document.getElementById('text-popup-content');
-
-    if (!links.length || !popup || !textElement) return;
-
-    const texts = {
-      it: 'GAFAM è un acronimo utilizzato per descrivere cinque delle più influenti e dominanti società di tecnologia multinazionali:\nGoogle, Apple, Meta [Facebook], Amazon e Microsoft.\npossono venir chiamate anche "Big Tech"',
-      en: 'GAFAM is an acronym used to describe five of the most influential and dominant multinational technology companies:\nGoogle, Apple, Meta [Facebook], Amazon, and Microsoft.\nthey also go by the name "Big Tech"'
-    };
-
-    const speed = 10;
-    let typing = null;
-
-    function placePopup(link) {
-      const rect = link.getBoundingClientRect();
-      const popupWidth = popup.offsetWidth;
-      const popupHeight = popup.offsetHeight;
-      const margin = 16;
-
-      let left = rect.left + rect.width / 2 - popupWidth / 2;
-      let top = rect.bottom + 10;
-
-      left = Math.max(margin, Math.min(left, window.innerWidth - popupWidth - margin));
-      top = Math.min(top, window.innerHeight - popupHeight - margin);
-
-      popup.style.left = left + 'px';
-      popup.style.top = top + 'px';
-    }
-
-    function typeText(text) {
-      clearTimeout(typing);
-      textElement.textContent = '';
-
-      let index = 0;
-
-      function type() {
-        if (index <= text.length) {
-          textElement.textContent = text.slice(0, index);
-          index++;
-          typing = setTimeout(type, speed);
-        }
-      }
-
-      type();
-    }
-
-    function openPopup(event) {
-      const link = event.target.closest('a.text-popup-link');
-
-      if (!link) return;
-
-      event.preventDefault();
-
-      const language = link.dataset.lang || document.documentElement.lang || 'en';
-      const text = link.dataset.popupText || texts[language] || texts.en;
-
-      placePopup(link);
-      popup.classList.add('open');
-      popup.setAttribute('aria-hidden', 'false');
-
-      typeText(text);
-    }
-
-    function closePopup() {
-      clearTimeout(typing);
-      popup.classList.remove('open');
-      popup.setAttribute('aria-hidden', 'true');
-      textElement.textContent = '';
-    }
-
-    links.forEach(link => {
-      link.addEventListener('click', openPopup);
-    });
-
-    document.addEventListener('click', event => {
-      if (event.target.closest('a.text-popup-link')) return;
-
-      if (popup.classList.contains('open') && !popup.contains(event.target)) {
         closePopup();
       }
     });

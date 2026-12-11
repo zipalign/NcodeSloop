@@ -1122,6 +1122,29 @@ body.image-popup-open {
   animation: blink 1.1s steps(1) infinite;
 }
 
+/* Mobile: tutta la larghezza, si apre dal punto toccato */
+@media (max-width: 640px) {
+  .text-popup {
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 0.9rem 1rem;
+    transform: scale(0.7);
+  }
+
+  .text-popup.open {
+    transform: scale(1);
+  }
+
+  .text-popup-content {
+    min-height: 0;
+  }
+}
+
 /* Mobile: popup a tutta larghezza, ancorato in basso */
 @media (max-width: 640px) {
   .text-popup {
