@@ -4,9 +4,8 @@ title: "third millennium serfs"
 lang: en
 ref: third-millennium-serfs
 permalink: /manifesto_en.html
-date: 2026-12-12
 article: true
-categories: [privacy]
+categories: [manifesto]
 ---
 
 ## the fragile idea of a free internet

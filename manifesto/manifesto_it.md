@@ -4,9 +4,8 @@ title: "sudditi del terzo millennio"
 lang: it
 ref: third-millennium-serfs
 permalink: /manifesto_it.html
-date: 2026-12-12
 article: true
-categories: [privacy]
+categories: [manifesto]
 ---
 
 ## la fragile idea di un internet libero
