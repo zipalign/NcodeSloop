@@ -162,13 +162,13 @@ body::after {
     linear-gradient(
       to bottom,
       var(--scanline) 0,
-      var(--scanline) 1px,
-      transparent 1px,
+      var(--scanline) 2px,
+      transparent 2px,
       transparent 4px
     );
   background-size: 100% 4px;
   background-repeat: repeat;
-  opacity: 0.85;
+  opacity: 1;
   transform: translateZ(0);
   will-change: transform;
 }
