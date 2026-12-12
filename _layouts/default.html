@@ -48,14 +48,18 @@
 
     <div class="topbar topbar-compact">
       <nav class="main-nav" aria-label="Navigazione principale">
-        <a href="{{ '/manifesto_it.html' | relative_url }}" data-lang-text="it">manifesto</a>
-        <a href="{{ '/whoami.html' | relative_url }}" data-lang-text="it">whoami?</a>
-        <a href="{{ '/index.html' | relative_url }}" data-lang-text="it">cd ~</a>
+  {% unless page.hide_manifesto_link %}
+  <a href="{{ '/manifesto_it.html' | relative_url }}" data-lang-text="it">manifesto</a>
+  {% endunless %}
+  <a href="{{ '/whoami.html' | relative_url }}" data-lang-text="it">whoami?</a>
+  <a href="{{ '/index.html' | relative_url }}" data-lang-text="it">cd ~</a>
 
-        <a href="{{ '/manifesto_en.html' | relative_url }}" data-lang-text="en" class="hidden">manifesto</a>
-        <a href="{{ '/whoami.html' | relative_url }}" data-lang-text="en" class="hidden">whoami?</a>
-        <a href="{{ '/index.html' | relative_url }}" data-lang-text="en" class="hidden">cd ~</a>
-      </nav>
+  {% unless page.hide_manifesto_link %}
+  <a href="{{ '/manifesto_en.html' | relative_url }}" data-lang-text="en" class="hidden">manifesto</a>
+  {% endunless %}
+  <a href="{{ '/whoami.html' | relative_url }}" data-lang-text="en" class="hidden">whoami?</a>
+  <a href="{{ '/index.html' | relative_url }}" data-lang-text="en" class="hidden">cd ~</a>
+</nav>
     </div>
 
     <main>

@@ -6,6 +6,7 @@ ref: third-millennium-serfs
 permalink: /manifesto_it.html
 article: true
 categories: [manifesto]
+hide_manifesto_link: true
 ---
 
 ## la fragile idea di un internet libero
