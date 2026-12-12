@@ -1,4 +1,4 @@
-title: NcodeSloop
+title: HeathenBit
 description: >-
   Mitigare la raccolta di dati da parte dei GAFAM, trovare alternative
   valide ai software mainstream, privacy, controllo e cifratura.
@@ -6,8 +6,8 @@ description: >-
   Mitigating data collection by GAFAM, finding viable alternatives to
   mainstream software, privacy, control and encryption.
 
-url: "https://zipalign.github.io"
-baseurl: "/NcodeSloop"
+url: "https://heathenbit.github.io"
+baseurl: ""
 
 markdown: kramdown
 permalink: /articles/:year/:month/:day/:title/

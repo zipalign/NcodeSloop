@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="./NcodeSloop — privacy, control and encryption">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="./HeathenBit — privacy, control and encryption">
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -34,7 +34,7 @@
   <text x="66" y="140"
         font-family="'JetBrains Mono','Fira Code','Cascadia Code',Menlo,Consolas,'Courier New',monospace"
         font-size="72" font-weight="700" fill="#33ff66"
-        filter="url(#glow)">./NcodeSloop</text>
+        filter="url(#glow)">./HeathenBit</text>
 
   <rect x="66" y="168" width="360" height="3" fill="url(#accent)"/>
 
@@ -44,6 +44,6 @@
 
   <text x="66" y="248"
         font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
-        font-size="17" fill="#7f8c85">mitigate data collection by GAFAM · find viable alternatives to mainstream software · digital sovereignty</text>
+        font-size="17" fill="#7f8c85">mitigate data collection by GAFAM &#183; find viable alternatives to mainstream software &#183; digital sovereignty</text>
 
 </svg>
