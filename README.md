@@ -36,7 +36,7 @@ Open tools, respectful interfaces, control in the hands of the user.
 - **Translated articles** — every post and page has an `it` and `en` version linked by the same `ref`; switching language jumps to its translation
 - **Manifesto** — a standalone page, available in both languages, that explains why the site exists
 - **Terminal-inspired design** — JetBrains Mono, scanlines, green glow, typewriter title and terminal-style code blocks
-- **Interactive popups** — typed text bubbles attached to links (full width on mobile, opening from the tap point), an audio popup with a live equalizer and typed credits, and an image lightbox for posts
+- **Interactive popups** — typed text bubbles attached to links [full width on mobile, opening from the tap point], an audio popup with a live equalizer and typed credits, and an image lightbox for posts
 - **Readable code** — inline code and extended code blocks use JetBrains Mono; extended blocks use a dark terminal-style surface with horizontal scrolling
 - **Custom scrollbars** — scrollbar colors follow the active light or dark theme
 - **No trackers** — only HTML, CSS and vanilla JavaScript, with no client-side dependencies
@@ -48,8 +48,8 @@ heathenbit.github.io/
 ├── _layouts/
 │   ├── default.html      # base layout: topbar, footer, language switch, scripts
 │   └── post.html         # article layout and image popup
-├── _posts/               # articles (one file per language)
-├── manifesto/            # manifesto page (manifesto_it.md, manifesto_en.md)
+├── _posts/               # articles [one file per language]
+├── manifesto/            # manifesto page [one file per language]
 ├── assets/
 │   ├── style.css         # styling, themes, popups, scrollbars and code blocks
 │   ├── theme.js          # light/dark theme toggle
