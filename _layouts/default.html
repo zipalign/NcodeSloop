@@ -48,9 +48,11 @@
 
     <div class="topbar topbar-compact">
       <nav class="main-nav" aria-label="Navigazione principale">
+        <a href="{{ '/manifesto_it.html' | relative_url }}" data-lang-text="it">manifesto</a>
         <a href="{{ '/whoami.html' | relative_url }}" data-lang-text="it">whoami?</a>
         <a href="{{ '/index.html' | relative_url }}" data-lang-text="it">cd ~</a>
 
+        <a href="{{ '/manifesto_en.html' | relative_url }}" data-lang-text="en" class="hidden">manifesto</a>
         <a href="{{ '/whoami.html' | relative_url }}" data-lang-text="en" class="hidden">whoami?</a>
         <a href="{{ '/index.html' | relative_url }}" data-lang-text="en" class="hidden">cd ~</a>
       </nav>
@@ -101,19 +103,19 @@
     const pageLang = document.body.dataset.pageLang || defaultLanguage;
 
     {% if page.article and page.ref %}
-    const translations = [
-      {% for post in site.posts %}
-        {% if post.ref == page.ref %}
-        {
-          lang: {{ post.lang | jsonify }},
-          url: {{ post.url | relative_url | jsonify }}
-        }{% unless forloop.last %},{% endunless %}
-        {% endif %}
-      {% endfor %}
-    ];
-    {% else %}
-    const translations = [];
-    {% endif %}
+{% assign all_items = site.posts | concat: site.pages %}
+{% assign matches = all_items | where: "ref", page.ref %}
+const translations = [
+  {% for item in matches %}
+  {
+    lang: {{ item.lang | jsonify }},
+    url: {{ item.url | relative_url | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+];
+{% else %}
+const translations = [];
+{% endif %}
 
     function setLanguage(language, savePreference = true) {
       if (language !== 'it' && language !== 'en') {
